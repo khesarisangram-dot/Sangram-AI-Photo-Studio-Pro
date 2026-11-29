@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sangram AI Photo Studio Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#101827;color:white}
+header{background:#17243a;padding:22px;text-align:center}
+header h1{color:#49baff;margin:0}
+.container{max-width:900px;margin:25px auto;padding:15px}
+.panel{background:#1c2b43;padding:20px;border-radius:15px}
+button,.upload{background:#1678ed;color:white;border:0;padding:12px 17px;border-radius:8px;cursor:pointer;margin:5px}
+button:hover,.upload:hover{background:#075bc0}
+input{margin:10px 0;max-width:100%}
+canvas{display:block;max-width:100%;max-height:500px;margin:20px auto;background:#26354a;border-radius:10px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label{display:block;margin-top:15px}
+footer{text-align:center;padding:20px;color:#9eb0c8}
+</style>
+</head>
+<body>
+<header>
+<h1>SANGRAM AI PHOTO STUDIO PRO</h1>
+<p>Your Online Photo Editing Studio</p>
+</header>
+<div class="container">
+<div class="panel">
+<h2>Upload Your Photo</h2>
+<input type="file" id="upload" accept="image/*">
+<canvas id="canvas"></canvas>
+<h3>Background Color</h3>
+<div class="tools">
+<button onclick="bg('white')">White</button>
+<button onclick="bg('skyblue')">Sky Blue</button>
+<button onclick="bg('lightgreen')">Green</button>
+<button onclick="bg('black')">Black</button>
+<button onclick="bg('transparent')">Original</button>
+</div>
+<h3>Photo Settings</h3>
+<label>Brightness</label>
+<input type="range" id="brightness" min="50" max="200" value="100">
+<label>Contrast</label>
+<input type="range" id="contrast" min="50" max="200" value="100">
+<label>Grayscale</label>
+<input type="range" id="gray" min="0" max="100" value="0">
+<div class="tools">
+<button onclick="rotate()">Rotate</button>
+<button onclick="flip()">Flip</button>
+<button onclick="reset()">Reset</button>
+<button onclick="download()">Download Photo</button>
+</div>
+</div>
+</div>
+<footer>© 2026 Sangram AI Photo Studio Pro</footer>
+<script>
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+let img=new Image(),loaded=false,background='transparent';
+let angle=0,flipped=false;
+function draw(){
+if(!loaded)return;
+let w=img.naturalWidth,h=img.naturalHeight;
+let swap=Math.abs(angle)%180===90;
+canvas.width=swap?h:w;canvas.height=swap?w:h;
+ctx.save();
+ctx.translate(canvas.width/2,canvas.height/2);
+ctx.rotate(angle*Math.PI/180);
+ctx.scale(flipped?-1:1,1);
+ctx.filter=`brightness(${brightness.value}%) contrast(${contrast.value}%) grayscale(${gray.value}%)`;
+ctx.drawImage(img,-w/2,-h/2,w,h);
+ctx.restore();
+}
+upload.onchange=e=>{
+let f=e.target.files[0];
+if(!f)return;
+img.onload=()=>{loaded=true;reset()};
+img.src=URL.createObjectURL(f);
+};
+function bg(c){
+background=c;
+if(!loaded)return;
+draw();
+if(c!=='transparent'){
+let temp=document.createElement('canvas');
+temp.width=canvas.width;temp.height=canvas.height;
+temp.getContext('2d').drawImage(canvas,0,0);
+ctx.save();ctx.globalCompositeOperation='destination-over';
+ctx.fillStyle=c;ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.restore();
+}
+}
+[brightness,contrast,gray].forEach(el=>el.oninput=draw);
+function rotate(){angle=(angle+90)%360;draw()}
+function flip(){flipped=!flipped;draw()}
+function reset(){
+angle=0;flipped=false;
+brightness.value=100;contrast.value=100;gray.value=0;
+draw();
+}
+function download(){
+if(!loaded){alert('Please upload a photo first');return}
+if(background!=='transparent')bg(background);
+let a=document.createElement('a');
+a.download='Sangram-Edited-Photo.png';
+a.href=canvas.toDataURL('image/png');
+a.click();
+}
+</script>
+</body>
+</html>
