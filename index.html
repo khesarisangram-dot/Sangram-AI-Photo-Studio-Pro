@@ -63,7 +63,11 @@ footer a:hover{text-decoration:underline}
 <div class="control"><label>☁️ Sky Background</label><button onclick="chooseBackground('sky')">Choose Sky</button></div>
 <div class="control"><label>⛰️ Mountain Background</label><button onclick="chooseBackground('mountain')">Choose Mountain</button></div>
 <div class="control"><label>🌲 Forest Background</label><button onclick="chooseBackground('forest')">Choose Forest</button></div>
-<div class="control"><label>🪨 Stone Background</label><button onclick="chooseBackground('stone')">Choose Stone</button></div>
+<div class="control">
+<label>🪨🌴 Sea Rock + Coconut Tree</label>
+<button onclick="chooseBackground('stone')">Choose Sea Rock</button>
+<p class="small">Tropical sea shore with palm trees and coastal rocks. Image appearance depends on the selected photo.</p>
+</div>
 <div class="control">
 <label>🎨 Custom Background Color</label>
 <input type="color" id="backgroundColor" value="#ffffff" onchange="chooseBackground('color')">
@@ -149,7 +153,7 @@ const backgrounds={
  sky:"https://images.unsplash.com/photo-1499346030926-9a72daac6c63?w=1600&auto=format&fit=crop",
  mountain:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&auto=format&fit=crop",
  forest:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&auto=format&fit=crop",
- stone:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600&auto=format&fit=crop"
+ stone:"https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1600&auto=format&fit=crop"
 };
 
 function status(text){
@@ -215,6 +219,7 @@ function chooseBackground(type){
  if(bgCache[type]){
   backgroundImage=bgCache[type];
   renderPhoto();
+  status("Background photo loaded!");
   return;
  }
  status("Loading background photo...");
