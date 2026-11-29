@@ -5,152 +5,293 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sangram AI Photo Studio Pro</title>
-<script type="module">
-import { removeBackground } from "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm";
-window.removeBG = removeBackground;
-window.dispatchEvent(new Event("ai-ready"));
-</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101827;color:white;font-family:Arial}
-header{text-align:center;padding:24px;background:#172b49}
-h1{color:#55bdff}
-main{max-width:950px;margin:25px auto;padding:15px}
-.panel{background:#1d2d46;padding:22px;border-radius:15px}
-canvas{display:block;max-width:100%;max-height:480px;margin:20px auto;background:#ddd;border-radius:10px}
-.tools{display:flex;flex-wrap:wrap;gap:9px}
-button{background:#0879ed;color:white;border:0;padding:12px 16px;border-radius:8px;cursor:pointer}
-button:hover{background:#005bc0}
-input{margin:12px 0;max-width:100%}
+header{background:#172b49;padding:20px;text-align:center}
+header h1{color:#48bdff;margin:5px}
+main{max-width:1100px;margin:20px auto;padding:12px}
+.panel{background:#1d2c44;padding:20px;border-radius:15px}
+h3{color:#65c5ff;margin-top:25px}
+button{background:#147bed;color:white;border:0;padding:11px 15px;border-radius:8px;cursor:pointer;margin:4px}
+button:hover{background:#0754ae}
+button:disabled{opacity:.5;cursor:wait}
+input{max-width:100%;margin:10px}
 label{display:block;margin-top:15px}
-#status{color:#75d6ff;margin:15px 0}
-footer{text-align:center;padding:20px;color:#9aadc5}
+canvas{width:100%;height:auto;background:#26354a;border:1px solid #50617c;border-radius:10px;display:block;margin:15px auto;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:5px}
+.bgbtn{min-width:100px}
+#status{color:#72d6ff;min-height:22px}
+footer{text-align:center;padding:25px;color:#9aadc5}
 </style>
 </head>
 <body>
 <header>
 <h1>SANGRAM AI PHOTO STUDIO PRO</h1>
-<p>Your Professional Online Photo Editor</p>
+<p>Professional Online Photo Editing Studio</p>
 </header>
 <main>
 <div class="panel">
-<h2>Upload Photo</h2>
+
+<h2>Upload Your Photo</h2>
 <input type="file" id="upload" accept="image/*">
-<canvas id="canvas"></canvas>
+
+<canvas id="canvas" width="1000" height="650"></canvas>
+<p id="status">Upload a photo to start editing.</p>
 
 <h3>AI Background Remover</h3>
 <button id="remove">Remove Background with AI</button>
-<p id="status">Upload a photo to start editing.</p>
 
-<h3>Background Color</h3>
+<h3>Background Collection</h3>
 <div class="tools">
-<button onclick="changeBG('white')">White</button>
-<button onclick="changeBG('skyblue')">Blue</button>
-<button onclick="changeBG('lightgreen')">Green</button>
-<button onclick="changeBG('black')">Black</button>
-<button onclick="changeBG('transparent')">Transparent</button>
+<button class="bgbtn" onclick="setBG('original')">Original</button>
+<button class="bgbtn" onclick="setBG('sea')">🌊 Sea</button>
+<button class="bgbtn" onclick="setBG('sky')">☁️ Sky</button>
+<button class="bgbtn" onclick="setBG('mountain')">🏔 Mountain</button>
+<button class="bgbtn" onclick="setBG('stone')">🪨 Stone</button>
+<button class="bgbtn" onclick="setBG('nature')">🌳 Nature</button>
+<button class="bgbtn" onclick="setBG('white')">White</button>
+<button class="bgbtn" onclick="setBG('blue')">Blue</button>
+<button class="bgbtn" onclick="setBG('green')">Green</button>
 </div>
+
+<h3>Zoom and Move</h3>
+<button onclick="zoom(1.1)">➕ Zoom In</button>
+<button onclick="zoom(.9)">➖ Zoom Out</button>
+<button onclick="centerPhoto()">Center Photo</button>
+<label>Zoom Control</label>
+<input id="zoomSlider" type="range" min="0.2" max="3" step=".05" value="1">
+
+<p>Mouse se photo ko pakadkar kahin bhi move karo.</p>
 
 <h3>Photo Settings</h3>
 <label>Brightness</label>
 <input type="range" id="brightness" min="50" max="200" value="100">
 <label>Contrast</label>
 <input type="range" id="contrast" min="50" max="200" value="100">
+<label>Grayscale</label>
+<input type="range" id="gray" min="0" max="100" value="0">
 
 <div class="tools">
 <button onclick="rotate()">Rotate</button>
 <button onclick="flip()">Flip</button>
-<button onclick="reset()">Reset</button>
-<button onclick="download()">Download Photo</button>
+<button onclick="resetEditor()">Reset</button>
+<button onclick="downloadPhoto()">HD Download</button>
 </div>
+
 </div>
 </main>
 <footer>© 2026 Sangram AI Photo Studio Pro</footer>
 
 <script>
-const canvas=document.getElementById('canvas');
-const ctx=canvas.getContext('2d');
-const upload=document.getElementById('upload');
-const status=document.getElementById('status');
-let img=new Image(),photo=null,angle=0,flipped=false;
-let bgColor='transparent',aiReady=false;
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+const upload=document.getElementById("upload");
+const status=document.getElementById("status");
 
-window.addEventListener('ai-ready',()=>aiReady=true);
+let photo=null;
+let bg="original";
+let scale=1,angle=0,flipX=false;
+let x=500,y=325;
+let dragging=false,lastX=0,lastY=0;
+let originalFile=null;
+
+function drawBackground(){
+let g=ctx.createLinearGradient(0,0,0,650);
+
+if(bg==="original")return;
+if(bg==="white"){ctx.fillStyle="white";ctx.fillRect(0,0,1000,650);return}
+if(bg==="blue"){ctx.fillStyle="#1688ed";ctx.fillRect(0,0,1000,650);return}
+if(bg==="green"){ctx.fillStyle="#19a65a";ctx.fillRect(0,0,1000,650);return}
+
+if(bg==="sea"){
+g.addColorStop(0,"#76d8ff");
+g.addColorStop(.48,"#b7f0ff");
+g.addColorStop(.49,"#159dd1");
+g.addColorStop(1,"#004e88");
+ctx.fillStyle=g;ctx.fillRect(0,0,1000,650);
+ctx.fillStyle="#fff7c0";ctx.beginPath();ctx.arc(780,125,55,0,Math.PI*2);ctx.fill();
+for(let i=0;i<9;i++){
+ctx.strokeStyle="rgba(255,255,255,.4)";
+ctx.beginPath();ctx.moveTo(0,390+i*28);
+ctx.lineTo(1000,390+i*28);ctx.stroke();
+}
+}
+
+if(bg==="sky"){
+g.addColorStop(0,"#168bdf");
+g.addColorStop(1,"#d9f5ff");
+ctx.fillStyle=g;ctx.fillRect(0,0,1000,650);
+ctx.fillStyle="#fff"; 
+for(let i=0;i<5;i++){
+ctx.beginPath();ctx.arc(140+i*190,160+(i%2)*80,45,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.arc(185+i*190,150+(i%2)*80,55,0,Math.PI*2);ctx.fill();
+}
+}
+
+if(bg==="mountain"){
+g.addColorStop(0,"#9ad8ff");
+g.addColorStop(1,"#e6f3ff");
+ctx.fillStyle=g;ctx.fillRect(0,0,1000,650);
+ctx.fillStyle="#66899a";
+for(let i=0;i<5;i++){
+ctx.beginPath();ctx.moveTo(i*230-100,450);
+ctx.lineTo(i*230+100,90+(i%2)*70);
+ctx.lineTo(i*230+350,450);ctx.fill();
+}
+ctx.fillStyle="#f5f8ff";
+for(let i=0;i<5;i++){
+ctx.beginPath();ctx.moveTo(i*230+65,155+(i%2)*70);
+ctx.lineTo(i*230+100,90+(i%2)*70);
+ctx.lineTo(i*230+145,155+(i%2)*70);ctx.fill();
+}
+ctx.fillStyle="#477c55";ctx.fillRect(0,450,1000,200);
+}
+
+if(bg==="stone"){
+g.addColorStop(0,"#b7c0c5");
+g.addColorStop(1,"#525e67");
+ctx.fillStyle=g;ctx.fillRect(0,0,1000,650);
+for(let i=0;i<35;i++){
+ctx.fillStyle=i%2?"#78838a":"#a0a8ac";
+ctx.beginPath();
+ctx.ellipse((i*173)%1000,(i*97)%650,35+(i%4)*12,22+(i%3)*10,0,0,Math.PI*2);
+ctx.fill();
+}
+}
+
+if(bg==="nature"){
+g.addColorStop(0,"#7fd7ff");
+g.addColorStop(.55,"#d5f3c3");
+g.addColorStop(1,"#21824a");
+ctx.fillStyle=g;ctx.fillRect(0,0,1000,650);
+for(let i=0;i<15;i++){
+ctx.fillStyle="#246b37";
+ctx.beginPath();
+ctx.arc(i*75,450+(i%3)*20,55,0,Math.PI*2);ctx.fill();
+}
+}
+}
 
 function draw(){
+ctx.clearRect(0,0,1000,650);
+drawBackground();
 if(!photo)return;
-let w=photo.width,h=photo.height;
-let swap=Math.abs(angle)%180===90;
-canvas.width=swap?h:w;
-canvas.height=swap?w:h;
+
 ctx.save();
-if(bgColor!=='transparent'){
-ctx.fillStyle=bgColor;
-ctx.fillRect(0,0,canvas.width,canvas.height);
-}
-ctx.translate(canvas.width/2,canvas.height/2);
+ctx.translate(x,y);
 ctx.rotate(angle*Math.PI/180);
-ctx.scale(flipped?-1:1,1);
-ctx.filter=`brightness(${brightness.value}%) contrast(${contrast.value}%)`;
-ctx.drawImage(photo,-w/2,-h/2,w,h);
+ctx.scale(flipX?-scale:scale,scale);
+ctx.filter=`brightness(${brightness.value}%) contrast(${contrast.value}%) grayscale(${gray.value}%)`;
+ctx.drawImage(photo,-photo.width/2,-photo.height/2,photo.width,photo.height);
 ctx.restore();
 }
+
 upload.onchange=e=>{
 const file=e.target.files[0];
 if(!file)return;
-const image=new Image();
-image.onload=()=>{
-photo=image;
-angle=0;flipped=false;bgColor='transparent';
+originalFile=file;
+const im=new Image();
+im.onload=()=>{
+photo=im;
+scale=Math.min(650/im.width,550/im.height,1);
+x=500;y=325;angle=0;flipX=false;bg="original";
+resetSliders();
 draw();
-status.textContent='Photo uploaded successfully!';
+status.textContent="Photo uploaded successfully!";
 };
-image.src=URL.createObjectURL(file);
+im.src=URL.createObjectURL(file);
 };
-function changeBG(color){bgColor=color;draw()}
-function rotate(){angle=(angle+90)%360;draw()}
-function flip(){flipped=!flipped;draw()}
-function reset(){
-if(!photo)return;
-angle=0;flipped=false;bgColor='transparent';
-brightness.value=100;contrast.value=100;draw();
-}
-brightness.oninput=draw;
-contrast.oninput=draw;
 
-document.getElementById('remove').onclick=async()=>{
-if(!upload.files[0]){
-alert('Please upload a photo first');return;
+function setBG(value){
+if(!photo){alert("Please upload a photo first");return}
+bg=value;draw();
+if(bg!=="original"&&!photo.isRemoved){
+status.textContent="For best results, remove the photo background first.";
 }
-if(!aiReady){
-status.textContent='AI is loading. Please wait and try again.';
-return;
 }
+
+function zoom(value){
+scale=Math.max(.2,Math.min(3,scale*value));
+zoomSlider.value=scale;draw();
+}
+zoomSlider.oninput=()=>{scale=Number(zoomSlider.value);draw()};
+
+function centerPhoto(){x=500;y=325;draw()}
+function rotate(){angle=(angle+90)%360;draw()}
+function flip(){flipX=!flipX;draw()}
+
+function resetSliders(){
+brightness.value=100;contrast.value=100;gray.value=0;
+}
+function resetEditor(){
+if(!photo)return;
+scale=Math.min(650/photo.width,550/photo.height,1);
+x=500;y=325;angle=0;flipX=false;bg="original";
+zoomSlider.value=scale;resetSliders();draw();
+}
+
+[brightness,contrast,gray].forEach(el=>el.oninput=draw);
+
+function pointerDown(e){
+if(!photo)return;
+dragging=true;
+const r=canvas.getBoundingClientRect();
+lastX=(e.clientX-r.left)*1000/r.width;
+lastY=(e.clientY-r.top)*650/r.height;
+canvas.setPointerCapture(e.pointerId);
+}
+function pointerMove(e){
+if(!dragging)return;
+const r=canvas.getBoundingClientRect();
+const nx=(e.clientX-r.left)*1000/r.width;
+const ny=(e.clientY-r.top)*650/r.height;
+x+=nx-lastX;y+=ny-lastY;
+lastX=nx;lastY=ny;draw();
+}
+canvas.addEventListener("pointerdown",pointerDown);
+canvas.addEventListener("pointermove",pointerMove);
+canvas.addEventListener("pointerup",()=>dragging=false);
+canvas.addEventListener("pointercancel",()=>dragging=false);
+
+document.getElementById("remove").onclick=async()=>{
+if(!originalFile){alert("Upload a photo first");return}
+const btn=document.getElementById("remove");
+btn.disabled=true;
 try{
-status.textContent='AI is removing background... Please wait.';
-const blob=await window.removeBG(upload.files[0]);
+status.textContent="Loading AI model... Please wait.";
+const module=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");
+status.textContent="AI is removing background...";
+const blob=await module.removeBackground(originalFile);
 const url=URL.createObjectURL(blob);
 const result=new Image();
 result.onload=()=>{
-photo=result;angle=0;flipped=false;
-bgColor='transparent';draw();
-status.textContent='Background removed successfully!';
+photo=result;
+photo.isRemoved=true;
+scale=Math.min(650/photo.width,550/photo.height,1);
+x=500;y=325;bg="transparent";
+draw();
+status.textContent="Background removed successfully!";
+btn.disabled=false;
+};
+result.onerror=()=>{
+status.textContent="Could not load edited photo.";
+btn.disabled=false;
 };
 result.src=url;
-}catch(e){
-status.textContent='AI error. Check internet and try again.';
+}catch(err){
+console.error(err);
+status.textContent="AI error. Check internet or try another photo.";
+btn.disabled=false;
 }
 };
 
-function download(){
-if(!photo){alert('Upload a photo first');return}
-canvas.toBlob(blob=>{
-const a=document.createElement('a');
-a.href=URL.createObjectURL(blob);
-a.download='Sangram-Edited-Photo.png';
+function downloadPhoto(){
+if(!photo){alert("Upload a photo first");return}
+const a=document.createElement("a");
+a.download="Sangram-AI-Photo.png";
+a.href=canvas.toDataURL("image/png");
 a.click();
-URL.revokeObjectURL(a.href);
-},'image/png');
 }
 </script>
 </body>
