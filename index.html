@@ -5,10 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sangram AI Photo Studio Pro</title>
-<meta name="description" content="Free online AI photo studio with background removal, photo backgrounds and editing tools.">
+<meta name="description" content="Free online AI photo studio with background removal and photo editing tools.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#05070d;color:#fff;font-family:Arial,sans-serif}
+body{margin:0;background:#05070d;color:white;font-family:Arial,sans-serif}
 header{text-align:center;padding:26px 12px;background:#090e1c;border-bottom:1px solid #087dff}
 header h1{color:#24aaff;text-shadow:0 0 15px #008cff;margin:0 0 10px}
 header p{color:#b6c9e5;margin:0}
@@ -16,7 +16,7 @@ header p{color:#b6c9e5;margin:0}
 .panel{background:#0d1424;border:1px solid #16345b;border-radius:15px;padding:18px;margin-bottom:18px;box-shadow:0 0 15px #006eff12}
 h2{color:#27aaff;margin-top:0}
 button,.upload{display:inline-block;background:#087cff;color:white;border:1px solid #27aaff;padding:11px 15px;margin:5px;border-radius:8px;cursor:pointer;font-weight:bold;box-shadow:0 0 10px #087cff55}
-button:hover,.upload:hover{background:#159dff;box-shadow:0 0 18px #159dff}
+button:hover,.upload:hover{background:#159dff}
 button:disabled{opacity:.5;cursor:not-allowed}
 input[type=file]{display:none}
 input[type=range]{width:100%;accent-color:#168fff}
@@ -30,7 +30,6 @@ canvas{max-width:100%;height:auto;touch-action:none}
 .small{font-size:13px;color:#9eb5d3;line-height:1.6}
 footer{text-align:center;padding:28px;background:#090e1c;border-top:1px solid #16345b}
 footer a{color:#35baff;text-decoration:none;margin:5px}
-footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -46,13 +45,13 @@ footer a:hover{text-decoration:underline}
 <h2>📸 Upload Your Photo</h2>
 <label class="upload" for="photoInput">Choose Your Photo</label>
 <input type="file" id="photoInput" accept="image/*">
-<p class="small">Upload your JPG, PNG or other supported photo.</p>
+<p class="small">Upload your JPG or PNG photo.</p>
 </div>
 
 <div class="panel">
 <h2>🤖 AI Background Remover</h2>
 <button id="aiButton" onclick="removeBackgroundAI()">✨ Remove Background with AI</button>
-<p class="small">Uses a free AI library. Internet connection is required. The first use may take time to download the AI model.</p>
+<p class="small">Internet connection required. First use may take time to load the AI model.</p>
 <div class="status" id="status">Upload a photo to start editing.</div>
 </div>
 
@@ -63,11 +62,7 @@ footer a:hover{text-decoration:underline}
 <div class="control"><label>☁️ Sky Background</label><button onclick="chooseBackground('sky')">Choose Sky</button></div>
 <div class="control"><label>⛰️ Mountain Background</label><button onclick="chooseBackground('mountain')">Choose Mountain</button></div>
 <div class="control"><label>🌲 Forest Background</label><button onclick="chooseBackground('forest')">Choose Forest</button></div>
-<div class="control">
-<label>🪨🌴 Sea Rock + Coconut Tree</label>
-<button onclick="chooseBackground('stone')">Choose Sea Rock</button>
-<p class="small">Tropical sea shore with palm trees and coastal rocks. Image appearance depends on the selected photo.</p>
-</div>
+<div class="control"><label>🪨🌴 Sea Rock + Coconut Tree</label><button onclick="chooseBackground('stone')">Choose Sea Rock</button></div>
 <div class="control">
 <label>🎨 Custom Background Color</label>
 <input type="color" id="backgroundColor" value="#ffffff" onchange="chooseBackground('color')">
@@ -90,7 +85,7 @@ footer a:hover{text-decoration:underline}
 <div class="control">
 <label>Smooth Edge</label>
 <input id="smooth" type="range" min="0" max="4" value="0" oninput="renderPhoto()">
-<p class="small">Softens rough edges slightly. Too much smoothing can soften photo details.</p>
+<p class="small">Softens the subject edges slightly.</p>
 </div>
 </div>
 <button onclick="rotatePhoto()">↻ Rotate 90°</button>
@@ -101,12 +96,18 @@ footer a:hover{text-decoration:underline}
 <div class="panel">
 <h2>✂️ Manual Eraser</h2>
 <div class="controls">
-<div class="control"><label>Eraser Size</label><input id="eraserSize" type="range" min="5" max="120" value="30"></div>
-<div class="control"><label>Eraser Tool</label><button onclick="toggleEraser()">Enable / Disable Eraser</button></div>
+<div class="control">
+<label>Eraser Size</label>
+<input id="eraserSize" type="range" min="5" max="150" value="30">
+</div>
+<div class="control">
+<label>Eraser Tool</label>
+<button onclick="toggleEraser()">Enable / Disable Eraser</button>
+</div>
 </div>
 <button onclick="undoErase()">↶ Undo</button>
 <button onclick="clearEraser()">Clear Eraser</button>
-<p class="small">Enable eraser and drag your mouse or finger over the preview to erase parts.</p>
+<p class="small">First remove the photo background with AI. Then enable Eraser and drag over the person. The selected background will show through erased areas.</p>
 </div>
 
 <div class="panel">
@@ -212,10 +213,6 @@ function chooseBackground(type){
   renderPhoto();
   return;
  }
- if(type==="custom" && backgroundImage){
-  renderPhoto();
-  return;
- }
  if(bgCache[type]){
   backgroundImage=bgCache[type];
   renderPhoto();
@@ -306,10 +303,13 @@ function renderPhoto(){
   ctx.filter="none";
  }
 
- ctx.save();
- ctx.globalCompositeOperation="destination-out";
- ctx.drawImage(eraserMask,0,0);
- ctx.restore();
+ // Eraser mask is applied ONLY to the person/subject layer.
+ if(subjectImage!==originalImage){
+  ctx.save();
+  ctx.globalCompositeOperation="destination-out";
+  ctx.drawImage(eraserMask,0,0);
+  ctx.restore();
+ }
 }
 
 async function removeBackgroundAI(){
@@ -337,7 +337,7 @@ async function removeBackgroundAI(){
    resetMask();
    renderPhoto();
    URL.revokeObjectURL(url);
-   status("AI background removed. Check the hands and body edges.");
+   status("AI background removed. You can now erase parts of the person.");
    btn.disabled=false;
    if(!backgroundImage)chooseBackground("sea");
   };
@@ -378,12 +378,16 @@ function toggleEraser(){
   status("Upload a photo first.");
   return;
  }
+ if(subjectImage===originalImage){
+  status("First click Remove Background with AI. Then use the Eraser.");
+  return;
+ }
  eraserEnabled=!eraserEnabled;
- status(eraserEnabled?"Eraser enabled. Drag on the photo.":"Eraser disabled.");
+ status(eraserEnabled?"Eraser enabled. Drag over the person.":"Eraser disabled.");
 }
 
 function saveUndo(){
- undoStack.push(eraserMask.toDataURL());
+ undoStack.push(eraserMask.toDataURL("image/png"));
  if(undoStack.length>20)undoStack.shift();
 }
 
@@ -393,11 +397,13 @@ function eraseAt(e){
  const x=(e.clientX-rect.left)*canvas.width/rect.width;
  const y=(e.clientY-rect.top)*canvas.height/rect.height;
  const size=Number(document.getElementById("eraserSize").value);
+
  maskCtx.globalCompositeOperation="source-over";
  maskCtx.fillStyle="#000";
  maskCtx.beginPath();
  maskCtx.arc(x,y,size/2,0,Math.PI*2);
  maskCtx.fill();
+
  renderPhoto();
 }
 
