@@ -5,17 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sangram AI Photo Studio Pro</title>
-<meta name="description" content="Free online AI photo editing studio with background remover, photo backgrounds and editing tools.">
+<meta name="description" content="Free online AI photo studio with background removal, photo backgrounds and editing tools.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#05070d;color:#fff;font-family:Arial,sans-serif}
-header{padding:25px 15px;text-align:center;background:#090e1c;border-bottom:1px solid #087dff}
-header h1{margin:0;color:#24aaff;text-shadow:0 0 15px #008cff}
-header p{color:#b6c9e5}
+header{text-align:center;padding:26px 12px;background:#090e1c;border-bottom:1px solid #087dff}
+header h1{color:#24aaff;text-shadow:0 0 15px #008cff;margin:0 0 10px}
+header p{color:#b6c9e5;margin:0}
 .container{max-width:1250px;margin:auto;padding:18px}
 .panel{background:#0d1424;border:1px solid #16345b;border-radius:15px;padding:18px;margin-bottom:18px;box-shadow:0 0 15px #006eff12}
 h2{color:#27aaff;margin-top:0}
-button,.upload{background:#087cff;color:white;border:1px solid #27aaff;padding:11px 15px;margin:5px;border-radius:8px;cursor:pointer;font-weight:bold;box-shadow:0 0 10px #087cff55}
+button,.upload{display:inline-block;background:#087cff;color:white;border:1px solid #27aaff;padding:11px 15px;margin:5px;border-radius:8px;cursor:pointer;font-weight:bold;box-shadow:0 0 10px #087cff55}
 button:hover,.upload:hover{background:#159dff;box-shadow:0 0 18px #159dff}
 button:disabled{opacity:.5;cursor:not-allowed}
 input[type=file]{display:none}
@@ -31,7 +31,6 @@ canvas{max-width:100%;height:auto;touch-action:none}
 footer{text-align:center;padding:28px;background:#090e1c;border-top:1px solid #16345b}
 footer a{color:#35baff;text-decoration:none;margin:5px}
 footer a:hover{text-decoration:underline}
-#photoCanvas{background:repeating-conic-gradient(#252525 0% 25%,#333 0% 50%) 50%/20px 20px}
 </style>
 </head>
 <body>
@@ -53,35 +52,20 @@ footer a:hover{text-decoration:underline}
 <div class="panel">
 <h2>🤖 AI Background Remover</h2>
 <button id="aiButton" onclick="removeBackgroundAI()">✨ Remove Background with AI</button>
-<p class="small">Free AI library. Internet connection required. The first use may take time to download the AI model.</p>
+<p class="small">Uses a free AI library. Internet connection is required. The first use may take time to download the AI model.</p>
 <div class="status" id="status">Upload a photo to start editing.</div>
 </div>
 
 <div class="panel">
 <h2>🌍 Real Photo Backgrounds</h2>
 <div class="controls">
+<div class="control"><label>🌊 Sea Background</label><button onclick="chooseBackground('sea')">Choose Sea</button></div>
+<div class="control"><label>☁️ Sky Background</label><button onclick="chooseBackground('sky')">Choose Sky</button></div>
+<div class="control"><label>⛰️ Mountain Background</label><button onclick="chooseBackground('mountain')">Choose Mountain</button></div>
+<div class="control"><label>🌲 Forest Background</label><button onclick="chooseBackground('forest')">Choose Forest</button></div>
+<div class="control"><label>🪨 Stone Background</label><button onclick="chooseBackground('stone')">Choose Stone</button></div>
 <div class="control">
-<label>🌊 Sea Background</label>
-<button onclick="chooseBackground('sea')">Choose Sea</button>
-</div>
-<div class="control">
-<label>☁️ Sky Background</label>
-<button onclick="chooseBackground('sky')">Choose Sky</button>
-</div>
-<div class="control">
-<label>⛰️ Mountain Background</label>
-<button onclick="chooseBackground('mountain')">Choose Mountain</button>
-</div>
-<div class="control">
-<label>🌲 Forest Background</label>
-<button onclick="chooseBackground('forest')">Choose Forest</button>
-</div>
-<div class="control">
-<label>🪨 Stone Background</label>
-<button onclick="chooseBackground('stone')">Choose Stone</button>
-</div>
-<div class="control">
-<label>🎨 Custom Color</label>
+<label>🎨 Custom Background Color</label>
 <input type="color" id="backgroundColor" value="#ffffff" onchange="chooseBackground('color')">
 </div>
 <div class="control">
@@ -89,31 +73,20 @@ footer a:hover{text-decoration:underline}
 <label class="upload" for="backgroundInput">Choose Background Photo</label>
 <input type="file" id="backgroundInput" accept="image/*">
 </div>
-<div class="control">
-<label>Original Background</label>
-<button onclick="chooseBackground('original')">Original Photo</button>
-</div>
+<div class="control"><label>Original Background</label><button onclick="chooseBackground('original')">Original Photo</button></div>
 </div>
 </div>
 
 <div class="panel">
 <h2>🛠️ Photo Editing Tools</h2>
 <div class="controls">
-<div class="control">
-<label>Brightness</label>
-<input id="brightness" type="range" min="0" max="200" value="100" oninput="renderPhoto()">
-</div>
-<div class="control">
-<label>Contrast</label>
-<input id="contrast" type="range" min="0" max="200" value="100" oninput="renderPhoto()">
-</div>
-<div class="control">
-<label>Zoom</label>
-<input id="zoom" type="range" min="50" max="200" value="100" oninput="renderPhoto()">
-</div>
+<div class="control"><label>Brightness</label><input id="brightness" type="range" min="0" max="200" value="100" oninput="renderPhoto()"></div>
+<div class="control"><label>Contrast</label><input id="contrast" type="range" min="0" max="200" value="100" oninput="renderPhoto()"></div>
+<div class="control"><label>Zoom</label><input id="zoom" type="range" min="50" max="200" value="100" oninput="renderPhoto()"></div>
 <div class="control">
 <label>Smooth Edge</label>
-<input id="smooth" type="range" min="0" max="5" value="0" oninput="renderPhoto()">
+<input id="smooth" type="range" min="0" max="4" value="0" oninput="renderPhoto()">
+<p class="small">Softens rough edges slightly. Too much smoothing can soften photo details.</p>
 </div>
 </div>
 <button onclick="rotatePhoto()">↻ Rotate 90°</button>
@@ -124,18 +97,12 @@ footer a:hover{text-decoration:underline}
 <div class="panel">
 <h2>✂️ Manual Eraser</h2>
 <div class="controls">
-<div class="control">
-<label>Eraser Size</label>
-<input id="eraserSize" type="range" min="5" max="120" value="30">
-</div>
-<div class="control">
-<label>Eraser Tool</label>
-<button onclick="toggleEraser()">Enable / Disable Eraser</button>
-</div>
+<div class="control"><label>Eraser Size</label><input id="eraserSize" type="range" min="5" max="120" value="30"></div>
+<div class="control"><label>Eraser Tool</label><button onclick="toggleEraser()">Enable / Disable Eraser</button></div>
 </div>
 <button onclick="undoErase()">↶ Undo</button>
 <button onclick="clearEraser()">Clear Eraser</button>
-<p class="small">Enable eraser and drag your mouse or finger over the preview to erase parts of the photo.</p>
+<p class="small">Enable eraser and drag your mouse or finger over the preview to erase parts.</p>
 </div>
 
 <div class="panel">
@@ -218,6 +185,7 @@ document.getElementById("photoInput").addEventListener("change",function(e){
  };
  img.onerror=function(){
   status("Photo could not be opened.");
+  URL.revokeObjectURL(url);
  };
  img.src=url;
 });
@@ -237,6 +205,10 @@ function chooseBackground(type){
  backgroundMode=type;
  if(type==="original" || type==="color"){
   backgroundImage=null;
+  renderPhoto();
+  return;
+ }
+ if(type==="custom" && backgroundImage){
   renderPhoto();
   return;
  }
@@ -276,37 +248,29 @@ document.getElementById("backgroundInput").addEventListener("change",function(e)
  };
  img.onerror=function(){
   status("Background photo could not be opened.");
+  URL.revokeObjectURL(url);
  };
  img.src=url;
 });
 
 function drawBackground(){
- if(backgroundMode==="original" && !subjectImage)return;
-
- if(backgroundMode==="original" && subjectImage){
-  if(subjectImage===originalImage){
-   ctx.fillStyle="#ffffff";
-   ctx.fillRect(0,0,canvas.width,canvas.height);
-   return;
-  }
+ if(backgroundMode==="original" && subjectImage===originalImage){
+  ctx.fillStyle="#ffffff";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  return;
  }
-
  if(backgroundMode==="color"){
   ctx.fillStyle=document.getElementById("backgroundColor").value;
   ctx.fillRect(0,0,canvas.width,canvas.height);
   return;
  }
-
  if(backgroundImage){
-  const iw=backgroundImage.width;
-  const ih=backgroundImage.height;
-  const scale=Math.max(canvas.width/iw,canvas.height/ih);
-  const w=iw*scale;
-  const h=ih*scale;
+  const scale=Math.max(canvas.width/backgroundImage.width,canvas.height/backgroundImage.height);
+  const w=backgroundImage.width*scale;
+  const h=backgroundImage.height*scale;
   ctx.drawImage(backgroundImage,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
   return;
  }
-
  ctx.fillStyle="#ffffff";
  ctx.fillRect(0,0,canvas.width,canvas.height);
 }
@@ -321,7 +285,6 @@ function renderPhoto(){
   const brightness=document.getElementById("brightness").value;
   const contrast=document.getElementById("contrast").value;
   const smooth=Number(document.getElementById("smooth").value);
-
   const w=canvas.width*zoom;
   const h=canvas.height*zoom;
 
@@ -351,13 +314,13 @@ async function removeBackgroundAI(){
  }
  const btn=document.getElementById("aiButton");
  btn.disabled=true;
- status("Loading free AI background remover...");
+ status("Loading AI model. Please wait...");
  try{
   const module=await import("https://esm.sh/@imgly/background-removal@1.5.5");
   status("AI is processing your photo. Please wait...");
   const file=document.getElementById("photoInput").files[0];
   const result=await module.removeBackground(file,{
-   model:"small",
+   model:"medium",
    output:{format:"image/png",quality:1}
   });
   const url=URL.createObjectURL(result);
@@ -369,12 +332,13 @@ async function removeBackgroundAI(){
    resetMask();
    renderPhoto();
    URL.revokeObjectURL(url);
-   status("AI background removed successfully!");
+   status("AI background removed. Check the hands and body edges.");
    btn.disabled=false;
    if(!backgroundImage)chooseBackground("sea");
   };
   img.onerror=function(){
    status("AI result could not be loaded. Try again.");
+   URL.revokeObjectURL(url);
    btn.disabled=false;
   };
   img.src=url;
@@ -390,13 +354,11 @@ function rotatePhoto(){
  rotation=(rotation+90)%360;
  renderPhoto();
 }
-
 function flipPhoto(){
  if(!originalImage)return;
  flipped=!flipped;
  renderPhoto();
 }
-
 function resetEditing(){
  if(!originalImage)return;
  rotation=0;
@@ -450,7 +412,6 @@ function undoErase(){
   status("Nothing to undo.");
   return;
  }
- const url=undoStack.pop();
  const img=new Image();
  img.onload=function(){
   maskCtx.clearRect(0,0,canvas.width,canvas.height);
@@ -458,7 +419,7 @@ function undoErase(){
   renderPhoto();
   status("Undo successful.");
  };
- img.src=url;
+ img.src=undoStack.pop();
 }
 
 function clearEraser(){
