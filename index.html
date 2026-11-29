@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sangram AI Photo Studio Pro</title>
-<meta name="description" content="Free online photo editing studio with background removal, text, filters, stickers and more.">
+<meta name="description" content="Free online photo editor. Remove photo backgrounds, add text, stickers, filters and create beautiful photos.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#05070d;color:white;font-family:Arial,sans-serif}
@@ -30,6 +30,10 @@ canvas{max-width:100%;height:auto;touch-action:none;cursor:crosshair}
 footer{text-align:center;padding:25px;background:#090e1c}
 footer a{color:#35baff;text-decoration:none;margin:5px}
 .active{background:#00a86b}
+.articles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.article{background:#111e33;border:1px solid #1c3d66;padding:17px;border-radius:10px}
+.article a{color:#35baff;text-decoration:none;font-weight:bold}
+.article a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -57,11 +61,7 @@ footer a{color:#35baff;text-decoration:none;margin:5px}
 <div class="control"><label>🌲 Forest</label><button onclick="chooseBackground('forest')">Choose Forest</button></div>
 <div class="control"><label>🪨 Sea Rock</label><button onclick="chooseBackground('stone')">Choose Sea Rock</button></div>
 <div class="control"><label>Custom Color</label><input type="color" id="backgroundColor" value="#ffffff" onchange="chooseBackground('color')"></div>
-<div class="control">
-<label>Custom Background Photo</label>
-<label class="upload" for="backgroundInput">Upload Background</label>
-<input type="file" id="backgroundInput" accept="image/*">
-</div>
+<div class="control"><label>Custom Background Photo</label><label class="upload" for="backgroundInput">Upload Background</label><input type="file" id="backgroundInput" accept="image/*"></div>
 </div>
 </div>
 
@@ -89,41 +89,23 @@ footer a{color:#35baff;text-decoration:none;margin:5px}
 <div class="control"><label>Shadow Color</label><input type="color" id="shadowColor" value="#000000"></div>
 <div class="control"><label>Font Size</label><input type="range" id="fontSize" min="12" max="120" value="45"></div>
 <div class="control"><label>Text Opacity</label><input type="range" id="textOpacity" min="10" max="100" value="100"></div>
-<div class="control"><label>Font Style</label>
-<select id="fontFamily">
-<option value="Arial">Arial</option>
-<option value="Georgia">Georgia</option>
-<option value="Impact">Impact</option>
-<option value="Verdana">Verdana</option>
-<option value="Courier New">Courier New</option>
-<option value="Times New Roman">Times New Roman</option>
-</select></div>
+<div class="control"><label>Font Style</label><select id="fontFamily"><option>Arial</option><option>Georgia</option><option>Impact</option><option>Verdana</option><option>Courier New</option><option>Times New Roman</option></select></div>
 <div class="control"><label>Text Rotation</label><input type="range" id="textRotation" min="-180" max="180" value="0"></div>
 <div class="control"><label>Outline Width</label><input type="range" id="outlineWidth" min="0" max="10" value="2"></div>
 <div class="control"><label>Shadow Blur</label><input type="range" id="shadowBlur" min="0" max="30" value="8"></div>
 </div>
-<p>
 <button onclick="addText()">➕ Add Text</button>
 <button onclick="updateSelectedText()">Update Selected Text</button>
 <button onclick="deleteSelectedText()">Delete Selected Text</button>
 <button onclick="toggleBold()">Bold</button>
 <button onclick="toggleItalic()">Italic</button>
-</p>
-<p class="small">Text ko canvas par mouse se drag karke move karo. Text select karne ke liye us par click karo.</p>
+<p class="small">Text ko canvas par drag karke move karo.</p>
 </div>
 
 <div class="panel">
 <h2>😀 Stickers & Emoji</h2>
 <div class="controls">
-<div class="control"><label>Choose Sticker</label>
-<select id="stickerSelect">
-<option>❤️</option><option>⭐</option><option>🌹</option>
-<option>👑</option><option>🎉</option><option>🔥</option>
-<option>😍</option><option>🌈</option><option>🎂</option>
-<option>💐</option><option>🦋</option><option>✨</option>
-<option>🎓</option><option>📸</option><option>🌻</option>
-</select>
-</div>
+<div class="control"><label>Choose Sticker</label><select id="stickerSelect"><option>❤️</option><option>⭐</option><option>🌹</option><option>👑</option><option>🎉</option><option>🔥</option><option>😍</option><option>🌈</option><option>🎂</option><option>💐</option><option>🦋</option><option>✨</option><option>🎓</option><option>📸</option><option>🌻</option></select></div>
 <div class="control"><label>Sticker Size</label><input id="stickerSize" type="range" min="20" max="150" value="65"></div>
 </div>
 <button onclick="addSticker()">Add Sticker</button>
@@ -153,7 +135,6 @@ footer a{color:#35baff;text-decoration:none;margin:5px}
 
 <div class="panel">
 <h2>✂️ Crop Photo</h2>
-<p class="small">Crop ke liye width aur height percentage me set karo.</p>
 <div class="controls">
 <div class="control"><label>Width (%)</label><input id="cropWidth" type="number" min="10" max="100" value="100"></div>
 <div class="control"><label>Height (%)</label><input id="cropHeight" type="number" min="10" max="100" value="100"></div>
@@ -164,9 +145,7 @@ footer a{color:#35baff;text-decoration:none;margin:5px}
 
 <div class="panel">
 <h2>✏️ Manual Eraser</h2>
-<div class="controls">
 <div class="control"><label>Eraser Size</label><input id="eraserSize" type="range" min="5" max="150" value="30"></div>
-</div>
 <button onclick="toggleEraser()" id="eraserButton">Enable Eraser</button>
 <button onclick="undoErase()">Undo Eraser</button>
 <button onclick="clearEraser()">Clear Eraser</button>
@@ -174,20 +153,31 @@ footer a{color:#35baff;text-decoration:none;margin:5px}
 
 <div class="panel">
 <h2>↕️ Move Photo</h2>
-<p class="small">Eraser OFF rakho aur photo ko drag karo. Text ya sticker select karke use bhi drag kar sakte ho.</p>
+<p class="small">Photo ko drag karke move karo. Text aur sticker bhi drag kar sakte ho.</p>
 <button onclick="centerPhoto()">Center Photo</button>
 </div>
 
 <div class="panel">
 <h2>🖼️ Your Photo Studio</h2>
-<div class="canvas-wrap">
-<canvas id="photoCanvas" width="900" height="650"></canvas>
-</div>
+<div class="canvas-wrap"><canvas id="photoCanvas" width="900" height="650"></canvas></div>
 <br>
 <button onclick="downloadPhoto()">⬇ Download PNG</button>
 <button onclick="downloadJPG()">⬇ Download JPG</button>
 <button onclick="undoAction()">↶ Undo</button>
 <button onclick="redoAction()">↷ Redo</button>
+</div>
+
+<!-- PHOTO EDITING ARTICLES -->
+<div class="panel">
+<h2>📚 Photo Editing Tips & Guides</h2>
+<p class="small">Learn photo editing with our free step-by-step guides.</p>
+<div class="articles">
+<div class="article"><h3>Remove Photo Background</h3><p class="small">Learn how to remove a photo background online.</p><a href="how-to-remove-photo-background.html">Read Article →</a></div>
+<div class="article"><h3>Passport Size Photo</h3><p class="small">Learn how to prepare a passport-style photo.</p><a href="how-to-make-passport-size-photo.html">Read Article →</a></div>
+<div class="article"><h3>Photo Editing Tips</h3><p class="small">Simple editing tips for beginners.</p><a href="photo-editing-tips-for-beginners.html">Read Article →</a></div>
+<div class="article"><h3>Photo Background Ideas</h3><p class="small">Discover beautiful background ideas.</p><a href="best-photo-background-ideas.html">Read Article →</a></div>
+<div class="article"><h3>Edit Photos on Mobile</h3><p class="small">Edit your photos using a mobile browser.</p><a href="how-to-edit-photos-on-mobile.html">Read Article →</a></div>
+</div>
 </div>
 
 </div>
@@ -207,20 +197,13 @@ const canvas=document.getElementById("photoCanvas");
 const ctx=canvas.getContext("2d");
 const subjectCanvas=document.createElement("canvas");
 const subjectCtx=subjectCanvas.getContext("2d");
-
 let originalImage=null,subjectImage=null,backgroundImage=null;
-let backgroundMode="original",rotation=0,flipped=false;
-let offsetX=0,offsetY=0,dragging=false,erasing=false;
-let eraserEnabled=false,lastX=0,lastY=0;
-let eraserMask=document.createElement("canvas");
-let maskCtx=eraserMask.getContext("2d");
-let undoStack=[],history=[],redoStack=[];
-let bgCache={},uploadNumber=0;
-let texts=[],stickers=[],selected=null;
-let bold=false,italic=false;
+let backgroundMode="original",rotation=0,flipped=false,offsetX=0,offsetY=0;
+let dragging=false,erasing=false,eraserEnabled=false,lastX=0,lastY=0;
+let eraserMask=document.createElement("canvas"),maskCtx=eraserMask.getContext("2d");
+let undoStack=[],history=[],redoStack=[],bgCache={},uploadNumber=0;
+let texts=[],stickers=[],selected=null,bold=false,italic=false;
 let filterValue="none",borderEnabled=false;
-let crop={x:0,y:0,w:1,h:1};
-
 const backgrounds={
 sea:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600",
 sky:"https://images.unsplash.com/photo-1499346030926-9a72daac6c63?w=1600",
@@ -228,324 +211,94 @@ mountain:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600",
 forest:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600",
 stone:"https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1600"
 };
-
 function status(s){document.getElementById("status").textContent=s}
-function saveHistory(){
- history.push(JSON.stringify({texts,stickers,offsetX,offsetY}));
- if(history.length>30)history.shift();
- redoStack=[];
-}
-function undoAction(){
- if(!history.length){status("Nothing to undo.");return}
- redoStack.push(JSON.stringify({texts,stickers,offsetX,offsetY}));
- const h=JSON.parse(history.pop());
- texts=h.texts;stickers=h.stickers;offsetX=h.offsetX;offsetY=h.offsetY;selected=null;renderPhoto();
-}
-function redoAction(){
- if(!redoStack.length){status("Nothing to redo.");return}
- history.push(JSON.stringify({texts,stickers,offsetX,offsetY}));
- const h=JSON.parse(redoStack.pop());
- texts=h.texts;stickers=h.stickers;offsetX=h.offsetX;offsetY=h.offsetY;selected=null;renderPhoto();
-}
-function resetMask(){
- eraserMask.width=canvas.width;eraserMask.height=canvas.height;
- maskCtx=eraserMask.getContext("2d");undoStack=[];
-}
-function resetSliders(){
- ["brightness","contrast","zoom","smooth","saturation","blur"].forEach(id=>{
- document.getElementById(id).value=id==="zoom"||id==="saturation"?100:0;
- });
- document.getElementById("brightness").value=100;
- document.getElementById("contrast").value=100;
-}
-
+function saveHistory(){history.push(JSON.stringify({texts,stickers,offsetX,offsetY}));if(history.length>30)history.shift();redoStack=[]}
+function undoAction(){if(!history.length)return;redoStack.push(JSON.stringify({texts,stickers,offsetX,offsetY}));const h=JSON.parse(history.pop());texts=h.texts;stickers=h.stickers;offsetX=h.offsetX;offsetY=h.offsetY;selected=null;renderPhoto()}
+function redoAction(){if(!redoStack.length)return;history.push(JSON.stringify({texts,stickers,offsetX,offsetY}));const h=JSON.parse(redoStack.pop());texts=h.texts;stickers=h.stickers;offsetX=h.offsetX;offsetY=h.offsetY;selected=null;renderPhoto()}
+function resetMask(){eraserMask.width=canvas.width;eraserMask.height=canvas.height;maskCtx=eraserMask.getContext("2d");undoStack=[]}
+function resetSliders(){["brightness","contrast","zoom","smooth","saturation","blur"].forEach(id=>document.getElementById(id).value=id==="zoom"||id==="saturation"?100:id==="brightness"||id==="contrast"?100:0)}
 document.getElementById("photoInput").addEventListener("change",function(e){
- const file=e.target.files[0];if(!file)return;
- const thisUpload=++uploadNumber;
- const url=URL.createObjectURL(file),img=new Image();
- img.onload=async()=>{
- originalImage=img;subjectImage=img;backgroundMode="original";backgroundImage=null;
- rotation=0;flipped=false;offsetX=0;offsetY=0;texts=[];stickers=[];selected=null;
- crop={x:0,y:0,w:1,h:1};filterValue="none";borderEnabled=false;
- canvas.width=Math.min(img.naturalWidth,1600);
- canvas.height=Math.round(canvas.width*img.naturalHeight/img.naturalWidth);
- subjectCanvas.width=canvas.width;subjectCanvas.height=canvas.height;
- resetMask();resetSliders();renderPhoto();URL.revokeObjectURL(url);
- removeBackgroundAI(file,thisUpload);
- };
- img.onerror=()=>{status("Photo could not be opened.");URL.revokeObjectURL(url)};
- img.src=url;
+const file=e.target.files[0];if(!file)return;const n=++uploadNumber;const url=URL.createObjectURL(file),img=new Image();
+img.onload=()=>{originalImage=img;subjectImage=img;backgroundMode="original";backgroundImage=null;rotation=0;flipped=false;offsetX=0;offsetY=0;texts=[];stickers=[];selected=null;filterValue="none";borderEnabled=false;canvas.width=Math.min(img.naturalWidth,1600);canvas.height=Math.round(canvas.width*img.naturalHeight/img.naturalWidth);subjectCanvas.width=canvas.width;subjectCanvas.height=canvas.height;resetMask();resetSliders();renderPhoto();URL.revokeObjectURL(url);removeBackgroundAI(file,n)};
+img.onerror=()=>{status("Photo could not be opened.");URL.revokeObjectURL(url)};img.src=url
 });
-
 async function removeBackgroundAI(file,n){
- status("AI model loading. Please wait...");
- try{
- const module=await import("https://esm.sh/@imgly/background-removal@1.5.5");
- if(n!==uploadNumber)return;
- status("AI is removing background...");
- const result=await module.removeBackground(file,{model:"medium",output:{format:"image/png",quality:1}});
- if(n!==uploadNumber)return;
- const url=URL.createObjectURL(result),img=new Image();
- img.onload=()=>{
- if(n!==uploadNumber){URL.revokeObjectURL(url);return}
- subjectImage=img;resetMask();renderPhoto();URL.revokeObjectURL(url);
- status("AI background removed! Choose a new background.");
- };
- img.onerror=()=>{URL.revokeObjectURL(url);status("AI result could not load.")};
- img.src=url;
- }catch(err){console.error(err);if(n===uploadNumber)status("AI error. Check internet. Original photo is still available.")}
-}
-
+status("AI model loading. Please wait...");
+try{const module=await import("https://esm.sh/@imgly/background-removal@1.5.5");if(n!==uploadNumber)return;status("AI is removing background...");const result=await module.removeBackground(file,{model:"medium",output:{format:"image/png",quality:1}});if(n!==uploadNumber)return;const url=URL.createObjectURL(result),img=new Image();img.onload=()=>{if(n!==uploadNumber){URL.revokeObjectURL(url);return}subjectImage=img;resetMask();renderPhoto();URL.revokeObjectURL(url);status("AI background removed! Choose a new background.")};img.onerror=()=>{URL.revokeObjectURL(url);status("AI result could not load.")};img.src=url}
+catch(err){console.error(err);if(n===uploadNumber)status("AI error. Check internet. Original photo is still available.")}}
 function chooseBackground(type){
- if(!originalImage){status("Upload a photo first.");return}
- backgroundMode=type;
- if(type==="color"){backgroundImage=null;renderPhoto();return}
- if(bgCache[type]){backgroundImage=bgCache[type];renderPhoto();return}
- status("Loading background...");
- const img=new Image();img.crossOrigin="anonymous";
- img.onload=()=>{bgCache[type]=img;if(backgroundMode===type){backgroundImage=img;renderPhoto();status("Background applied!")}};
- img.onerror=()=>status("Background could not load.");
- img.src=backgrounds[type];
+if(!originalImage){status("Upload a photo first.");return}backgroundMode=type;
+if(type==="color"){backgroundImage=null;renderPhoto();return}
+if(bgCache[type]){backgroundImage=bgCache[type];renderPhoto();return}
+status("Loading background...");const img=new Image();img.crossOrigin="anonymous";
+img.onload=()=>{bgCache[type]=img;if(backgroundMode===type){backgroundImage=img;renderPhoto();status("Background applied!")}};
+img.onerror=()=>status("Background could not load.");img.src=backgrounds[type]
 }
 document.getElementById("backgroundInput").addEventListener("change",e=>{
- const file=e.target.files[0];if(!file)return;
- const url=URL.createObjectURL(file),img=new Image();
- img.onload=()=>{backgroundImage=img;backgroundMode="custom";renderPhoto();URL.revokeObjectURL(url);status("Custom background applied!")};
- img.onerror=()=>{URL.revokeObjectURL(url);status("Could not open background.")};
- img.src=url;
+const file=e.target.files[0];if(!file)return;const url=URL.createObjectURL(file),img=new Image();
+img.onload=()=>{backgroundImage=img;backgroundMode="custom";renderPhoto();URL.revokeObjectURL(url);status("Custom background applied!")};
+img.onerror=()=>{URL.revokeObjectURL(url);status("Could not open background.")};img.src=url
 });
-
 function drawBackground(){
- if(backgroundMode==="color"){ctx.fillStyle=document.getElementById("backgroundColor").value;ctx.fillRect(0,0,canvas.width,canvas.height);return}
- if(backgroundMode==="original"&&subjectImage===originalImage){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);return}
- if(backgroundImage){
- const s=Math.max(canvas.width/backgroundImage.width,canvas.height/backgroundImage.height);
- const w=backgroundImage.width*s,h=backgroundImage.height*s;
- ctx.drawImage(backgroundImage,(canvas.width-w)/2,(canvas.height-h)/2,w,h);return
- }
- ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+if(backgroundMode==="color"){ctx.fillStyle=document.getElementById("backgroundColor").value;ctx.fillRect(0,0,canvas.width,canvas.height);return}
+if(backgroundMode==="original"&&subjectImage===originalImage){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);return}
+if(backgroundImage){const s=Math.max(canvas.width/backgroundImage.width,canvas.height/backgroundImage.height),w=backgroundImage.width*s,h=backgroundImage.height*s;ctx.drawImage(backgroundImage,(canvas.width-w)/2,(canvas.height-h)/2,w,h);return}
+ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height)
 }
-
 function renderPhoto(){
- if(!originalImage)return;
- ctx.clearRect(0,0,canvas.width,canvas.height);drawBackground();
- if(subjectImage){
- subjectCtx.clearRect(0,0,canvas.width,canvas.height);
- const z=Number(document.getElementById("zoom").value)/100;
- const b=document.getElementById("brightness").value;
- const c=document.getElementById("contrast").value;
- const sat=document.getElementById("saturation").value;
- const blur=document.getElementById("blur").value;
- const smooth=Number(document.getElementById("smooth").value);
- const w=canvas.width*z,h=canvas.height*z;
- subjectCtx.save();
- subjectCtx.translate(canvas.width/2+offsetX,canvas.height/2+offsetY);
- subjectCtx.rotate(rotation*Math.PI/180);subjectCtx.scale(flipped?-1:1,1);
- subjectCtx.filter=`brightness(${b}%) contrast(${c}%) saturate(${sat}%) blur(${blur}px)`;
- if(smooth&&subjectImage!==originalImage)subjectCtx.filter+=` blur(${smooth/2}px)`;
- subjectCtx.drawImage(subjectImage,-w/2,-h/2,w,h);subjectCtx.restore();
- subjectCtx.filter="none";
- if(subjectImage!==originalImage){
- subjectCtx.save();subjectCtx.globalCompositeOperation="destination-out";
- subjectCtx.drawImage(eraserMask,0,0);subjectCtx.restore();
- }
- ctx.drawImage(subjectCanvas,0,0);
- }
- ctx.save();
- ctx.filter=filterValue;
- // Filters apply to the photo layer; overlays are drawn afterward.
- // Re-rendering the photo layer with a filter preserves editable text.
- if(filterValue!=="none"){
- const temp=document.createElement("canvas");temp.width=canvas.width;temp.height=canvas.height;
- temp.getContext("2d").drawImage(canvas,0,0);
- ctx.clearRect(0,0,canvas.width,canvas.height);drawBackground();
- ctx.filter=filterValue;ctx.drawImage(temp,0,0);ctx.filter="none";
- }
- ctx.restore();
- texts.forEach((t,i)=>{
- ctx.save();ctx.globalAlpha=t.opacity;
- ctx.translate(t.x,t.y);ctx.rotate(t.rotation*Math.PI/180);
- ctx.font=`${t.italic?"italic ":""}${t.bold?"bold ":""}${t.size}px ${t.font}`;
- ctx.textAlign="center";ctx.textBaseline="middle";
- ctx.shadowColor=t.shadow;ctx.shadowBlur=t.shadowBlur;
- ctx.lineWidth=t.outlineWidth;ctx.strokeStyle=t.outline;
- if(t.outlineWidth>0)ctx.strokeText(t.text,0,0);
- ctx.fillStyle=t.color;ctx.fillText(t.text,0,0);
- ctx.restore();
- });
- stickers.forEach(s=>{
- ctx.save();ctx.font=`${s.size}px Arial`;ctx.textAlign="center";ctx.textBaseline="middle";
- ctx.fillText(s.emoji,s.x,s.y);ctx.restore();
- });
- if(borderEnabled){
- const bw=Number(document.getElementById("borderWidth").value);
- ctx.strokeStyle=document.getElementById("borderColor").value;ctx.lineWidth=bw;
- ctx.strokeRect(bw/2,bw/2,canvas.width-bw,canvas.height-bw);
- }
+if(!originalImage)return;ctx.clearRect(0,0,canvas.width,canvas.height);drawBackground();
+if(subjectImage){
+subjectCtx.clearRect(0,0,canvas.width,canvas.height);
+const z=Number(document.getElementById("zoom").value)/100,b=document.getElementById("brightness").value,c=document.getElementById("contrast").value,sat=document.getElementById("saturation").value,blur=document.getElementById("blur").value,smooth=Number(document.getElementById("smooth").value);
+const w=canvas.width*z,h=canvas.height*z;
+subjectCtx.save();subjectCtx.translate(canvas.width/2+offsetX,canvas.height/2+offsetY);subjectCtx.rotate(rotation*Math.PI/180);subjectCtx.scale(flipped?-1:1,1);
+subjectCtx.filter=`brightness(${b}%) contrast(${c}%) saturate(${sat}%) blur(${blur}px)`;
+if(smooth&&subjectImage!==originalImage)subjectCtx.filter+=` blur(${smooth/2}px)`;
+subjectCtx.drawImage(subjectImage,-w/2,-h/2,w,h);subjectCtx.restore();subjectCtx.filter="none";
+if(subjectImage!==originalImage){subjectCtx.save();subjectCtx.globalCompositeOperation="destination-out";subjectCtx.drawImage(eraserMask,0,0);subjectCtx.restore()}
+ctx.drawImage(subjectCanvas,0,0)
 }
-
+if(filterValue!=="none"){const temp=document.createElement("canvas");temp.width=canvas.width;temp.height=canvas.height;temp.getContext("2d").drawImage(canvas,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);drawBackground();ctx.filter=filterValue;ctx.drawImage(temp,0,0);ctx.filter="none"}
+texts.forEach(t=>{ctx.save();ctx.globalAlpha=t.opacity;ctx.translate(t.x,t.y);ctx.rotate(t.rotation*Math.PI/180);ctx.font=`${t.italic?"italic ":""}${t.bold?"bold ":""}${t.size}px ${t.font}`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor=t.shadow;ctx.shadowBlur=t.shadowBlur;ctx.lineWidth=t.outlineWidth;ctx.strokeStyle=t.outline;if(t.outlineWidth>0)ctx.strokeText(t.text,0,0);ctx.fillStyle=t.color;ctx.fillText(t.text,0,0);ctx.restore()});
+stickers.forEach(s=>{ctx.save();ctx.font=`${s.size}px Arial`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(s.emoji,s.x,s.y);ctx.restore()});
+if(borderEnabled){const bw=Number(document.getElementById("borderWidth").value);ctx.strokeStyle=document.getElementById("borderColor").value;ctx.lineWidth=bw;ctx.strokeRect(bw/2,bw/2,canvas.width-bw,canvas.height-bw)}
+}
 function addText(){
- if(!originalImage){status("Upload a photo first.");return}
- const value=document.getElementById("textInput").value.trim();
- if(!value){status("Enter text first.");return}
- saveHistory();
- texts.push({
- text:value,x:canvas.width/2,y:canvas.height/2,
- color:document.getElementById("textColor").value,
- outline:document.getElementById("outlineColor").value,
- shadow:document.getElementById("shadowColor").value,
- size:Number(document.getElementById("fontSize").value),
- opacity:Number(document.getElementById("textOpacity").value)/100,
- font:document.getElementById("fontFamily").value,
- rotation:Number(document.getElementById("textRotation").value),
- outlineWidth:Number(document.getElementById("outlineWidth").value),
- shadowBlur:Number(document.getElementById("shadowBlur").value),
- bold,italic
- });
- selected={type:"text",index:texts.length-1};renderPhoto();status("Text added! Drag it on the photo.");
+if(!originalImage){status("Upload a photo first.");return}const value=document.getElementById("textInput").value.trim();if(!value){status("Enter text first.");return}saveHistory();
+texts.push({text:value,x:canvas.width/2,y:canvas.height/2,color:document.getElementById("textColor").value,outline:document.getElementById("outlineColor").value,shadow:document.getElementById("shadowColor").value,size:Number(document.getElementById("fontSize").value),opacity:Number(document.getElementById("textOpacity").value)/100,font:document.getElementById("fontFamily").value,rotation:Number(document.getElementById("textRotation").value),outlineWidth:Number(document.getElementById("outlineWidth").value),shadowBlur:Number(document.getElementById("shadowBlur").value),bold,italic});
+selected={type:"text",index:texts.length-1};renderPhoto();status("Text added! Drag it on the photo.")
 }
 function updateSelectedText(){
- if(!selected||selected.type!=="text"){status("Select a text first.");return}
- const t=texts[selected.index];if(!t)return;
- saveHistory();t.text=document.getElementById("textInput").value||t.text;
- t.color=document.getElementById("textColor").value;
- t.outline=document.getElementById("outlineColor").value;
- t.shadow=document.getElementById("shadowColor").value;
- t.size=Number(document.getElementById("fontSize").value);
- t.opacity=Number(document.getElementById("textOpacity").value)/100;
- t.font=document.getElementById("fontFamily").value;
- t.rotation=Number(document.getElementById("textRotation").value);
- t.outlineWidth=Number(document.getElementById("outlineWidth").value);
- t.shadowBlur=Number(document.getElementById("shadowBlur").value);
- t.bold=bold;t.italic=italic;renderPhoto();status("Text updated!");
+if(!selected||selected.type!=="text"){status("Select a text first.");return}const t=texts[selected.index];if(!t)return;saveHistory();
+t.text=document.getElementById("textInput").value||t.text;t.color=document.getElementById("textColor").value;t.outline=document.getElementById("outlineColor").value;t.shadow=document.getElementById("shadowColor").value;t.size=Number(document.getElementById("fontSize").value);t.opacity=Number(document.getElementById("textOpacity").value)/100;t.font=document.getElementById("fontFamily").value;t.rotation=Number(document.getElementById("textRotation").value);t.outlineWidth=Number(document.getElementById("outlineWidth").value);t.shadowBlur=Number(document.getElementById("shadowBlur").value);t.bold=bold;t.italic=italic;renderPhoto();status("Text updated!")
 }
-function deleteSelectedText(){
- if(!selected||selected.type!=="text")return;
- saveHistory();texts.splice(selected.index,1);selected=null;renderPhoto();
-}
+function deleteSelectedText(){if(!selected||selected.type!=="text")return;saveHistory();texts.splice(selected.index,1);selected=null;renderPhoto()}
 function toggleBold(){bold=!bold;status(bold?"Bold enabled":"Bold disabled")}
 function toggleItalic(){italic=!italic;status(italic?"Italic enabled":"Italic disabled")}
-
-function addSticker(){
- if(!originalImage){status("Upload a photo first.");return}
- saveHistory();
- stickers.push({emoji:document.getElementById("stickerSelect").value,x:canvas.width/2,y:canvas.height/2,size:Number(document.getElementById("stickerSize").value)});
- selected={type:"sticker",index:stickers.length-1};renderPhoto();
-}
-function deleteSelectedSticker(){
- if(!selected||selected.type!=="sticker")return;
- saveHistory();stickers.splice(selected.index,1);selected=null;renderPhoto();
-}
+function addSticker(){if(!originalImage){status("Upload a photo first.");return}saveHistory();stickers.push({emoji:document.getElementById("stickerSelect").value,x:canvas.width/2,y:canvas.height/2,size:Number(document.getElementById("stickerSize").value)});selected={type:"sticker",index:stickers.length-1};renderPhoto()}
+function deleteSelectedSticker(){if(!selected||selected.type!=="sticker")return;saveHistory();stickers.splice(selected.index,1);selected=null;renderPhoto()}
 function setFilter(f){filterValue=f;renderPhoto();status("Filter applied!")}
 function applyBorder(){borderEnabled=true;renderPhoto();status("Border applied!")}
 function removeBorder(){borderEnabled=false;renderPhoto();status("Border removed!")}
-
-function cropPhoto(){
- if(!originalImage)return;
- const w=Math.max(10,Math.min(100,Number(document.getElementById("cropWidth").value)||100))/100;
- const h=Math.max(10,Math.min(100,Number(document.getElementById("cropHeight").value)||100))/100;
- crop={x:(1-w)/2,y:(1-h)/2,w,h};
- const temp=document.createElement("canvas");
- temp.width=Math.round(canvas.width*w);temp.height=Math.round(canvas.height*h);
- temp.getContext("2d").drawImage(canvas,canvas.width*crop.x,canvas.height*crop.y,canvas.width*w,canvas.height*h,0,0,temp.width,temp.height);
- canvas.width=temp.width;canvas.height=temp.height;
- subjectCanvas.width=canvas.width;subjectCanvas.height=canvas.height;
- subjectCtx.clearRect(0,0,canvas.width,canvas.height);subjectCtx.drawImage(temp,0,0);
- subjectImage=subjectCanvas;originalImage=subjectCanvas;backgroundMode="original";backgroundImage=null;
- resetMask();texts.forEach(t=>{t.x-=temp.width*crop.x;t.y-=temp.height*crop.y});
- stickers.forEach(s=>{s.x-=temp.width*crop.x;s.y-=temp.height*crop.y});
- renderPhoto();status("Crop applied. Restore Original Size is not available after crop; upload again for the original.");
-}
+function cropPhoto(){if(!originalImage)return;const w=Math.max(10,Math.min(100,Number(document.getElementById("cropWidth").value)||100))/100,h=Math.max(10,Math.min(100,Number(document.getElementById("cropHeight").value)||100))/100;const x=(1-w)/2,y=(1-h)/2,temp=document.createElement("canvas");temp.width=Math.round(canvas.width*w);temp.height=Math.round(canvas.height*h);temp.getContext("2d").drawImage(canvas,canvas.width*x,canvas.height*y,canvas.width*w,canvas.height*h,0,0,temp.width,temp.height);canvas.width=temp.width;canvas.height=temp.height;subjectCanvas.width=canvas.width;subjectCanvas.height=canvas.height;subjectCtx.clearRect(0,0,canvas.width,canvas.height);subjectCtx.drawImage(temp,0,0);subjectImage=subjectCanvas;originalImage=subjectCanvas;backgroundMode="original";backgroundImage=null;resetMask();texts.forEach(t=>{t.x-=temp.width*x;t.y-=temp.height*y});stickers.forEach(s=>{s.x-=temp.width*x;s.y-=temp.height*y});renderPhoto();status("Crop applied. Upload original again to restore.")}
 function restoreCrop(){status("To restore the original photo after cropping, upload it again.")}
-
-function toggleEraser(){
- if(!originalImage){status("Upload a photo first.");return}
- if(subjectImage===originalImage){status("Wait for AI background removal first.");return}
- eraserEnabled=!eraserEnabled;
- document.getElementById("eraserButton").classList.toggle("active",eraserEnabled);
- status(eraserEnabled?"Eraser enabled. Drag on the person.":"Eraser disabled.");
-}
+function toggleEraser(){if(!originalImage){status("Upload a photo first.");return}if(subjectImage===originalImage){status("Wait for AI background removal first.");return}eraserEnabled=!eraserEnabled;document.getElementById("eraserButton").classList.toggle("active",eraserEnabled);status(eraserEnabled?"Eraser enabled. Drag on the person.":"Eraser disabled.")}
 function saveUndoErase(){undoStack.push(eraserMask.toDataURL());if(undoStack.length>20)undoStack.shift()}
-function eraseAt(p){
- const size=Number(document.getElementById("eraserSize").value);
- maskCtx.fillStyle="#000";maskCtx.beginPath();maskCtx.arc(p.x,p.y,size/2,0,Math.PI*2);maskCtx.fill();renderPhoto();
-}
-function undoErase(){
- if(!undoStack.length){status("Nothing to undo.");return}
- const img=new Image();img.onload=()=>{maskCtx.clearRect(0,0,canvas.width,canvas.height);maskCtx.drawImage(img,0,0,canvas.width,canvas.height);renderPhoto()};img.src=undoStack.pop();
-}
+function eraseAt(p){const size=Number(document.getElementById("eraserSize").value);maskCtx.fillStyle="#000";maskCtx.beginPath();maskCtx.arc(p.x,p.y,size/2,0,Math.PI*2);maskCtx.fill();renderPhoto()}
+function undoErase(){if(!undoStack.length){status("Nothing to undo.");return}const img=new Image();img.onload=()=>{maskCtx.clearRect(0,0,canvas.width,canvas.height);maskCtx.drawImage(img,0,0,canvas.width,canvas.height);renderPhoto()};img.src=undoStack.pop()}
 function clearEraser(){resetMask();renderPhoto();status("Eraser cleared.")}
-
-function getPoint(e){
- const r=canvas.getBoundingClientRect();
- return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
-}
-function findOverlay(p){
- for(let i=texts.length-1;i>=0;i--){
- const t=texts[i];if(Math.abs(p.x-t.x)<Math.max(50,t.size*texts[i].text.length*.35)&&Math.abs(p.y-t.y)<t.size*1.3)return {type:"text",index:i};
- }
- for(let i=stickers.length-1;i>=0;i--){
- const s=stickers[i];if(Math.abs(p.x-s.x)<s.size&&Math.abs(p.y-s.y)<s.size)return {type:"sticker",index:i};
- }
- return null;
-}
-canvas.addEventListener("pointerdown",e=>{
- if(!originalImage)return;
- const p=getPoint(e);lastX=p.x;lastY=p.y;
- if(eraserEnabled){
- erasing=true;saveUndoErase();canvas.setPointerCapture(e.pointerId);eraseAt(p);return;
- }
- selected=findOverlay(p);
- if(selected){saveHistory();dragging=true}
- else{dragging=true;selected=null}
- canvas.setPointerCapture(e.pointerId);
-});
-canvas.addEventListener("pointermove",e=>{
- if(!dragging&&!erasing)return;
- const p=getPoint(e);
- if(erasing){
- const size=Number(document.getElementById("eraserSize").value);
- maskCtx.strokeStyle="#000";maskCtx.lineWidth=size;maskCtx.lineCap="round";
- maskCtx.beginPath();maskCtx.moveTo(lastX,lastY);maskCtx.lineTo(p.x,p.y);maskCtx.stroke();renderPhoto();
- }else if(selected){
- const item=selected.type==="text"?texts[selected.index]:stickers[selected.index];
- if(item){item.x+=p.x-lastX;item.y+=p.y-lastY;renderPhoto()}
- }else{
- offsetX+=p.x-lastX;offsetY+=p.y-lastY;renderPhoto();
- }
- lastX=p.x;lastY=p.y;
-});
+function getPoint(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+function findOverlay(p){for(let i=texts.length-1;i>=0;i--){const t=texts[i];if(Math.abs(p.x-t.x)<Math.max(50,t.size*t.text.length*.35)&&Math.abs(p.y-t.y)<t.size*1.3)return{type:"text",index:i}}for(let i=stickers.length-1;i>=0;i--){const s=stickers[i];if(Math.abs(p.x-s.x)<s.size&&Math.abs(p.y-s.y)<s.size)return{type:"sticker",index:i}}return null}
+canvas.addEventListener("pointerdown",e=>{if(!originalImage)return;const p=getPoint(e);lastX=p.x;lastY=p.y;if(eraserEnabled){erasing=true;saveUndoErase();canvas.setPointerCapture(e.pointerId);eraseAt(p);return}selected=findOverlay(p);if(selected)saveHistory();dragging=true;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{if(!dragging&&!erasing)return;const p=getPoint(e);if(erasing){const size=Number(document.getElementById("eraserSize").value);maskCtx.strokeStyle="#000";maskCtx.lineWidth=size;maskCtx.lineCap="round";maskCtx.beginPath();maskCtx.moveTo(lastX,lastY);maskCtx.lineTo(p.x,p.y);maskCtx.stroke();renderPhoto()}else if(selected){const item=selected.type==="text"?texts[selected.index]:stickers[selected.index];if(item){item.x+=p.x-lastX;item.y+=p.y-lastY;renderPhoto()}}else{offsetX+=p.x-lastX;offsetY+=p.y-lastY;renderPhoto()}lastX=p.x;lastY=p.y});
 function stopPointer(){dragging=false;erasing=false}
-canvas.addEventListener("pointerup",stopPointer);
-canvas.addEventListener("pointercancel",stopPointer);
-canvas.addEventListener("lostpointercapture",stopPointer);
-
+canvas.addEventListener("pointerup",stopPointer);canvas.addEventListener("pointercancel",stopPointer);canvas.addEventListener("lostpointercapture",stopPointer);
 function rotatePhoto(){if(!originalImage)return;rotation=(rotation+90)%360;renderPhoto()}
 function flipPhoto(){if(!originalImage)return;flipped=!flipped;renderPhoto()}
 function centerPhoto(){offsetX=0;offsetY=0;renderPhoto()}
-function resetEditing(){
- if(!originalImage)return;
- rotation=0;flipped=false;offsetX=0;offsetY=0;filterValue="none";borderEnabled=false;
- resetSliders();resetMask();eraserEnabled=false;
- document.getElementById("eraserButton").classList.remove("active");
- renderPhoto();status("Photo adjustments reset.");
-}
-function downloadPhoto(){
- if(!originalImage){status("Upload a photo first.");return}
- try{
- renderPhoto();const link=document.createElement("a");
- link.download="Sangram-AI-Photo.png";link.href=canvas.toDataURL("image/png");link.click();
- status("PNG downloaded!");
- }catch(e){status("Download failed. Try removing a custom background or using another image.")}
-}
-function downloadJPG(){
- if(!originalImage){status("Upload a photo first.");return}
- try{
- renderPhoto();const link=document.createElement("a");
- link.download="Sangram-AI-Photo.jpg";link.href=canvas.toDataURL("image/jpeg",.95);link.click();
- status("JPG downloaded!");
- }catch(e){status("Download failed. Try another background.")}
-}
+function resetEditing(){if(!originalImage)return;rotation=0;flipped=false;offsetX=0;offsetY=0;filterValue="none";borderEnabled=false;resetSliders();resetMask();eraserEnabled=false;document.getElementById("eraserButton").classList.remove("active");renderPhoto();status("Photo adjustments reset.")}
+function downloadPhoto(){if(!originalImage){status("Upload a photo first.");return}try{renderPhoto();const link=document.createElement("a");link.download="Sangram-AI-Photo.png";link.href=canvas.toDataURL("image/png");link.click();status("PNG downloaded!")}catch(e){status("Download failed. Try another image.")}}
+function downloadJPG(){if(!originalImage){status("Upload a photo first.");return}try{renderPhoto();const link=document.createElement("a");link.download="Sangram-AI-Photo.jpg";link.href=canvas.toDataURL("image/jpeg",.95);link.click();status("JPG downloaded!")}catch(e){status("Download failed. Try another image.")}}
 </script>
 </body>
 </html>
