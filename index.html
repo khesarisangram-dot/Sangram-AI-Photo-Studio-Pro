@@ -8,113 +8,32 @@
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#edf2f8;
- color:#172033
-}
-header{
- background:linear-gradient(120deg,#102044,#1766bd);
- color:white;
- text-align:center;
- padding:22px 10px
-}
+body{margin:0;font-family:Arial;background:#edf2f8;color:#172033}
+header{background:linear-gradient(120deg,#102044,#1766bd);color:white;text-align:center;padding:22px 10px}
 header h1{margin:0;font-size:25px}
 header p{margin:8px 0 0}
-.layout{
- max-width:1400px;
- margin:20px auto;
- padding:12px;
- display:grid;
- grid-template-columns:minmax(0,1fr) 320px;
- gap:18px;
- align-items:start
-}
-.editor,.sidebar,.articles{
- background:white;
- border-radius:14px;
- padding:16px;
- box-shadow:0 3px 14px #0001
-}
+.layout{max-width:1400px;margin:20px auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.editor,.sidebar,.articles{background:white;border-radius:14px;padding:16px;box-shadow:0 3px 14px #0001}
 .editor{text-align:center;min-width:0}
 .sidebar{display:flex;flex-direction:column;gap:14px}
-.sidebar section{
- border-bottom:1px solid #e5e7eb;
- padding-bottom:13px
-}
+.sidebar section{border-bottom:1px solid #e5e7eb;padding-bottom:13px}
 h2{font-size:19px}
 h3{font-size:15px;margin:5px 0 10px}
-#canvas{
- display:block;
- width:100%;
- max-width:720px;
- height:auto;
- aspect-ratio:1/1;
- margin:15px auto;
- background:#ddd;
- border:1px solid #bbb;
- border-radius:9px;
- touch-action:none
-}
-button,.upload{
- background:#1766bd;
- color:white;
- border:0;
- border-radius:7px;
- padding:10px 12px;
- font-weight:bold;
- font-size:13px;
- cursor:pointer
-}
+#canvas{display:block;width:100%;max-width:600px;height:auto;aspect-ratio:3/4;margin:15px auto;background-color:#ddd;background-image:linear-gradient(45deg,#ccc 25%,transparent 25%),linear-gradient(-45deg,#ccc 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ccc 75%),linear-gradient(-45deg,transparent 75%,#ccc 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;border:1px solid #bbb;border-radius:9px;touch-action:none}
+button{background:#1766bd;color:white;border:0;border-radius:7px;padding:10px 12px;font-weight:bold;font-size:13px;cursor:pointer}
 button:hover{background:#104b8d}
 button:disabled{opacity:.5;cursor:wait}
-input,select{
- width:100%;
- padding:9px;
- border:1px solid #ccd2dc;
- border-radius:7px;
- margin:5px 0
-}
-.side-buttons{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:7px
-}
+input{width:100%;padding:9px;border:1px solid #ccd2dc;border-radius:7px;margin:5px 0}
+.side-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .side-buttons button{width:100%}
-.controls{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:8px
-}
-.status{
- background:#eaf3ff;
- color:#14539a;
- padding:10px;
- border-radius:8px;
- font-size:13px;
- margin-top:10px
-}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.status{background:#eaf3ff;color:#14539a;padding:10px;border-radius:8px;font-size:13px;margin-top:10px}
 .hint{font-size:12px;color:#777;line-height:1.5}
-.articles{
- max-width:1100px;
- margin:20px auto;
- line-height:1.7
-}
-footer{
- background:#102044;
- color:white;
- text-align:center;
- padding:25px
-}
+.articles{max-width:1100px;margin:20px auto;line-height:1.7}
+footer{background:#102044;color:white;text-align:center;padding:25px}
 footer a{color:#9ed0ff;margin:8px}
 @media(max-width:800px){
- .layout{
-  grid-template-columns:1fr;
-  margin:8px;
-  padding:8px
- }
+ .layout{grid-template-columns:1fr;margin:8px;padding:8px}
  .sidebar{order:2}
  .editor{order:1}
 }
@@ -132,15 +51,9 @@ footer a{color:#9ed0ff;margin:8px}
 
 <div class="editor">
 <h2>📷 Photo Editor</h2>
-
 <input type="file" id="upload" accept="image/*">
-
-<canvas id="canvas" width="900" height="900"></canvas>
-
-<div class="status" id="status">
-Upload your photo to start.
-</div>
-
+<canvas id="canvas" width="900" height="1200"></canvas>
+<div class="status" id="status">Upload your photo to start.</div>
 <div class="controls" style="margin-top:12px">
 <button onclick="undo()">↩ Undo</button>
 <button onclick="resetPhoto()">Reset</button>
@@ -152,14 +65,12 @@ Upload your photo to start.
 
 <section>
 <h3>🤖 AI Background Remover</h3>
-<button id="removeBtn" style="width:100%" onclick="removeBG()">
-Remove Background
-</button>
+<button id="removeBtn" style="width:100%" onclick="removeBG()">Remove Background</button>
 <p class="hint">Internet required. First use may take some time.</p>
 </section>
 
 <section>
-<h3>🌄 Real Photo Backgrounds</h3>
+<h3>🌄 Background Options</h3>
 <div class="side-buttons">
 <button onclick="setBg('sea')">🌊 Sea</button>
 <button onclick="setBg('stone')">🪨 Stone</button>
@@ -171,9 +82,7 @@ Remove Background
 <button onclick="setBg('black')">Black</button>
 <button onclick="setBg('none')">Transparent</button>
 </div>
-<p class="hint">
-Pehle AI Background Remove karo, phir naya background select karo.
-</p>
+<p class="hint">Person ke peeche naya background lagane ke liye pehle AI Background Remove karo.</p>
 </section>
 
 <section>
@@ -242,9 +151,7 @@ Pehle AI Background Remove karo, phir naya background select karo.
 <h3>🧽 Manual Eraser</h3>
 <label class="hint">Eraser size</label>
 <input type="range" id="eraserSize" min="5" max="100" value="30">
-<button id="eraserBtn" style="width:100%" onclick="toggleEraser()">
-Enable Eraser
-</button>
+<button id="eraserBtn" style="width:100%" onclick="toggleEraser()">Enable Eraser</button>
 </section>
 
 </aside>
@@ -271,13 +178,25 @@ Enable Eraser
 <script>
 const canvas=document.getElementById("canvas");
 const ctx=canvas.getContext("2d");
-const W=900,H=900;
+const W=900,H=1200;
 
-let photo=null,original=null,bgImage=null,stockBgImage=null;
+let photo=null;
+let original=null;
+let bgImage=null;
+let stockBgImage=null;
 let bg="sea";
-let rotation=0,flipX=1,scale=1,offsetX=0,offsetY=0;
-let filterValue="none",objects=[];
-let history=[],eraser=false,drawing=false;
+
+let rotation=0;
+let flipX=1;
+let scale=1;
+let offsetX=0;
+let offsetY=0;
+
+let filterValue="none";
+let objects=[];
+let history=[];
+let eraser=false;
+let drawing=false;
 
 function msg(t){
  document.getElementById("status").textContent=t;
@@ -297,9 +216,14 @@ function saveHistory(){
 
  history.push({
   photo:copyCanvas(photo),
-  bg,bgImage:copyCanvas(bgImage),
-  rotation,flipX,scale,offsetX,offsetY,
-  filterValue,
+  bg:bg,
+  bgImage:copyCanvas(bgImage),
+  rotation:rotation,
+  flipX:flipX,
+  scale:scale,
+  offsetX:offsetX,
+  offsetY:offsetY,
+  filterValue:filterValue,
   objects:objects.map(o=>({...o}))
  });
 
@@ -326,6 +250,7 @@ function undo(){
  msg("Undo successful.");
 }
 
+/* Background photos */
 const backgroundPhotos={
  sea:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1200&q=85",
  stone:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=85",
@@ -335,9 +260,16 @@ const backgroundPhotos={
  beach:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=85"
 };
 
-function drawBackground(){
- ctx.clearRect(0,0,W,H);
+const fallbackColors={
+ sea:["#0077b6","#90e0ef"],
+ stone:["#777777","#222222"],
+ mountain:["#a8dadc","#355070"],
+ forest:["#31572c","#90a955"],
+ sunset:["#ff512f","#dd2476"],
+ beach:["#f6d365","#fda085"]
+};
 
+function drawBackground(){
  if(bgImage){
   const r=Math.max(W/bgImage.width,H/bgImage.height);
   const w=bgImage.width*r;
@@ -356,26 +288,38 @@ function drawBackground(){
 
  if(bg==="none")return;
 
- const colors={
-  sea:["#0077b6","#90e0ef"],
-  stone:["#777777","#222222"],
-  mountain:["#a8dadc","#355070"],
-  forest:["#31572c","#90a955"],
-  sunset:["#ff512f","#dd2476"],
-  beach:["#f6d365","#fda085"]
- };
-
- if(colors[bg]){
+ if(fallbackColors[bg]){
+  const colors=fallbackColors[bg];
   const g=ctx.createLinearGradient(0,0,W,H);
-  g.addColorStop(0,colors[bg][0]);
-  g.addColorStop(1,colors[bg][1]);
+  g.addColorStop(0,colors[0]);
+  g.addColorStop(1,colors[1]);
   ctx.fillStyle=g;
  }else{
-  ctx.fillStyle=bg==="white"?"white":
-                bg==="black"?"black":"#dddddd";
+  ctx.fillStyle=bg==="white"?"#ffffff":
+                bg==="black"?"#000000":"#dddddd";
  }
 
  ctx.fillRect(0,0,W,H);
+}
+
+/* Fit the entire photo, including when rotated */
+function getPhotoSize(){
+ if(!photo)return {w:0,h:0,ratio:1};
+
+ const rotated=Math.abs(rotation%180)===90;
+ const displayW=rotated?photo.height:photo.width;
+ const displayH=rotated?photo.width:photo.height;
+
+ const ratio=Math.min(
+  (W*.88)/displayW,
+  (H*.88)/displayH
+ );
+
+ return {
+  w:photo.width*ratio,
+  h:photo.height*ratio,
+  ratio:ratio
+ };
 }
 
 function draw(){
@@ -383,26 +327,22 @@ function draw(){
  drawBackground();
 
  if(photo){
-  ctx.save();
+  const size=getPhotoSize();
 
+  ctx.save();
   ctx.translate(W/2+offsetX,H/2+offsetY);
   ctx.rotate(rotation*Math.PI/180);
   ctx.scale(flipX*scale,scale);
   ctx.filter=filterValue;
 
-  // Complete body fit, with a little space around the photo
-  const rotated=Math.abs(rotation%180)===90;
-  const displayW=rotated?photo.height:photo.width;
-  const displayH=rotated?photo.width:photo.height;
-  const ratio=Math.min(
-   (W*.88)/displayW,
-   (H*.88)/displayH
+  ctx.drawImage(
+   photo,
+   -size.w/2,
+   -size.h/2,
+   size.w,
+   size.h
   );
 
-  const w=photo.width*ratio;
-  const h=photo.height*ratio;
-
-  ctx.drawImage(photo,-w/2,-h/2,w,h);
   ctx.restore();
  }
 
@@ -439,6 +379,7 @@ function loadImage(file,callback){
  img.src=url;
 }
 
+/* Upload person photo */
 document.getElementById("upload").onchange=e=>{
  const file=e.target.files[0];
  if(!file)return;
@@ -447,8 +388,6 @@ document.getElementById("upload").onchange=e=>{
   return msg("Choose an image.");
 
  loadImage(file,c=>{
-  if(photo)saveHistory();
-
   photo=c;
   original=copyCanvas(c);
   bgImage=null;
@@ -461,12 +400,14 @@ document.getElementById("upload").onchange=e=>{
   offsetY=0;
   filterValue="none";
   objects=[];
+  history=[];
 
   draw();
-  msg("Photo uploaded. Full photo fitted.");
+  msg("Photo uploaded. Complete image fitted in canvas.");
  });
 };
 
+/* Upload custom background */
 document.getElementById("bgUpload").onchange=e=>{
  const file=e.target.files[0];
  if(!file)return;
@@ -478,10 +419,11 @@ document.getElementById("bgUpload").onchange=e=>{
   stockBgImage=null;
   bg="custom";
   draw();
-  msg("Background image added.");
+  msg("Custom background added.");
  });
 };
 
+/* Change background */
 function setBg(value){
  if(!photo)return msg("Upload your photo first.");
 
@@ -492,7 +434,7 @@ function setBg(value){
  stockBgImage=null;
 
  if(backgroundPhotos[value]){
-  msg("Loading background photo...");
+  msg("Loading "+value+" background...");
 
   const img=new Image();
   img.crossOrigin="anonymous";
@@ -500,13 +442,13 @@ function setBg(value){
   img.onload=()=>{
    stockBgImage=img;
    draw();
-   msg("Background changed successfully!");
+   msg(value+" background applied!");
   };
 
   img.onerror=()=>{
    stockBgImage=null;
    draw();
-   msg("Background photo load nahi hua. Internet check karo.");
+   msg("Photo background unavailable. Colour background shown instead.");
   };
 
   img.src=backgroundPhotos[value];
@@ -561,6 +503,7 @@ function setFilter(v){
  draw();
 }
 
+/* Square crop */
 function crop(){
  if(!photo)return msg("Upload photo first.");
 
@@ -575,8 +518,12 @@ function crop(){
   photo,
   (photo.width-size)/2,
   (photo.height-size)/2,
-  size,size,
-  0,0,size,size
+  size,
+  size,
+  0,
+  0,
+  size,
+  size
  );
 
  photo=c;
@@ -587,7 +534,7 @@ function crop(){
  offsetY=0;
 
  draw();
- msg("Square crop applied.");
+ msg("Square crop applied. This crops the photo.");
 }
 
 function addText(){
@@ -599,7 +546,8 @@ function addText(){
  objects.push({
   text:t,
   color:document.getElementById("textColor").value,
-  x:0,y:0
+  x:0,
+  y:0
  });
 
  draw();
@@ -607,7 +555,6 @@ function addText(){
 
 function addSticker(t){
  if(!photo)return msg("Upload photo first.");
-
  saveHistory();
  objects.push({text:t,x:0,y:0,font:"70px Arial"});
  draw();
@@ -623,6 +570,8 @@ function toggleEraser(){
 }
 
 function eraseAt(e){
+ if(!photo)return;
+
  const r=canvas.getBoundingClientRect();
  const px=(e.clientX-r.left)*W/r.width;
  const py=(e.clientY-r.top)*H/r.height;
@@ -634,10 +583,8 @@ function eraseAt(e){
  const rx=(dx*Math.cos(a)+dy*Math.sin(a))/(flipX*scale);
  const ry=(-dx*Math.sin(a)+dy*Math.cos(a))/scale;
 
- const rotated=Math.abs(rotation%180)===90;
- const displayW=rotated?photo.height:photo.width;
- const displayH=rotated?photo.width:photo.height;
- const ratio=Math.min(W*.88/displayW,H*.88/displayH);
+ const size=getPhotoSize();
+ const ratio=size.ratio;
 
  const x=photo.width/2+rx/ratio;
  const y=photo.height/2+ry/ratio;
@@ -671,6 +618,7 @@ canvas.addEventListener("pointermove",e=>{
 canvas.addEventListener("pointerup",()=>drawing=false);
 canvas.addEventListener("pointercancel",()=>drawing=false);
 
+/* AI background removal */
 async function removeBG(){
  if(!photo)return msg("Upload photo first.");
 
@@ -694,7 +642,6 @@ async function removeBG(){
   msg("AI is processing your photo. Please wait...");
 
   const result=await removeBackground(blob);
-
   const url=URL.createObjectURL(result);
   const img=new Image();
 
@@ -722,11 +669,11 @@ async function removeBG(){
   URL.revokeObjectURL(url);
 
   draw();
-  msg("Background removed! Now select a new background.");
+  msg("Background removed! Select Sea, Forest or another background.");
 
  }catch(error){
   console.error(error);
-  msg("AI error. Check internet and try again.");
+  msg("AI error. Check internet connection and try again.");
  }finally{
   btn.disabled=false;
  }
@@ -766,7 +713,7 @@ function download(){
   a.click();
   msg("PNG download started.");
  }catch(error){
-  msg("Download error. Try another background.");
+  msg("Download error. Please try again.");
  }
 }
 
