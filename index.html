@@ -3,86 +3,75 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sangram AI Photo Studio Pro</title>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
-header{padding:23px 12px;text-align:center;background:linear-gradient(120deg,#123d70,#713d91)}
-header h1{font-size:24px;margin:0}
-header p{font-size:13px;color:#e3eaff;margin-bottom:0}
-main{max-width:1100px;margin:auto;padding:12px}
-.panel{background:#1b293d;border:1px solid #344761;border-radius:14px;padding:15px;margin-bottom:14px}
-h3{font-size:17px;color:#9ed0ff;margin:0 0 13px}
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{text-align:center;padding:22px;background:linear-gradient(120deg,#123e70,#743e91)}
+header h1{margin:0;font-size:23px}
+header p{font-size:13px}
+main{max-width:1100px;margin:auto;padding:10px}
+.panel{background:#1b293d;border:1px solid #344761;border-radius:13px;padding:14px;margin-bottom:14px}
+h3{color:#9ed0ff;margin-top:0}
 button,.upload{
- border:0;border-radius:9px;padding:12px 14px;margin:4px;
- background:#287bd0;color:white;font-weight:bold;cursor:pointer;
- font-size:13px;display:inline-block
+ background:#287bd0;color:white;border:0;padding:11px;
+ margin:4px;border-radius:8px;font-weight:bold;cursor:pointer
 }
-button:disabled{opacity:.5}
-button.secondary{background:#43546c}
-button.danger{background:#b34747}
+button.secondary{background:#52657d}
 button.green{background:#15975a}
+button.red{background:#b34747}
+button:disabled{opacity:.5}
 input[type=file]{display:none}
-input[type=range]{width:100%;accent-color:#42a5ff}
+input[type=range]{width:100%;accent-color:#40a5ff}
 input[type=text],select{
- width:100%;padding:11px;border-radius:8px;border:1px solid #53657d;
- background:#101a2b;color:white;margin:5px 0
+ width:100%;padding:11px;border-radius:8px;
+ background:#101a2b;color:white;border:1px solid #52657d;margin:5px 0
 }
-input[type=color]{width:100%;height:38px}
-#status{padding:12px;background:#102b42;border-radius:8px;margin-top:10px;color:#c9e7ff;font-size:13px;overflow-wrap:anywhere}
-#stage{background:#080e18;min-height:220px;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-canvas{max-width:100%;max-height:65vh;height:auto;touch-action:none}
+input[type=color]{width:100%;height:40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
-.control{background:#293a51;padding:11px;border-radius:9px}
-.control label{font-size:13px;display:block;margin-bottom:8px}
-.background{
- height:95px;border:2px solid #65758a;border-radius:9px;
- display:flex;align-items:end;justify-content:center;
- padding:8px;text-align:center;font-size:13px;font-weight:bold;
- text-shadow:1px 1px 4px black;background-size:cover;
- background-position:center;cursor:pointer
-}
-.background.active{border:3px solid #5cbaff}
-.stickers{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.sticker{font-size:25px;text-align:center;padding:9px 2px;background:#293a51;border-radius:9px;cursor:pointer}
+.control{padding:11px;background:#293a51;border-radius:9px}
+.control label{display:block;font-size:13px;margin-bottom:8px}
+#stage{background:#080e18;padding:8px;min-height:200px;display:flex;justify-content:center;align-items:center;border-radius:10px;overflow:hidden}
+canvas{max-width:100%;max-height:65vh;height:auto;touch-action:none}
+.background{height:90px;background-size:cover;background-position:center;border:2px solid #64758a;border-radius:9px;display:flex;justify-content:center;align-items:end;padding:8px;cursor:pointer;text-shadow:1px 1px 4px black;font-size:13px}
+.background.active{border:3px solid #58c1ff}
+.stickers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sticker{text-align:center;background:#293a51;padding:10px;border-radius:8px;font-size:26px;cursor:pointer}
+#status{background:#102b42;padding:12px;border-radius:8px;margin-top:10px;font-size:13px;overflow-wrap:anywhere}
 .small{font-size:12px;color:#b7c7dc;line-height:1.5}
-#progress{height:8px;background:#34445b;border-radius:10px;margin-top:10px;overflow:hidden;display:none}
-#bar{height:100%;width:0;background:#38bdf8;transition:width .3s}
-footer{text-align:center;color:#aab8ca;padding:22px;font-size:13px}
+footer{text-align:center;padding:20px;color:#aab8ca}
+#progress{height:7px;background:#33445c;margin-top:10px;border-radius:8px;overflow:hidden;display:none}
+#bar{height:100%;width:0;background:#38bdf8}
 @media(max-width:600px){
  header h1{font-size:20px}
- main{padding:8px}
+ main{padding:7px}
  .panel{padding:11px}
- button,.upload{padding:11px 9px;font-size:12px}
- #stage{min-height:180px}
- canvas{max-height:52vh}
- .stickers{grid-template-columns:repeat(4,1fr)}
+ button,.upload{padding:10px;font-size:12px}
+ canvas{max-height:50vh}
 }
 </style>
 </head>
-
 <body>
+
 <header>
 <h1>📸 Sangram AI Photo Studio Pro</h1>
-<p>Free Online Photo Editing Studio</p>
+<p>Photo Editor • AI • Music • Slideshow</p>
 </header>
 
 <main>
 
 <section class="panel">
-<h3>📁 Upload Photo</h3>
-<label class="upload">Choose Photo
+<h3>📁 Photo Upload</h3>
+<label class="upload">Upload Photo
 <input type="file" id="photoFile" accept="image/*">
 </label>
 <label class="upload" style="background:#59677d">Upload Background
 <input type="file" id="bgFile" accept="image/*">
 </label>
-<button id="aiBtn">✨ AI Remove Background</button>
-<div id="status">Sabse pehle apni photo upload karein.</div>
+<button id="aiBtn">✨ AI Remove</button>
+<div id="status">Photo upload karein.</div>
 <div id="progress"><div id="bar"></div></div>
-<p class="small">AI processing ke liye internet zaroori hai. Mobile par chhoti photo use karein.</p>
 </section>
 
 <section class="panel">
@@ -93,10 +82,10 @@ footer{text-align:center;color:#aab8ca;padding:22px;font-size:13px}
 </section>
 
 <section class="panel">
-<h3>🌄 Real Photo Backgrounds</h3>
-<div class="grid" id="backgrounds">
+<h3>🌄 Background Gallery</h3>
+<div class="grid">
 <div class="background active" data-bg="none" style="background:#dce8f5;color:#17243a">Original</div>
-<div class="background" data-bg="sea" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500')">Sea Beach</div>
+<div class="background" data-bg="sea" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500')">Sea</div>
 <div class="background" data-bg="mountain" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500')">Mountain</div>
 <div class="background" data-bg="forest" style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=500')">Forest</div>
 <div class="background" data-bg="building" style="background-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=500')">Building</div>
@@ -108,21 +97,42 @@ footer{text-align:center;color:#aab8ca;padding:22px;font-size:13px}
 </section>
 
 <section class="panel">
-<h3>🎨 Photo Adjustments</h3>
+<h3>🎨 Editing Tools</h3>
 <div class="grid">
-<div class="control"><label>Zoom</label><input id="zoom" type="range" min="50" max="180" value="100"></div>
+<div class="control"><label>Zoom</label><input id="zoom" type="range" min="50" max="200" value="100"></div>
 <div class="control"><label>Brightness</label><input id="brightness" type="range" min="50" max="150" value="100"></div>
 <div class="control"><label>Contrast</label><input id="contrast" type="range" min="50" max="180" value="100"></div>
 <div class="control"><label>Saturation</label><input id="saturation" type="range" min="0" max="200" value="100"></div>
 <div class="control"><label>Blur</label><input id="blur" type="range" min="0" max="5" value="0"></div>
 </div>
+
 <button id="rotate">↻ Rotate</button>
 <button id="flip">↔ Flip</button>
-<button id="reset" class="danger">Reset Photo</button>
+<button id="move" class="secondary">✋ Move</button>
+<button id="erase" class="secondary">🧽 Eraser</button>
+<button id="restore" class="secondary">↩ Restore</button>
+<button id="undo" class="secondary">↶ Undo</button>
+<button id="redo" class="secondary">↷ Redo</button>
+<button id="reset" class="red">Reset</button>
+
+<div class="control">
+<label>Brush Size</label>
+<input type="range" id="brush" min="5" max="100" value="30">
+</div>
+
+<h3 style="margin-top:18px">✂️ Crop</h3>
+<select id="crop">
+<option value="original">Original</option>
+<option value="square">Square 1:1</option>
+<option value="portrait">Portrait 4:5</option>
+<option value="story">Story 9:16</option>
+<option value="landscape">Landscape 16:9</option>
+</select>
+<button id="applyCrop">Apply Crop</button>
 </section>
 
 <section class="panel">
-<h3>📝 Add Text</h3>
+<h3>📝 Text Editor</h3>
 <input type="text" id="textInput" placeholder="Apna text likhein">
 <div class="grid">
 <div class="control"><label>Text Size</label><input type="range" id="textSize" min="15" max="90" value="35"></div>
@@ -134,7 +144,7 @@ footer{text-align:center;color:#aab8ca;padding:22px;font-size:13px}
 
 <section class="panel">
 <h3>😊 Stickers</h3>
-<div class="stickers" id="stickerList">
+<div class="stickers">
 <div class="sticker">❤️</div><div class="sticker">🌹</div>
 <div class="sticker">🌸</div><div class="sticker">🌺</div>
 <div class="sticker">⭐</div><div class="sticker">✨</div>
@@ -148,33 +158,49 @@ footer{text-align:center;color:#aab8ca;padding:22px;font-size:13px}
 </section>
 
 <section class="panel">
+<h3>🎵 Add Music & Create Slideshow</h3>
+<label class="upload" style="background:#8c4cb2">Choose Music
+<input type="file" id="musicFile" accept="audio/*">
+</label>
+<label class="upload" style="background:#59677d">Upload Slideshow Photos
+<input type="file" id="slidesFile" accept="image/*" multiple>
+</label>
+
+<div class="control">
+<label>Photo Duration (seconds)</label>
+<input type="range" id="slideTime" min="2" max="10" value="3">
+<span id="slideTimeVal">3 seconds</span>
+</div>
+
+<button id="previewMusic" class="secondary">▶ Preview Music</button>
+<button id="stopMusic" class="secondary">⏹ Stop Music</button>
+<button id="recordVideo" class="green">🎬 Create Music Video</button>
+<div id="videoStatus" class="small"></div>
+</section>
+
+<section class="panel">
 <h3>⬇️ Download Photo</h3>
-<button id="download" class="green">Download PNG Photo</button>
+<button id="download" class="green">Download PNG</button>
 </section>
 
 </main>
 
-<footer>
-Developed by Sangram Das<br>
-© 2026 Sangram AI Photo Studio Pro
-</footer>
+<footer>Developed by Sangram Das • © 2026</footer>
 
 <script type="module">
 const canvas=document.getElementById("canvas");
 const ctx=canvas.getContext("2d");
-const statusBox=document.getElementById("status");
-const progress=document.getElementById("progress");
-const bar=document.getElementById("bar");
 
-let original=null;
-let subject=null;
-let bgImage=null;
-let bgType="none";
+let original=null,subject=null,bgImage=null,bgType="none";
 let zoom=1,brightness=100,contrast=100,saturation=100,blur=0;
-let rotation=0,flip=1;
-let texts=[],stickers=[];
-let aiBusy=false;
+let rotation=0,flip=1,moveX=0,moveY=0,tool="move";
+let texts=[],stickers=[],undoStack=[],redoStack=[];
+let drawing=false,last=null;
+let music=null,musicURL=null,slides=[],recording=false;
 let photoVersion=0;
+
+const statusBox=document.getElementById("status");
+const say=t=>statusBox.textContent=t;
 
 const urls={
  sea:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400",
@@ -187,7 +213,10 @@ const urls={
  city:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1400"
 };
 
-function say(t){statusBox.textContent=t}
+const mask=document.createElement("canvas");
+const mctx=mask.getContext("2d");
+const restoreCanvas=document.createElement("canvas");
+const rctx=restoreCanvas.getContext("2d");
 
 function loadFile(file){
  return new Promise((resolve,reject)=>{
@@ -204,28 +233,78 @@ function loadURL(url){
   const img=new Image();
   img.crossOrigin="anonymous";
   img.onload=()=>resolve(img);
-  img.onerror=()=>reject(Error("Background load nahi hua. Internet check karein."));
+  img.onerror=()=>reject(Error("Background load nahi hua"));
   img.src=url;
  });
 }
 
-function resizeImage(img,max=900){
- const scale=Math.min(1,max/Math.max(img.width,img.height));
+function resizeImage(img,max=1000){
+ const s=Math.min(1,max/Math.max(img.width,img.height));
  const c=document.createElement("canvas");
- c.width=Math.max(1,Math.round(img.width*scale));
- c.height=Math.max(1,Math.round(img.height*scale));
+ c.width=Math.max(1,Math.round(img.width*s));
+ c.height=Math.max(1,Math.round(img.height*s));
  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
  return c;
 }
 
-function resetControls(){
- zoom=1;brightness=100;contrast=100;saturation=100;blur=0;
- rotation=0;flip=1;
- ["zoom","brightness","contrast","saturation","blur"].forEach(id=>{
-  const el=document.getElementById(id);
-  el.value=id==="zoom"?100: id==="blur"?0:100;
- });
+function initMasks(){
+ mask.width=restoreCanvas.width=canvas.width;
+ mask.height=restoreCanvas.height=canvas.height;
+ mctx.fillStyle="white";
+ mctx.fillRect(0,0,mask.width,mask.height);
+ rctx.clearRect(0,0,restoreCanvas.width,restoreCanvas.height);
 }
+
+function snapshot(){
+ return{
+ subject,bgImage,bgType,zoom,brightness,contrast,saturation,blur,
+ rotation,flip,moveX,moveY,
+ texts:JSON.parse(JSON.stringify(texts)),
+ stickers:JSON.parse(JSON.stringify(stickers)),
+ mask:mctx.getImageData(0,0,mask.width,mask.height),
+ restore:rctx.getImageData(0,0,restoreCanvas.width,restoreCanvas.height)
+ };
+}
+
+function saveHistory(){
+ try{
+  undoStack.push(snapshot());
+  if(undoStack.length>20)undoStack.shift();
+  redoStack=[];
+ }catch(e){}
+}
+
+function restoreState(s){
+ subject=s.subject;bgImage=s.bgImage;bgType=s.bgType;
+ zoom=s.zoom;brightness=s.brightness;contrast=s.contrast;
+ saturation=s.saturation;blur=s.blur;rotation=s.rotation;
+ flip=s.flip;moveX=s.moveX;moveY=s.moveY;
+ texts=s.texts;stickers=s.stickers;
+ mctx.putImageData(s.mask,0,0);
+ rctx.putImageData(s.restore,0,0);
+ ["zoom","brightness","contrast","saturation","blur"].forEach(id=>{
+  document.getElementById(id).value=
+   id==="zoom"?zoom*100:
+   id==="blur"?blur:
+   id==="brightness"?brightness:
+   id==="contrast"?contrast:saturation;
+ });
+ render();
+}
+
+document.getElementById("undo").onclick=()=>{
+ if(!undoStack.length){say("Undo history nahi hai");return}
+ redoStack.push(snapshot());
+ restoreState(undoStack.pop());
+ say("Undo ho gaya");
+};
+
+document.getElementById("redo").onclick=()=>{
+ if(!redoStack.length){say("Redo history nahi hai");return}
+ undoStack.push(snapshot());
+ restoreState(redoStack.pop());
+ say("Redo ho gaya");
+};
 
 function drawBackground(){
  if(bgImage){
@@ -238,29 +317,40 @@ function drawBackground(){
  }
 }
 
+function drawLayer(img,alpha){
+ if(!img)return;
+ const temp=document.createElement("canvas");
+ temp.width=canvas.width;temp.height=canvas.height;
+ const t=temp.getContext("2d");
+ t.filter=`brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) blur(${blur}px)`;
+ t.drawImage(img,0,0,canvas.width,canvas.height);
+ t.filter="none";
+ t.globalCompositeOperation="destination-in";
+ t.drawImage(alpha,0,0);
+ t.globalCompositeOperation="source-over";
+
+ ctx.save();
+ ctx.translate(canvas.width/2+moveX,canvas.height/2+moveY);
+ ctx.rotate(rotation*Math.PI/180);
+ ctx.scale(zoom*flip,zoom);
+ ctx.drawImage(temp,-canvas.width/2,-canvas.height/2,canvas.width,canvas.height);
+ ctx.restore();
+}
+
 function render(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
  drawBackground();
-
  if(subject){
-  ctx.save();
-  ctx.translate(canvas.width/2,canvas.height/2);
-  ctx.rotate(rotation*Math.PI/180);
-  ctx.scale(zoom*flip,zoom);
-  ctx.filter=`brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) blur(${blur}px)`;
-  ctx.drawImage(subject,-canvas.width/2,-canvas.height/2,canvas.width,canvas.height);
-  ctx.restore();
-  ctx.filter="none";
+  drawLayer(subject,mask);
+  drawLayer(original,restoreCanvas);
  }
-
  ctx.save();
  ctx.textAlign="center";
  ctx.textBaseline="middle";
  texts.forEach(t=>{
   ctx.font=`bold ${t.size}px Arial`;
   ctx.fillStyle=t.color;
-  ctx.shadowColor="#000";
-  ctx.shadowBlur=4;
+  ctx.shadowColor="#000";ctx.shadowBlur=4;
   ctx.fillText(t.value,canvas.width/2,canvas.height/2+t.y);
  });
  stickers.forEach(s=>{
@@ -274,44 +364,38 @@ document.getElementById("photoFile").onchange=async e=>{
  const file=e.target.files[0];
  if(!file)return;
  try{
-  say("Photo loading...");
   photoVersion++;
+  say("Photo loading...");
   const img=await loadFile(file);
-  const c=resizeImage(img,900);
+  const c=resizeImage(img,1000);
   const next=new Image();
   next.onload=()=>{
-   original=next;
-   subject=next;
-   canvas.width=next.width;
-   canvas.height=next.height;
-   resetControls();
-   texts=[];stickers=[];
-   render();
-   say("Photo upload ho gayi!");
+   original=subject=next;
+   canvas.width=next.width;canvas.height=next.height;
+   initMasks();resetControls();
+   texts=[];stickers=[];undoStack=[];redoStack=[];
+   render();say("Photo upload ho gayi!");
   };
   next.src=c.toDataURL("image/jpeg",.92);
- }catch(err){say(err.message)}
+ }catch(e){say(e.message)}
 };
 
-async function chooseBackground(type){
- bgType=type;
- bgImage=null;
- if(type==="none"){
-  render();say("Original background selected.");return;
- }
- say("Real photo background loading...");
+async function selectBackground(type){
+ saveHistory();
+ bgType=type;bgImage=null;
+ if(type==="none"){render();say("Original background");return}
+ say("Background loading...");
  try{
   bgImage=await loadURL(urls[type]);
-  render();
-  say("Real "+type+" photo background lag gaya!");
- }catch(err){bgImage=null;render();say(err.message)}
+  render();say("Real photo background lag gaya!");
+ }catch(e){say(e.message)}
 }
 
 document.querySelectorAll(".background").forEach(el=>{
  el.onclick=()=>{
   document.querySelectorAll(".background").forEach(x=>x.classList.remove("active"));
   el.classList.add("active");
-  chooseBackground(el.dataset.bg);
+  selectBackground(el.dataset.bg);
  };
 });
 
@@ -319,71 +403,124 @@ document.getElementById("bgFile").onchange=async e=>{
  const file=e.target.files[0];
  if(!file)return;
  try{
+  saveHistory();
   bgImage=await loadFile(file);
-  document.querySelectorAll(".background").forEach(x=>x.classList.remove("active"));
-  render();say("Custom background upload ho gaya!");
- }catch(err){say(err.message)}
+  bgType="custom";
+  render();say("Custom background upload ho gaya");
+ }catch(e){say(e.message)}
 };
 
-document.getElementById("aiBtn").onclick=async()=>{
- if(!original){say("Pehle photo upload karein.");return}
- if(aiBusy)return;
+function resetControls(){
+ zoom=1;brightness=100;contrast=100;saturation=100;blur=0;
+ rotation=0;flip=1;moveX=0;moveY=0;
+ ["zoom","brightness","contrast","saturation","blur"].forEach(id=>{
+  const el=document.getElementById(id);
+  el.value=id==="zoom"?100:id==="blur"?0:100;
+ });
+}
 
- aiBusy=true;
+document.getElementById("aiBtn").onclick=async()=>{
+ if(!original){say("Photo upload karein");return}
  const btn=document.getElementById("aiBtn");
  btn.disabled=true;
- progress.style.display="block";
- bar.style.width="10%";
- say("AI model load ho raha hai. Pehli baar samay lag sakta hai.");
+ const p=document.getElementById("progress");
+ const bar=document.getElementById("bar");
+ p.style.display="block";
 
  try{
-  // Mobile ke liye image ko 700px tak chhota kiya gaya hai.
+  say("AI model loading...");
   const small=resizeImage(original,700);
   const blob=await new Promise(resolve=>small.toBlob(resolve,"image/png"));
-  if(!blob)throw Error("Photo prepare nahi hui.");
+  if(!blob)throw Error("Photo prepare nahi hui");
 
-  bar.style.width="25%";
-  say("AI background remover download ho raha hai...");
+  const mod=await import("https://esm.sh/@imgly/background-removal@1.5.5");
+  say("AI background remove ho raha hai...");
+  bar.style.width="50%";
 
-  const module=await import("https://esm.sh/@imgly/background-removal@1.5.5");
-
-  bar.style.width="45%";
-  say("AI photo process kar raha hai. Browser band na karein.");
-
-  const result=await module.removeBackground(blob,{
+  const result=await mod.removeBackground(blob,{
    model:"small",
    output:{format:"image/png"}
   });
 
-  bar.style.width="85%";
-  const resultImg=await loadFile(result);
-
+  const img=await loadFile(result);
   const c=document.createElement("canvas");
-  c.width=canvas.width;
-  c.height=canvas.height;
-  c.getContext("2d").drawImage(resultImg,0,0,c.width,c.height);
-
+  c.width=canvas.width;c.height=canvas.height;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
   const next=new Image();
   next.onload=()=>{
+   saveHistory();
    subject=next;
+   initMasks();
    render();
    bar.style.width="100%";
-   say("AI background remove ho gaya! Ab naya background chunein.");
-   setTimeout(()=>{progress.style.display="none";bar.style.width="0"},1200);
+   say("Background remove ho gaya!");
+   setTimeout(()=>p.style.display="none",1000);
   };
   next.src=c.toDataURL("image/png");
 
- }catch(err){
-  console.error(err);
-  say("AI process nahi ho paya: "+err.message+" Phone ki memory ya internet check karein.");
-  progress.style.display="none";
- }finally{
-  aiBusy=false;
-  btn.disabled=false;
- }
+ }catch(e){
+  console.error(e);
+  say("AI error: "+e.message);
+  p.style.display="none";
+ }finally{btn.disabled=false}
 };
 
+function setTool(t){
+ tool=t;say(t+" tool selected");
+}
+document.getElementById("move").onclick=()=>setTool("move");
+document.getElementById("erase").onclick=()=>setTool("erase");
+document.getElementById("restore").onclick=()=>setTool("restore");
+
+function point(e){
+ const rect=canvas.getBoundingClientRect();
+ const x=(e.clientX-rect.left)*canvas.width/rect.width;
+ const y=(e.clientY-rect.top)*canvas.height/rect.height;
+ let dx=x-(canvas.width/2+moveX),dy=y-(canvas.height/2+moveY);
+ const a=-rotation*Math.PI/180;
+ const rx=dx*Math.cos(a)-dy*Math.sin(a);
+ const ry=dx*Math.sin(a)+dy*Math.cos(a);
+ return{x:rx/(zoom*flip)+canvas.width/2,y:ry/zoom+canvas.height/2};
+}
+
+function paint(p){
+ const target=tool==="erase"?mctx:rctx;
+ target.save();
+ target.lineWidth=Number(document.getElementById("brush").value);
+ target.lineCap="round";target.lineJoin="round";
+ target.globalCompositeOperation=tool==="erase"?"destination-out":"source-over";
+ target.strokeStyle="white";
+ target.beginPath();
+ if(last){target.moveTo(last.x,last.y);target.lineTo(p.x,p.y);target.stroke()}
+ else{target.arc(p.x,p.y,target.lineWidth/2,0,Math.PI*2);target.fillStyle="white";target.fill()}
+ target.restore();
+ last=p;
+}
+
+canvas.addEventListener("pointerdown",e=>{
+ if(!subject)return;
+ drawing=true;
+ if(tool==="move"){last={x:e.clientX,y:e.clientY};saveHistory()}
+ else{saveHistory();last=null;paint(point(e));render()}
+ canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener("pointermove",e=>{
+ if(!drawing)return;
+ if(tool==="move"){
+  const rect=canvas.getBoundingClientRect();
+  moveX+=(e.clientX-last.x)*canvas.width/rect.width;
+  moveY+=(e.clientY-last.y)*canvas.height/rect.height;
+  last={x:e.clientX,y:e.clientY};
+ }else paint(point(e));
+ render();
+});
+function stop(){drawing=false;last=null}
+canvas.addEventListener("pointerup",stop);
+canvas.addEventListener("pointercancel",stop);
+
 ["zoom","brightness","contrast","saturation","blur"].forEach(id=>{
+ document.getElementById(id).onchange=saveHistory;
  document.getElementById(id).oninput=e=>{
   const v=Number(e.target.value);
   if(id==="zoom")zoom=v/100;
@@ -396,61 +533,181 @@ document.getElementById("aiBtn").onclick=async()=>{
 });
 
 document.getElementById("rotate").onclick=()=>{
- rotation=(rotation+90)%360;render();
+ saveHistory();rotation=(rotation+90)%360;render();
 };
 document.getElementById("flip").onclick=()=>{
- flip*=-1;render();
+ saveHistory();flip*=-1;render();
 };
 
 document.getElementById("reset").onclick=()=>{
- if(!original){say("Pehle photo upload karein.");return}
- subject=original;
- resetControls();
- texts=[];stickers=[];
- render();say("Photo reset ho gayi.");
+ if(!original)return;
+ saveHistory();subject=original;initMasks();resetControls();
+ texts=[];stickers=[];render();say("Reset ho gaya");
 };
 
 document.getElementById("addText").onclick=()=>{
- const value=document.getElementById("textInput").value.trim();
- if(!value)return;
- texts.push({
-  value,
-  size:Number(document.getElementById("textSize").value),
-  color:document.getElementById("textColor").value,
-  y:texts.length*45
- });
+ const v=document.getElementById("textInput").value.trim();
+ if(!v)return;
+ saveHistory();
+ texts.push({value:v,size:Number(document.getElementById("textSize").value),color:document.getElementById("textColor").value,y:texts.length*45});
  render();
 };
 document.getElementById("clearText").onclick=()=>{
- texts=[];render();
+ saveHistory();texts=[];render();
 };
 
 document.querySelectorAll(".sticker").forEach(el=>{
  el.onclick=()=>{
-  stickers.push({
-   value:el.textContent.trim(),
-   size:48,
-   x:(stickers.length%3-1)*75,
-   y:Math.floor(stickers.length/3)*55
-  });
+  saveHistory();
+  stickers.push({value:el.textContent.trim(),size:48,x:(stickers.length%3-1)*70,y:Math.floor(stickers.length/3)*55});
   render();
  };
 });
 document.getElementById("clearStickers").onclick=()=>{
- stickers=[];render();
+ saveHistory();stickers=[];render();
+};
+
+document.getElementById("applyCrop").onclick=()=>{
+ if(!subject)return;
+ const mode=document.getElementById("crop").value;
+ let ratio=mode==="square"?1:mode==="portrait"?4/5:mode==="story"?9/16:mode==="landscape"?16/9:0;
+ if(!ratio){say("Original size");return}
+ saveHistory();
+ let w=canvas.width,h=canvas.height;
+ if(w/h>ratio)w=h*ratio;else h=w/ratio;
+ const x=(canvas.width-w)/2,y=(canvas.height-h)/2;
+ const c=document.createElement("canvas");
+ c.width=Math.round(w);c.height=Math.round(h);
+ c.getContext("2d").drawImage(canvas,x,y,w,h,0,0,c.width,c.height);
+ const img=new Image();
+ img.onload=()=>{
+  original=subject=img;
+  canvas.width=img.width;canvas.height=img.height;
+  initMasks();resetControls();texts=[];stickers=[];render();
+  say("Crop applied");
+ };
+ img.src=c.toDataURL("image/png");
 };
 
 document.getElementById("download").onclick=()=>{
- if(!original){say("Pehle photo upload karein.");return}
+ if(!subject){say("Photo upload karein");return}
  render();
  try{
   const a=document.createElement("a");
   a.download="Sangram-AI-Photo.png";
   a.href=canvas.toDataURL("image/png");
-  a.click();
-  say("Photo download ho gayi!");
- }catch(err){
-  say("Download error. Background photo ko dobara select karein. "+err.message);
+  a.click();say("Photo download ho gayi");
+ }catch(e){say("Download error: "+e.message)}
+};
+
+/* MUSIC */
+document.getElementById("musicFile").onchange=async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(musicURL)URL.revokeObjectURL(musicURL);
+ musicURL=URL.createObjectURL(file);
+ music=new Audio(musicURL);
+ music.loop=false;
+ say("Music file ready!");
+};
+
+document.getElementById("previewMusic").onclick=()=>{
+ if(!music){say("Pehle music upload karein");return}
+ music.currentTime=0;music.play().catch(()=>say("Music play nahi hua"));
+};
+document.getElementById("stopMusic").onclick=()=>{
+ if(music){music.pause();music.currentTime=0}
+};
+
+document.getElementById("slideTime").oninput=e=>{
+ document.getElementById("slideTimeVal").textContent=e.target.value+" seconds";
+};
+
+document.getElementById("slidesFile").onchange=async e=>{
+ slides=[];
+ for(const file of e.target.files){
+  try{
+   const img=await loadFile(file);
+   slides.push(resizeImage(img,1000));
+  }catch(err){}
+ }
+ document.getElementById("videoStatus").textContent=slides.length+" slideshow photos ready.";
+};
+
+async function drawSlide(img){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#000";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ const s=Math.min(canvas.width/img.width,canvas.height/img.height);
+ const w=img.width*s,h=img.height*s;
+ ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+}
+
+document.getElementById("recordVideo").onclick=async()=>{
+ if(recording)return;
+ if(!slides.length){
+  if(!original){say("Photo upload karein");return}
+  slides=[canvas];
+ }
+ if(!music){say("Music upload karein");return}
+ if(!canvas.captureStream||!window.MediaRecorder){
+  say("Is browser mein video recording supported nahi hai");return
+ }
+
+ recording=true;
+ const btn=document.getElementById("recordVideo");
+ btn.disabled=true;
+
+ try{
+  const stream=canvas.captureStream(30);
+  const audioCtx=new AudioContext();
+  const source=audioCtx.createMediaElementSource(music);
+  const dest=audioCtx.createMediaStreamDestination();
+  source.connect(dest);
+  source.connect(audioCtx.destination);
+
+  dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+
+  let mime="video/webm";
+  if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus"))mime="video/webm;codecs=vp9,opus";
+  else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus"))mime="video/webm;codecs=vp8,opus";
+
+  const recorder=new MediaRecorder(stream,{mimeType:mime});
+  const chunks=[];
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{
+   const blob=new Blob(chunks,{type:mime});
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement("a");
+   a.href=url;a.download="Sangram-Slideshow.webm";a.click();
+   document.getElementById("videoStatus").textContent="Video download ho gaya!";
+   stream.getTracks().forEach(t=>t.stop());
+   audioCtx.close();
+   recording=false;btn.disabled=false;
+  };
+
+  const duration=Number(document.getElementById("slideTime").value)*1000;
+  recorder.start();
+  music.currentTime=0;
+
+  await music.play();
+
+  for(let i=0;i<slides.length;i++){
+   await drawSlide(slides[i]);
+   await new Promise(r=>setTimeout(r,duration));
+  }
+
+  if(slides.length===1){
+   await new Promise(r=>setTimeout(r,Math.max(3000,music.duration*1000||3000)));
+  }
+
+  music.pause();
+  recorder.stop();
+
+ }catch(e){
+  console.error(e);
+  recording=false;btn.disabled=false;
+  say("Video error: "+e.message);
  }
 };
 
