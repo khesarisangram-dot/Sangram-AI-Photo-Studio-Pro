@@ -34,14 +34,12 @@ footer{text-align:center;padding:20px;color:#bdc9dc;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>
 <h1>Sangram AI Photo Studio Pro</h1>
 <p>Your Free Online Photo Studio</p>
 </header>
 
 <div class="container">
-
 <div class="panel">
 <h3>1. Upload Photo</h3>
 <input type="file" id="photoInput" accept="image/*">
@@ -51,27 +49,27 @@ footer{text-align:center;padding:20px;color:#bdc9dc;font-size:13px}
 <h3>2. Real Photo Backgrounds</h3>
 <div class="gallery">
 <div class="bg-item" onclick="chooseBg('sea',this)">
-<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=600" alt="Sea">
+<img src="https://images.pexels.com/photos/1005417/pexels-photo-1005417.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sea">
 <span>🌊 Sea</span>
 </div>
 <div class="bg-item" onclick="chooseBg('forest',this)">
-<img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=600" alt="Forest">
+<img src="https://images.pexels.com/photos/775201/pexels-photo-775201.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Forest">
 <span>🌳 Forest</span>
 </div>
 <div class="bg-item" onclick="chooseBg('building',this)">
-<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600" alt="Building">
+<img src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Building">
 <span>🏢 Building</span>
 </div>
 <div class="bg-item" onclick="chooseBg('mountain',this)">
-<img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600" alt="Mountain">
+<img src="https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mountain">
 <span>⛰️ Mountain</span>
 </div>
 <div class="bg-item" onclick="chooseBg('garden',this)">
-<img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600" alt="Garden">
+<img src="https://images.pexels.com/photos/1174103/pexels-photo-1174103.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Garden">
 <span>🌷 Garden</span>
 </div>
 <div class="bg-item" onclick="chooseBg('sunset',this)">
-<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Sunset">
+<img src="https://images.pexels.com/photos/1366919/pexels-photo-1366919.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sunset">
 <span>🌅 Sunset</span>
 </div>
 </div>
@@ -137,6 +135,7 @@ const canvas=document.getElementById("canvas");
 const ctx=canvas.getContext("2d");
 
 let originalImage=null;
+let originalFile=null;
 let subjectImage=null;
 let backgroundImage=null;
 let maskCanvas=document.createElement("canvas");
@@ -149,15 +148,14 @@ let brightness=100,contrast=100,saturation=100;
 let offsetX=0,offsetY=0,brush=30;
 let drawing=false,lastX=0,lastY=0;
 let history=[],redoHistory=[],addedText="";
-let originalFile=null;
 
 const photos={
- sea:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1600",
- forest:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600",
- building:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600",
- mountain:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600",
- garden:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600",
- sunset:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600"
+ sea:"https://images.pexels.com/photos/1005417/pexels-photo-1005417.jpeg?auto=compress&cs=tinysrgb&w=1600",
+ forest:"https://images.pexels.com/photos/775201/pexels-photo-775201.jpeg?auto=compress&cs=tinysrgb&w=1600",
+ building:"https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1600",
+ mountain:"https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=1600",
+ garden:"https://images.pexels.com/photos/1174103/pexels-photo-1174103.jpeg?auto=compress&cs=tinysrgb&w=1600",
+ sunset:"https://images.pexels.com/photos/1366919/pexels-photo-1366919.jpeg?auto=compress&cs=tinysrgb&w=1600"
 };
 
 function status(msg){
@@ -169,7 +167,7 @@ function loadImage(src,cors=true){
   const img=new Image();
   if(cors)img.crossOrigin="anonymous";
   img.onload=()=>resolve(img);
-  img.onerror=()=>reject(new Error("Image load failed"));
+  img.onerror=()=>reject(new Error("Image load failed: "+src));
   img.src=src;
  });
 }
@@ -185,8 +183,6 @@ function setCanvasSize(w,h){
 function resetMasks(){
  maskCanvas.width=restoreCanvas.width=canvas.width;
  maskCanvas.height=restoreCanvas.height=canvas.height;
- maskCtx.clearRect(0,0,canvas.width,canvas.height);
- restoreCtx.clearRect(0,0,canvas.width,canvas.height);
 }
 
 function snapshot(){
@@ -224,7 +220,6 @@ function undo(){
  redoHistory.push(snapshot());
  applySnapshot(history.pop());
 }
-
 function redo(){
  if(!redoHistory.length)return;
  history.push(snapshot());
@@ -246,10 +241,8 @@ document.getElementById("photoInput").addEventListener("change",async e=>{
   addedText="";
   history=[];redoHistory=[];
   drawCanvas();
-  status("Photo uploaded. Now choose a real background.");
- }catch(err){
-  status("Photo load nahi hua.");
- }
+  status("Photo uploaded successfully. Choose a background.");
+ }catch(err){status("Photo load nahi hua.");}
 });
 
 async function chooseBg(type,element){
@@ -260,11 +253,11 @@ async function chooseBg(type,element){
   document.querySelectorAll(".bg-item").forEach(x=>x.classList.remove("active"));
   element.classList.add("active");
   drawCanvas();
-  status(type+" photo background selected. Real photo canvas par lag gaya.");
+  status("Real "+type+" background selected.");
  }catch(err){
   console.error(err);
-  status("Background photo load nahi hui. Internet check karo.");
-  alert("Photo load nahi hui. Internet connection check karo.");
+  status("Background photo load nahi hui.");
+  alert("Photo load nahi hui. Doosra background try karo.");
  }
 }
 
@@ -275,10 +268,8 @@ document.getElementById("bgInput").addEventListener("change",async e=>{
   backgroundImage=await loadImage(URL.createObjectURL(file),false);
   document.querySelectorAll(".bg-item").forEach(x=>x.classList.remove("active"));
   drawCanvas();
-  status("Your own real background photo selected.");
- }catch(err){
-  status("Background photo load nahi hui.");
- }
+  status("Your own background photo selected.");
+ }catch(err){status("Background photo load nahi hui.");}
 });
 
 function clearBg(){
@@ -322,7 +313,6 @@ function drawCanvas(){
 
   const pixels=t.getImageData(0,0,canvas.width,canvas.height);
   const erase=maskCtx.getImageData(0,0,canvas.width,canvas.height);
-  const restore=restoreCtx.getImageData(0,0,canvas.width,canvas.height);
 
   for(let i=0;i<pixels.data.length;i+=4){
    if(erase.data[i+3]>0){
@@ -349,9 +339,7 @@ function drawCanvas(){
    for(let i=0;i<originalPixels.data.length;i+=4){
     if(restoreMask.data[i+3]>0){
      originalPixels.data[i+3]=Math.round(originalPixels.data[i+3]*restoreMask.data[i+3]/255);
-    }else{
-     originalPixels.data[i+3]=0;
-    }
+    }else originalPixels.data[i+3]=0;
    }
    o.putImageData(originalPixels,0,0);
    ctx.drawImage(originalTemp,0,0);
@@ -370,10 +358,7 @@ function drawCanvas(){
 }
 
 async function removeBackground(){
- if(!originalFile){
-  alert("Please upload photo first.");
-  return;
- }
+ if(!originalFile){alert("Please upload photo first.");return;}
  const btn=document.getElementById("removeBtn");
  btn.disabled=true;
  status("AI model loading. Please wait...");
@@ -387,20 +372,15 @@ async function removeBackground(){
   resetMasks();
   history=[];redoHistory=[];
   drawCanvas();
-  status("AI background removed! Now select Sea, Forest or Building.");
+  status("AI background removed. Select a real background now.");
  }catch(e){
   console.error(e);
   status("AI removal failed. Check internet and try again.");
   alert("AI background remover load nahi hua. Internet check karo.");
- }finally{
-  btn.disabled=false;
- }
+ }finally{btn.disabled=false;}
 }
 
-function setTool(t){
- tool=t;
- status("Selected tool: "+t);
-}
+function setTool(t){tool=t;status("Selected tool: "+t);}
 
 function getPointer(e){
  const r=canvas.getBoundingClientRect();
@@ -422,16 +402,13 @@ canvas.addEventListener("pointerdown",e=>{
 canvas.addEventListener("pointermove",e=>{
  if(!drawing)return;
  const p=getPointer(e);
-
  if(tool==="move"){
-  offsetX+=p.x-lastX;
-  offsetY+=p.y-lastY;
+  offsetX+=p.x-lastX;offsetY+=p.y-lastY;
   lastX=p.x;lastY=p.y;
   drawCanvas();
  }else if(tool==="erase"||tool==="restore"){
   const target=tool==="erase"?maskCtx:restoreCtx;
   target.save();
-  target.globalCompositeOperation="source-over";
   target.strokeStyle="rgba(0,0,0,1)";
   target.lineWidth=brush;
   target.lineCap="round";
@@ -463,9 +440,9 @@ document.getElementById("saturation").onchange=e=>{
  saveHistory();saturation=Number(e.target.value);drawCanvas();
 };
 
-function rotatePhoto(){saveHistory();rotation=(rotation+90)%360;drawCanvas()}
-function flipPhoto(){saveHistory();flip=!flip;drawCanvas()}
-function addText(){saveHistory();addedText=document.getElementById("textInput").value;drawCanvas()}
+function rotatePhoto(){saveHistory();rotation=(rotation+90)%360;drawCanvas();}
+function flipPhoto(){saveHistory();flip=!flip;drawCanvas();}
+function addText(){saveHistory();addedText=document.getElementById("textInput").value;drawCanvas();}
 
 function downloadPhoto(format){
  try{
@@ -474,10 +451,9 @@ function downloadPhoto(format){
   link.href=canvas.toDataURL(format==="png"?"image/png":"image/jpeg",0.95);
   link.click();
  }catch(e){
-  alert("Download nahi hua. Background photo ko dobara select karke try karo.");
+  alert("Download error. Background photo ko dobara select karke try karo.");
  }
 }
-
 drawCanvas();
 </script>
 </body>
