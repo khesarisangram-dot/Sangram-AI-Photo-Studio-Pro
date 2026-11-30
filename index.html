@@ -49,7 +49,6 @@ header h1{font-size:23px}
 </head>
 
 <body>
-
 <header>
 <h1>Sangram AI Photo Studio Pro</h1>
 <p>Your Free Online AI Photo Editing Studio</p>
@@ -79,32 +78,32 @@ header h1{font-size:23px}
 <div class="gallery">
 
 <div class="bg-item" onclick="chooseBg('sea',this)">
-<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&auto=format&fit=crop&q=85" alt="Real sea beach">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&auto=format&fit=crop&q=85" alt="Sea Beach">
 <span>🌊 Sea Beach</span>
 </div>
 
 <div class="bg-item" onclick="chooseBg('forest',this)">
-<img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700&auto=format&fit=crop&q=85" alt="Real forest">
+<img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700&auto=format&fit=crop&q=85" alt="Forest">
 <span>🌳 Green Forest</span>
 </div>
 
 <div class="bg-item" onclick="chooseBg('building',this)">
-<img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=700&auto=format&fit=crop&q=85" alt="Real building">
+<img src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Building">
 <span>🏢 Building</span>
 </div>
 
 <div class="bg-item" onclick="chooseBg('mountain',this)">
-<img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&auto=format&fit=crop&q=85" alt="Real mountain">
+<img src="https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Mountain">
 <span>⛰️ Mountain</span>
 </div>
 
 <div class="bg-item" onclick="chooseBg('garden',this)">
-<img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&auto=format&fit=crop&q=85" alt="Real garden">
+<img src="https://images.pexels.com/photos/1174103/pexels-photo-1174103.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Garden">
 <span>🌷 Garden</span>
 </div>
 
 <div class="bg-item" onclick="chooseBg('sunset',this)">
-<img src="https://images.unsplash.com/photo-1472120435266-53107fd0c44a?w=700&auto=format&fit=crop&q=85" alt="Real sunset">
+<img src="https://images.unsplash.com/photo-1472120435266-53107fd0c44a?w=700&auto=format&fit=crop&q=85" alt="Sunset">
 <span>🌅 Sunset</span>
 </div>
 
@@ -136,16 +135,12 @@ header h1{font-size:23px}
 
 <label>Brush Size</label>
 <input type="range" id="brushSize" min="5" max="100" value="30">
-
 <label>Zoom</label>
 <input type="range" id="zoom" min="30" max="200" value="100">
-
 <label>Brightness</label>
 <input type="range" id="brightness" min="30" max="200" value="100">
-
 <label>Contrast</label>
 <input type="range" id="contrast" min="30" max="200" value="100">
-
 <label>Saturation</label>
 <input type="range" id="saturation" min="0" max="200" value="100">
 </section>
@@ -169,37 +164,30 @@ header h1{font-size:23px}
 <section class="panel" id="articles">
 <h2>Photo Editing Articles & Tutorials</h2>
 <div class="article-grid">
-
 <article class="article">
 <h3>How to Remove Photo Background</h3>
 <p>Upload a photo and click Remove Background with AI. Wait until the AI processing finishes.</p>
 </article>
-
 <article class="article">
 <h3>How to Add a Real Background</h3>
 <p>Choose a real sea, forest, mountain, garden or sunset photograph from the background gallery.</p>
 </article>
-
 <article class="article">
 <h3>How to Edit Your Photo</h3>
 <p>Use brightness, contrast, saturation, zoom, rotate and flip tools to edit your photo.</p>
 </article>
-
 <article class="article">
 <h3>How to Download Your Photo</h3>
 <p>Click Download PNG or Download JPG to save your edited image.</p>
 </article>
-
 <article class="article">
 <h3>How to Use Eraser and Restore</h3>
 <p>Use Eraser to remove unwanted areas and Restore to bring back parts of the original photo.</p>
 </article>
-
 <article class="article">
 <h3>Free Photo Editing for Students</h3>
 <p>Students and beginners can practice digital photo editing with this free online photo studio.</p>
 </article>
-
 </div>
 </section>
 
@@ -253,9 +241,9 @@ let history=[],redoHistory=[],addedText="";
 const photos={
 sea:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&auto=format&fit=crop&q=85",
 forest:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&auto=format&fit=crop&q=85",
-building:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600&auto=format&fit=crop&q=85",
-mountain:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&auto=format&fit=crop&q=85",
-garden:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600&auto=format&fit=crop&q=85",
+building:"https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1600",
+mountain:"https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=1600",
+garden:"https://images.pexels.com/photos/1174103/pexels-photo-1174103.jpeg?auto=compress&cs=tinysrgb&w=1600",
 sunset:"https://images.unsplash.com/photo-1472120435266-53107fd0c44a?w=1600&auto=format&fit=crop&q=85"
 };
 
@@ -338,31 +326,18 @@ applySnapshot(redoHistory.pop());
 document.getElementById("photoInput").addEventListener("change",async e=>{
 const file=e.target.files[0];
 if(!file)return;
-
 try{
 originalFile=file;
 originalImage=await loadImage(URL.createObjectURL(file),false);
 subjectImage=originalImage;
-
 setCanvasSize(originalImage.width,originalImage.height);
-
-zoom=1;
-rotation=0;
-flip=false;
-offsetX=0;
-offsetY=0;
-brightness=100;
-contrast=100;
-saturation=100;
-addedText="";
-history=[];
-redoHistory=[];
-
+zoom=1;rotation=0;flip=false;offsetX=0;offsetY=0;
+brightness=100;contrast=100;saturation=100;addedText="";
+history=[];redoHistory=[];
 document.getElementById("zoom").value=100;
 document.getElementById("brightness").value=100;
 document.getElementById("contrast").value=100;
 document.getElementById("saturation").value=100;
-
 drawCanvas();
 status("Photo uploaded. Remove its background with AI, then choose a real photo background.");
 }catch(err){
@@ -376,10 +351,8 @@ try{
 status("Loading real "+type+" photograph...");
 const img=await loadImage(photos[type],true);
 backgroundImage=img;
-
 document.querySelectorAll(".bg-item").forEach(x=>x.classList.remove("active"));
 element.classList.add("active");
-
 drawCanvas();
 status("Real "+type+" photo selected successfully.");
 }catch(err){
@@ -391,7 +364,6 @@ status("Background image failed to load. Try uploading your own background photo
 document.getElementById("bgInput").addEventListener("change",async e=>{
 const file=e.target.files[0];
 if(!file)return;
-
 try{
 backgroundImage=await loadImage(URL.createObjectURL(file),false);
 document.querySelectorAll(".bg-item").forEach(x=>x.classList.remove("active"));
@@ -454,7 +426,6 @@ if(erase.data[i+3]>0){
 pixels.data[i+3]=Math.round(pixels.data[i+3]*(1-erase.data[i+3]/255));
 }
 }
-
 t.putImageData(pixels,0,0);
 ctx.drawImage(temp,0,0);
 
@@ -463,7 +434,6 @@ const originalTemp=document.createElement("canvas");
 originalTemp.width=canvas.width;
 originalTemp.height=canvas.height;
 const o=originalTemp.getContext("2d");
-
 o.save();
 o.translate(canvas.width/2+offsetX,canvas.height/2+offsetY);
 o.rotate(rotation*Math.PI/180);
@@ -473,11 +443,9 @@ o.restore();
 
 const originalPixels=o.getImageData(0,0,canvas.width,canvas.height);
 const restoreMask=restoreCtx.getImageData(0,0,canvas.width,canvas.height);
-
 for(let i=0;i<originalPixels.data.length;i+=4){
 originalPixels.data[i+3]=Math.round(originalPixels.data[i+3]*restoreMask.data[i+3]/255);
 }
-
 o.putImageData(originalPixels,0,0);
 ctx.drawImage(originalTemp,0,0);
 }
@@ -501,24 +469,19 @@ if(!originalFile){
 alert("Please upload a photo first.");
 return;
 }
-
 const btn=document.getElementById("removeBtn");
 btn.disabled=true;
 status("Loading AI background remover. Please wait...");
-
 try{
 const module=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");
 const result=await module.removeBackground(originalFile,{
 model:"small",
 output:{format:"image/png",quality:0.9}
 });
-
 subjectImage=await loadImage(URL.createObjectURL(result),false);
 resetMasks();
-history=[];
-redoHistory=[];
+history=[];redoHistory=[];
 drawCanvas();
-
 status("AI background removed successfully! Now choose your real photo background.");
 }catch(e){
 console.error(e);
@@ -536,10 +499,7 @@ status("Selected tool: "+t+". Use your mouse on the photo.");
 
 function getPointer(e){
 const r=canvas.getBoundingClientRect();
-return{
-x:(e.clientX-r.left)*canvas.width/r.width,
-y:(e.clientY-r.top)*canvas.height/r.height
-};
+return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
 }
 
 canvas.addEventListener("pointerdown",e=>{
@@ -547,20 +507,17 @@ if(!subjectImage)return;
 drawing=true;
 saveHistory();
 const p=getPointer(e);
-lastX=p.x;
-lastY=p.y;
+lastX=p.x;lastY=p.y;
 canvas.setPointerCapture(e.pointerId);
 });
 
 canvas.addEventListener("pointermove",e=>{
 if(!drawing)return;
 const p=getPointer(e);
-
 if(tool==="move"){
 offsetX+=p.x-lastX;
 offsetY+=p.y-lastY;
-lastX=p.x;
-lastY=p.y;
+lastX=p.x;lastY=p.y;
 drawCanvas();
 }else if(tool==="erase"||tool==="restore"){
 const target=tool==="erase"?maskCtx:restoreCtx;
@@ -574,8 +531,7 @@ target.moveTo(lastX,lastY);
 target.lineTo(p.x,p.y);
 target.stroke();
 target.restore();
-lastX=p.x;
-lastY=p.y;
+lastX=p.x;lastY=p.y;
 drawCanvas();
 }
 });
@@ -584,9 +540,7 @@ canvas.addEventListener("pointerup",()=>drawing=false);
 canvas.addEventListener("pointercancel",()=>drawing=false);
 canvas.addEventListener("lostpointercapture",()=>drawing=false);
 
-document.getElementById("brushSize").oninput=e=>{
-brush=Number(e.target.value);
-};
+document.getElementById("brushSize").oninput=e=>brush=Number(e.target.value);
 
 document.getElementById("zoom").oninput=e=>{
 zoom=Number(e.target.value)/100;
@@ -595,20 +549,17 @@ drawCanvas();
 document.getElementById("zoom").onchange=()=>saveHistory();
 
 document.getElementById("brightness").oninput=e=>{
-brightness=Number(e.target.value);
-drawCanvas();
+brightness=Number(e.target.value);drawCanvas();
 };
 document.getElementById("brightness").onchange=()=>saveHistory();
 
 document.getElementById("contrast").oninput=e=>{
-contrast=Number(e.target.value);
-drawCanvas();
+contrast=Number(e.target.value);drawCanvas();
 };
 document.getElementById("contrast").onchange=()=>saveHistory();
 
 document.getElementById("saturation").oninput=e=>{
-saturation=Number(e.target.value);
-drawCanvas();
+saturation=Number(e.target.value);drawCanvas();
 };
 document.getElementById("saturation").onchange=()=>saveHistory();
 
