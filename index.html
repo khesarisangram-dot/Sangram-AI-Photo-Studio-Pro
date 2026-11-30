@@ -3,52 +3,49 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sangram AI Photo Studio Pro</title>
+<meta name="description" content="Free online AI photo editor. Remove photo backgrounds, add new backgrounds, edit photos and download images.">
+<meta name="keywords" content="AI photo editor, background remover, online photo editing, free photo studio">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial}
-header{text-align:center;padding:22px;background:linear-gradient(120deg,#123e70,#743e91)}
-header h1{margin:0;font-size:23px}
-header p{font-size:13px}
-main{max-width:1100px;margin:auto;padding:10px}
-.panel{background:#1b293d;border:1px solid #344761;border-radius:13px;padding:14px;margin-bottom:14px}
-h3{color:#9ed0ff;margin-top:0}
-button,.upload{
- background:#287bd0;color:white;border:0;padding:11px;
- margin:4px;border-radius:8px;font-weight:bold;cursor:pointer
-}
-button.secondary{background:#52657d}
-button.green{background:#15975a}
-button.red{background:#b34747}
-button:disabled{opacity:.5}
-input[type=file]{display:none}
-input[type=range]{width:100%;accent-color:#40a5ff}
-input[type=text],select{
- width:100%;padding:11px;border-radius:8px;
- background:#101a2b;color:white;border:1px solid #52657d;margin:5px 0
-}
-input[type=color]{width:100%;height:40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
-.control{padding:11px;background:#293a51;border-radius:9px}
-.control label{display:block;font-size:13px;margin-bottom:8px}
-#stage{background:#080e18;padding:8px;min-height:200px;display:flex;justify-content:center;align-items:center;border-radius:10px;overflow:hidden}
-canvas{max-width:100%;max-height:65vh;height:auto;touch-action:none}
-.background{height:90px;background-size:cover;background-position:center;border:2px solid #64758a;border-radius:9px;display:flex;justify-content:center;align-items:end;padding:8px;cursor:pointer;text-shadow:1px 1px 4px black;font-size:13px}
-.background.active{border:3px solid #58c1ff}
-.stickers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.sticker{text-align:center;background:#293a51;padding:10px;border-radius:8px;font-size:26px;cursor:pointer}
-#status{background:#102b42;padding:12px;border-radius:8px;margin-top:10px;font-size:13px;overflow-wrap:anywhere}
-.small{font-size:12px;color:#b7c7dc;line-height:1.5}
-footer{text-align:center;padding:20px;color:#aab8ca}
-#progress{height:7px;background:#33445c;margin-top:10px;border-radius:8px;overflow:hidden;display:none}
-#bar{height:100%;width:0;background:#38bdf8}
+body{margin:0;font-family:Arial,sans-serif;background:#eef2ff;color:#172033}
+header{background:#172554;color:white;text-align:center;padding:20px 10px}
+header h1{margin:5px;font-size:25px}
+header p{margin:7px}
+.container{max-width:1100px;margin:auto;padding:15px}
+.panel{background:white;padding:16px;border-radius:14px;margin:14px 0;box-shadow:0 3px 12px #0001}
+h2{font-size:19px;color:#1d4ed8}
+button,.btn{border:0;border-radius:8px;padding:11px 14px;background:#2563eb;color:white;cursor:pointer;margin:4px;font-weight:bold}
+button:hover{background:#1d4ed8}
+button.secondary{background:#475569}
+button.danger{background:#dc2626}
+input,select{padding:10px;border:1px solid #cbd5e1;border-radius:7px;max-width:100%;margin:5px}
+input[type=range]{width:150px;padding:0}
+label{display:inline-block;margin:5px}
+#canvasWrap{width:100%;overflow:hidden;text-align:center;background:#e2e8f0;border-radius:12px;padding:8px}
+canvas{max-width:100%;height:auto;background:white;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.bg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.bg-item{border:2px solid #cbd5e1;border-radius:10px;overflow:hidden;cursor:pointer;text-align:center;background:white}
+.bg-item img{width:100%;height:75px;object-fit:cover;display:block}
+.bg-item span{display:block;padding:6px;font-size:13px}
+.page-section{display:none;position:fixed;inset:0;z-index:9999;background:#f1f5f9;color:#172033;overflow-y:auto;padding:15px}
+.page-section.active{display:block}
+.page-box{max-width:850px;margin:20px auto;background:white;padding:25px;border-radius:14px;line-height:1.7;box-shadow:0 3px 15px #0002}
+.page-box h1{color:#1d4ed8}
+.page-close{background:#475569}
+.page-footer{background:#172554;color:white;text-align:center;padding:25px 10px;margin-top:25px}
+.page-footer a{color:white;text-decoration:none;display:inline-block;margin:8px}
+.page-footer a:hover{text-decoration:underline}
+.article-card{background:#f8fafc;border:1px solid #dbeafe;padding:14px;border-radius:10px;margin:12px 0}
+small{color:#64748b}
 @media(max-width:600px){
- header h1{font-size:20px}
- main{padding:7px}
- .panel{padding:11px}
- button,.upload{padding:10px;font-size:12px}
- canvas{max-height:50vh}
+ header h1{font-size:21px}
+ .container{padding:8px}
+ .panel{padding:12px}
+ button{padding:10px;font-size:13px}
+ .page-box{padding:17px;margin:8px auto}
 }
 </style>
 </head>
@@ -56,661 +53,438 @@ footer{text-align:center;padding:20px;color:#aab8ca}
 
 <header>
 <h1>📸 Sangram AI Photo Studio Pro</h1>
-<p>Photo Editor • AI • Music • Slideshow</p>
+<p>Your Free Online Photo Studio</p>
 </header>
 
-<main>
+<main class="container">
 
 <section class="panel">
-<h3>📁 Photo Upload</h3>
-<label class="upload">Upload Photo
-<input type="file" id="photoFile" accept="image/*">
-</label>
-<label class="upload" style="background:#59677d">Upload Background
-<input type="file" id="bgFile" accept="image/*">
-</label>
-<button id="aiBtn">✨ AI Remove</button>
-<div id="status">Photo upload karein.</div>
-<div id="progress"><div id="bar"></div></div>
+<h2>1. Upload Your Photo</h2>
+<input type="file" id="photoInput" accept="image/*">
+<button onclick="removeBackground()">AI Remove Background</button>
+<p id="status">Upload a photo to start editing.</p>
+<small>AI background removal needs internet and may take time on mobile.</small>
 </section>
 
 <section class="panel">
-<h3>🖼️ Photo Preview</h3>
-<div id="stage">
-<canvas id="canvas" width="600" height="750"></canvas>
+<h2>2. Photo Editor</h2>
+<div id="canvasWrap">
+<canvas id="editor" width="800" height="600"></canvas>
+</div>
+<div class="tools">
+<button onclick="setTool('move')">Move Photo</button>
+<button onclick="setTool('erase')">Eraser</button>
+<button onclick="setTool('restore')">Restore</button>
+<button onclick="rotatePhoto()">Rotate</button>
+<button onclick="flipPhoto()">Flip</button>
+<button onclick="undo()">Undo</button>
+<button onclick="resetPhoto()" class="danger">Reset</button>
+</div>
+<p>Brush Size: <input type="range" id="brush" min="5" max="100" value="30"></p>
+<p>Zoom: <input type="range" id="zoom" min="30" max="180" value="100"></p>
+<p>Brightness: <input type="range" id="brightness" min="0" max="200" value="100"></p>
+<p>Contrast: <input type="range" id="contrast" min="0" max="200" value="100"></p>
+<p>Saturation: <input type="range" id="saturation" min="0" max="200" value="100"></p>
+</section>
+
+<section class="panel">
+<h2>3. Choose Photo Background</h2>
+<div class="bg-grid">
+<div class="bg-item" onclick="chooseBg('sea')">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400"><span>Sea</span>
+</div>
+<div class="bg-item" onclick="chooseBg('mountain')">
+<img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400"><span>Mountain</span>
+</div>
+<div class="bg-item" onclick="chooseBg('forest')">
+<img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=400"><span>Forest</span>
+</div>
+<div class="bg-item" onclick="chooseBg('stone')">
+<img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400"><span>Stone</span>
+</div>
+<div class="bg-item" onclick="chooseBg('sunset')">
+<img src="https://images.unsplash.com/photo-1472120435266-53107fd0c44a?w=400"><span>Sunset</span>
+</div>
+<div class="bg-item" onclick="chooseBg('garden')">
+<img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400"><span>Garden</span>
+</div>
+</div>
+<p>Upload Your Own Background:</p>
+<input type="file" id="bgInput" accept="image/*">
+<button onclick="clearBg()" class="secondary">Remove Background Image</button>
+</section>
+
+<section class="panel">
+<h2>4. Add Text / Name / Date</h2>
+<input id="textInput" placeholder="Enter your text">
+<input id="textColor" type="color" value="#ffffff">
+<button onclick="addText()">Add Text</button>
+<button onclick="clearText()" class="secondary">Clear Text</button>
+<p><small>Text is placed near the center of the photo.</small></p>
+</section>
+
+<section class="panel">
+<h2>5. Add Sticker</h2>
+<div class="tools">
+<button onclick="addSticker('❤️')">❤️</button>
+<button onclick="addSticker('⭐')">⭐</button>
+<button onclick="addSticker('🌹')">🌹</button>
+<button onclick="addSticker('🔥')">🔥</button>
+<button onclick="addSticker('🎉')">🎉</button>
+<button onclick="addSticker('🌈')">🌈</button>
+<button onclick="clearStickers()" class="secondary">Clear Stickers</button>
 </div>
 </section>
 
 <section class="panel">
-<h3>🌄 Background Gallery</h3>
-<div class="grid">
-<div class="background active" data-bg="none" style="background:#dce8f5;color:#17243a">Original</div>
-<div class="background" data-bg="sea" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500')">Sea</div>
-<div class="background" data-bg="mountain" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500')">Mountain</div>
-<div class="background" data-bg="forest" style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=500')">Forest</div>
-<div class="background" data-bg="building" style="background-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=500')">Building</div>
-<div class="background" data-bg="sunset" style="background-image:url('https://images.unsplash.com/photo-1472120435266-53107fd0c44a?w=500')">Sunset</div>
-<div class="background" data-bg="garden" style="background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=500')">Garden</div>
-<div class="background" data-bg="waterfall" style="background-image:url('https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=500')">Waterfall</div>
-<div class="background" data-bg="city" style="background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=500')">City</div>
-</div>
-</section>
-
-<section class="panel">
-<h3>🎨 Editing Tools</h3>
-<div class="grid">
-<div class="control"><label>Zoom</label><input id="zoom" type="range" min="50" max="200" value="100"></div>
-<div class="control"><label>Brightness</label><input id="brightness" type="range" min="50" max="150" value="100"></div>
-<div class="control"><label>Contrast</label><input id="contrast" type="range" min="50" max="180" value="100"></div>
-<div class="control"><label>Saturation</label><input id="saturation" type="range" min="0" max="200" value="100"></div>
-<div class="control"><label>Blur</label><input id="blur" type="range" min="0" max="5" value="0"></div>
-</div>
-
-<button id="rotate">↻ Rotate</button>
-<button id="flip">↔ Flip</button>
-<button id="move" class="secondary">✋ Move</button>
-<button id="erase" class="secondary">🧽 Eraser</button>
-<button id="restore" class="secondary">↩ Restore</button>
-<button id="undo" class="secondary">↶ Undo</button>
-<button id="redo" class="secondary">↷ Redo</button>
-<button id="reset" class="red">Reset</button>
-
-<div class="control">
-<label>Brush Size</label>
-<input type="range" id="brush" min="5" max="100" value="30">
-</div>
-
-<h3 style="margin-top:18px">✂️ Crop</h3>
-<select id="crop">
-<option value="original">Original</option>
-<option value="square">Square 1:1</option>
-<option value="portrait">Portrait 4:5</option>
-<option value="story">Story 9:16</option>
-<option value="landscape">Landscape 16:9</option>
-</select>
-<button id="applyCrop">Apply Crop</button>
-</section>
-
-<section class="panel">
-<h3>📝 Text Editor</h3>
-<input type="text" id="textInput" placeholder="Apna text likhein">
-<div class="grid">
-<div class="control"><label>Text Size</label><input type="range" id="textSize" min="15" max="90" value="35"></div>
-<div class="control"><label>Text Color</label><input type="color" id="textColor" value="#ffffff"></div>
-</div>
-<button id="addText">Add Text</button>
-<button id="clearText" class="secondary">Clear Text</button>
-</section>
-
-<section class="panel">
-<h3>😊 Stickers</h3>
-<div class="stickers">
-<div class="sticker">❤️</div><div class="sticker">🌹</div>
-<div class="sticker">🌸</div><div class="sticker">🌺</div>
-<div class="sticker">⭐</div><div class="sticker">✨</div>
-<div class="sticker">🌈</div><div class="sticker">🦋</div>
-<div class="sticker">🌻</div><div class="sticker">💐</div>
-<div class="sticker">🎉</div><div class="sticker">💖</div>
-<div class="sticker">🌙</div><div class="sticker">☀️</div>
-<div class="sticker">🎈</div><div class="sticker">🔥</div>
-</div>
-<button id="clearStickers" class="secondary">Clear Stickers</button>
-</section>
-
-<section class="panel">
-<h3>🎵 Add Music & Create Slideshow</h3>
-<label class="upload" style="background:#8c4cb2">Choose Music
-<input type="file" id="musicFile" accept="audio/*">
-</label>
-<label class="upload" style="background:#59677d">Upload Slideshow Photos
-<input type="file" id="slidesFile" accept="image/*" multiple>
-</label>
-
-<div class="control">
-<label>Photo Duration (seconds)</label>
-<input type="range" id="slideTime" min="2" max="10" value="3">
-<span id="slideTimeVal">3 seconds</span>
-</div>
-
-<button id="previewMusic" class="secondary">▶ Preview Music</button>
-<button id="stopMusic" class="secondary">⏹ Stop Music</button>
-<button id="recordVideo" class="green">🎬 Create Music Video</button>
-<div id="videoStatus" class="small"></div>
-</section>
-
-<section class="panel">
-<h3>⬇️ Download Photo</h3>
-<button id="download" class="green">Download PNG</button>
+<h2>6. Download Photo</h2>
+<button onclick="downloadPhoto('image/png')">Download PNG</button>
+<button onclick="downloadPhoto('image/jpeg')">Download JPG</button>
 </section>
 
 </main>
 
-<footer>Developed by Sangram Das • © 2026</footer>
+<footer class="page-footer">
+<h3>Sangram AI Photo Studio Pro</h3>
+<p>Your Free Online Photo Studio</p>
+<a href="#" onclick="openPage('about');return false">About Us</a>
+<a href="#" onclick="openPage('contact');return false">Contact Us</a>
+<a href="#" onclick="openPage('privacy');return false">Privacy Policy</a>
+<a href="#" onclick="openPage('disclaimer');return false">Disclaimer</a>
+<a href="#" onclick="openPage('terms');return false">Terms & Conditions</a>
+<a href="#" onclick="openPage('articles');return false">Articles</a>
+<p>© 2026 Sangram AI Photo Studio Pro</p>
+<p>Developed by Sangram Das</p>
+</footer>
 
-<script type="module">
-const canvas=document.getElementById("canvas");
-const ctx=canvas.getContext("2d");
+<!-- ABOUT PAGE -->
+<div id="about" class="page-section">
+<div class="page-box">
+<button class="page-close" onclick="closePage()">← Back to Studio</button>
+<h1>About Us</h1>
+<p>Welcome to Sangram AI Photo Studio Pro.</p>
+<p>Our website provides online photo editing tools for students, creators and everyone who wants to edit photos easily.</p>
+<p>Our goal is to make photo editing simple and accessible on mobile phones and computers.</p>
+<p>We provide photo background removal, background changing, image adjustments and creative editing features.</p>
+</div>
+</div>
 
-let original=null,subject=null,bgImage=null,bgType="none";
-let zoom=1,brightness=100,contrast=100,saturation=100,blur=0;
-let rotation=0,flip=1,moveX=0,moveY=0,tool="move";
-let texts=[],stickers=[],undoStack=[],redoStack=[];
-let drawing=false,last=null;
-let music=null,musicURL=null,slides=[],recording=false;
-let photoVersion=0;
+<!-- CONTACT PAGE -->
+<div id="contact" class="page-section">
+<div class="page-box">
+<button class="page-close" onclick="closePage()">← Back to Studio</button>
+<h1>Contact Us</h1>
+<p>For questions, suggestions or feedback, please contact us by email.</p>
+<p>Email: <a href="mailto:sangramdascomputeracademy@gmail.com">sangramdascomputeracademy@gmail.com</a></p>
+<p>We welcome your feedback and suggestions.</p>
+</div>
+</div>
 
-const statusBox=document.getElementById("status");
-const say=t=>statusBox.textContent=t;
+<!-- PRIVACY POLICY -->
+<div id="privacy" class="page-section">
+<div class="page-box">
+<button class="page-close" onclick="closePage()">← Back to Studio</button>
+<h1>Privacy Policy</h1>
+<p>Welcome to Sangram AI Photo Studio Pro. We respect the privacy of our visitors.</p>
+<h2>Photos and Editing</h2>
+<p>Photo editing may take place in your browser. AI background removal uses a third-party software library and may download model files to your device. Please do not upload sensitive or private images unless you understand how the feature works.</p>
+<h2>Personal Information</h2>
+<p>We do not require visitors to create an account to use the basic photo editing tools.</p>
+<h2>Cookies and Advertising</h2>
+<p>Third-party services, including advertising services, may use cookies or similar technologies according to their own privacy policies.</p>
+<h2>External Services</h2>
+<p>Some backgrounds and editing features may use third-party resources. Their privacy practices are governed by their own policies.</p>
+<h2>Policy Changes</h2>
+<p>We may update this Privacy Policy when our website or services change.</p>
+<h2>Contact</h2>
+<p>For privacy questions, contact us using the email address on our Contact Us page.</p>
+</div>
+</div>
 
-const urls={
- sea:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400",
- mountain:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400",
- forest:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1400",
- building:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1400",
- sunset:"https://images.unsplash.com/photo-1472120435266-53107fd0c44a?w=1400",
- garden:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1400",
- waterfall:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1400",
- city:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1400"
-};
+<!-- DISCLAIMER -->
+<div id="disclaimer" class="page-section">
+<div class="page-box">
+<button class="page-close" onclick="closePage()">← Back to Studio</button>
+<h1>Disclaimer</h1>
+<p>All tools on this website are provided for general photo editing and creative purposes.</p>
+<p>We try to keep the website available and working properly, but we do not guarantee uninterrupted service or perfect editing results.</p>
+<p>Users are responsible for ensuring they have permission to edit and use the photos they upload.</p>
+<p>We are not responsible for how users use or share edited images, to the extent permitted by law.</p>
+</div>
+</div>
 
-const mask=document.createElement("canvas");
-const mctx=mask.getContext("2d");
-const restoreCanvas=document.createElement("canvas");
-const rctx=restoreCanvas.getContext("2d");
+<!-- TERMS -->
+<div id="terms" class="page-section">
+<div class="page-box">
+<button class="page-close" onclick="closePage()">← Back to Studio</button>
+<h1>Terms & Conditions</h1>
+<p>By using Sangram AI Photo Studio Pro, you agree to use this website responsibly and lawfully.</p>
+<h2>Acceptable Use</h2>
+<p>You must not use this website for unlawful purposes or to violate the rights of others.</p>
+<h2>Photos</h2>
+<p>You are responsible for ensuring that you have the right to use the photos you upload and edit.</p>
+<h2>Website Tools</h2>
+<p>Tools are provided as available. Features may change, be updated or become unavailable.</p>
+<h2>Changes</h2>
+<p>We may update these terms from time to time.</p>
+</div>
+</div>
 
-function loadFile(file){
- return new Promise((resolve,reject)=>{
-  const url=URL.createObjectURL(file);
-  const img=new Image();
-  img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
-  img.onerror=()=>{URL.revokeObjectURL(url);reject(Error("Photo load nahi hui"))};
-  img.src=url;
- });
+<!-- ARTICLES -->
+<div id="articles" class="page-section">
+<div class="page-box">
+<button class="page-close" onclick="closePage()">← Back to Studio</button>
+<h1>Photo Editing Articles</h1>
+<div class="article-card">
+<h2>How to Remove a Photo Background</h2>
+<p>Upload your photo and use the AI background removal feature. Wait for processing to finish. You can then choose a new background and download your edited photo.</p>
+</div>
+<div class="article-card">
+<h2>How to Change a Photo Background</h2>
+<p>First remove the original background. Next, select a background from the gallery or upload your own image. Adjust the photo to get the result you want.</p>
+</div>
+<div class="article-card">
+<h2>How to Edit Photos Online</h2>
+<p>Online photo editing lets you adjust brightness, contrast, saturation, zoom and rotation without installing a desktop application.</p>
+</div>
+<div class="article-card">
+<h2>How to Make a Passport Photo</h2>
+<p>Upload a clear portrait photo and choose a suitable plain background. Check the official photo size and background requirements before using it for an application.</p>
+</div>
+<div class="article-card">
+<h2>Tips for Better Photo Editing</h2>
+<p>Use a clear photo, choose a background that matches the lighting, and avoid excessive brightness or saturation. Check the final image before downloading.</p>
+</div>
+</div>
+</div>
+
+<script>
+const canvas=document.getElementById('editor');
+const ctx=canvas.getContext('2d');
+let original=null, subject=null, bgImage=null, bgType='none';
+let mask=document.createElement('canvas');
+let mctx=mask.getContext('2d');
+let tool='move', zoom=1, rotation=0, flip=false;
+let moveX=0,moveY=0,brightness=100,contrast=100,saturation=100;
+let texts=[],stickers=[],history=[],redoStack=[];
+let drawing=false,lastX=0,lastY=0;
+let aiReady=false;
+
+function initMask(){
+ mask.width=canvas.width;mask.height=canvas.height;
+ mctx.fillStyle='white';mctx.fillRect(0,0,mask.width,mask.height);
 }
-
-function loadURL(url){
- return new Promise((resolve,reject)=>{
-  const img=new Image();
-  img.crossOrigin="anonymous";
-  img.onload=()=>resolve(img);
-  img.onerror=()=>reject(Error("Background load nahi hua"));
-  img.src=url;
- });
-}
-
-function resizeImage(img,max=1000){
- const s=Math.min(1,max/Math.max(img.width,img.height));
- const c=document.createElement("canvas");
- c.width=Math.max(1,Math.round(img.width*s));
- c.height=Math.max(1,Math.round(img.height*s));
- c.getContext("2d").drawImage(img,0,0,c.width,c.height);
- return c;
-}
-
-function initMasks(){
- mask.width=restoreCanvas.width=canvas.width;
- mask.height=restoreCanvas.height=canvas.height;
- mctx.fillStyle="white";
- mctx.fillRect(0,0,mask.width,mask.height);
- rctx.clearRect(0,0,restoreCanvas.width,restoreCanvas.height);
-}
-
-function snapshot(){
- return{
- subject,bgImage,bgType,zoom,brightness,contrast,saturation,blur,
- rotation,flip,moveX,moveY,
- texts:JSON.parse(JSON.stringify(texts)),
- stickers:JSON.parse(JSON.stringify(stickers)),
- mask:mctx.getImageData(0,0,mask.width,mask.height),
- restore:rctx.getImageData(0,0,restoreCanvas.width,restoreCanvas.height)
- };
-}
-
 function saveHistory(){
+ if(!subject)return;
  try{
-  undoStack.push(snapshot());
-  if(undoStack.length>20)undoStack.shift();
+  history.push({
+   subject:subject,
+   bgImage:bgImage,
+   bgType:bgType,
+   mask:mctx.getImageData(0,0,mask.width,mask.height),
+   zoom:zoom,rotation:rotation,flip:flip,
+   moveX:moveX,moveY:moveY,
+   texts:JSON.parse(JSON.stringify(texts)),
+   stickers:JSON.parse(JSON.stringify(stickers))
+  });
+  if(history.length>15)history.shift();
   redoStack=[];
  }catch(e){}
 }
-
 function restoreState(s){
  subject=s.subject;bgImage=s.bgImage;bgType=s.bgType;
- zoom=s.zoom;brightness=s.brightness;contrast=s.contrast;
- saturation=s.saturation;blur=s.blur;rotation=s.rotation;
- flip=s.flip;moveX=s.moveX;moveY=s.moveY;
- texts=s.texts;stickers=s.stickers;
- mctx.putImageData(s.mask,0,0);
- rctx.putImageData(s.restore,0,0);
- ["zoom","brightness","contrast","saturation","blur"].forEach(id=>{
-  document.getElementById(id).value=
-   id==="zoom"?zoom*100:
-   id==="blur"?blur:
-   id==="brightness"?brightness:
-   id==="contrast"?contrast:saturation;
+ zoom=s.zoom;rotation=s.rotation;flip=s.flip;
+ moveX=s.moveX;moveY=s.moveY;texts=s.texts;stickers=s.stickers;
+ canvas.width=s.mask.width;canvas.height=s.mask.height;
+ initMask();mctx.putImageData(s.mask,0,0);render();
+}
+function undo(){
+ if(!history.length)return;
+ let s=history.pop();
+ redoStack.push({
+ subject:subject,bgImage:bgImage,bgType:bgType,
+ mask:mctx.getImageData(0,0,mask.width,mask.height),
+ zoom:zoom,rotation:rotation,flip:flip,
+ moveX:moveX,moveY:moveY,
+ texts:JSON.parse(JSON.stringify(texts)),
+ stickers:JSON.parse(JSON.stringify(stickers))
  });
+ restoreState(s);
+}
+function resetPhoto(){
+ if(!original)return;
+ saveHistory();subject=original;bgImage=null;bgType='none';
+ initMask();zoom=1;rotation=0;flip=false;moveX=0;moveY=0;
+ brightness=100;contrast=100;saturation=100;
+ document.getElementById('brightness').value=100;
+ document.getElementById('contrast').value=100;
+ document.getElementById('saturation').value=100;
+ document.getElementById('zoom').value=100;
  render();
 }
-
-document.getElementById("undo").onclick=()=>{
- if(!undoStack.length){say("Undo history nahi hai");return}
- redoStack.push(snapshot());
- restoreState(undoStack.pop());
- say("Undo ho gaya");
-};
-
-document.getElementById("redo").onclick=()=>{
- if(!redoStack.length){say("Redo history nahi hai");return}
- undoStack.push(snapshot());
- restoreState(redoStack.pop());
- say("Redo ho gaya");
-};
-
+function setTool(t){tool=t;document.getElementById('status').textContent='Selected tool: '+t;}
+document.getElementById('photoInput').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ const img=new Image();
+ img.onload=()=>{
+  original=img;subject=img;
+  canvas.width=Math.min(img.width,1200);
+  canvas.height=Math.round(img.height*canvas.width/img.width);
+  initMask();bgImage=null;bgType='none';
+  zoom=1;rotation=0;flip=false;moveX=0;moveY=0;
+  texts=[];stickers=[];history=[];redoStack=[];
+  render();document.getElementById('status').textContent='Photo uploaded successfully.';
+ };
+ img.src=URL.createObjectURL(file);
+});
 function drawBackground(){
  if(bgImage){
-  const s=Math.max(canvas.width/bgImage.width,canvas.height/bgImage.height);
-  const w=bgImage.width*s,h=bgImage.height*s;
-  ctx.drawImage(bgImage,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+  ctx.drawImage(bgImage,0,0,canvas.width,canvas.height);
+ }else if(bgType!=='none'){
+  const colors={
+   sea:['#0ea5e9','#075985'],
+   mountain:['#cbd5e1','#475569'],
+   forest:['#166534','#052e16'],
+   stone:['#94a3b8','#334155'],
+   sunset:['#fb923c','#7c2d12'],
+   garden:['#86efac','#166534']
+  };
+  let c=colors[bgType]||['#ddd','#999'];
+  let g=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+  g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);
+  ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);
  }else{
-  ctx.fillStyle="#e8f1ff";
-  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
  }
 }
-
-function drawLayer(img,alpha){
- if(!img)return;
- const temp=document.createElement("canvas");
+function drawSubject(){
+ if(!subject)return;
+ let temp=document.createElement('canvas');
  temp.width=canvas.width;temp.height=canvas.height;
- const t=temp.getContext("2d");
- t.filter=`brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) blur(${blur}px)`;
- t.drawImage(img,0,0,canvas.width,canvas.height);
- t.filter="none";
- t.globalCompositeOperation="destination-in";
- t.drawImage(alpha,0,0);
- t.globalCompositeOperation="source-over";
-
- ctx.save();
- ctx.translate(canvas.width/2+moveX,canvas.height/2+moveY);
- ctx.rotate(rotation*Math.PI/180);
- ctx.scale(zoom*flip,zoom);
- ctx.drawImage(temp,-canvas.width/2,-canvas.height/2,canvas.width,canvas.height);
- ctx.restore();
+ let t=temp.getContext('2d');
+ t.save();
+ t.translate(canvas.width/2+moveX,canvas.height/2+moveY);
+ t.rotate(rotation*Math.PI/180);
+ t.scale((flip?-1:1)*zoom,zoom);
+ t.filter=`brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
+ t.drawImage(subject,-canvas.width/2,-canvas.height/2,canvas.width,canvas.height);
+ t.restore();
+ t.filter='none';
+ let masked=document.createElement('canvas');
+ masked.width=canvas.width;masked.height=canvas.height;
+ let mc=masked.getContext('2d');
+ mc.drawImage(temp,0,0);
+ mc.globalCompositeOperation='destination-in';
+ mc.drawImage(mask,0,0);
+ ctx.drawImage(masked,0,0);
 }
-
 function render(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
  drawBackground();
- if(subject){
-  drawLayer(subject,mask);
-  drawLayer(original,restoreCanvas);
- }
- ctx.save();
- ctx.textAlign="center";
- ctx.textBaseline="middle";
- texts.forEach(t=>{
-  ctx.font=`bold ${t.size}px Arial`;
-  ctx.fillStyle=t.color;
-  ctx.shadowColor="#000";ctx.shadowBlur=4;
-  ctx.fillText(t.value,canvas.width/2,canvas.height/2+t.y);
+ drawSubject();
+ texts.forEach(o=>{
+  ctx.save();ctx.font=`bold ${o.size}px Arial`;
+  ctx.textAlign='center';ctx.fillStyle=o.color;
+  ctx.shadowColor='black';ctx.shadowBlur=4;
+  ctx.fillText(o.text,o.x,o.y);ctx.restore();
  });
- stickers.forEach(s=>{
-  ctx.font=`${s.size}px Arial`;
-  ctx.fillText(s.value,canvas.width/2+s.x,canvas.height/2+s.y);
+ stickers.forEach(o=>{
+  ctx.font='48px Arial';ctx.textAlign='center';ctx.fillText(o.text,o.x,o.y);
  });
- ctx.restore();
 }
-
-document.getElementById("photoFile").onchange=async e=>{
- const file=e.target.files[0];
- if(!file)return;
- try{
-  photoVersion++;
-  say("Photo loading...");
-  const img=await loadFile(file);
-  const c=resizeImage(img,1000);
-  const next=new Image();
-  next.onload=()=>{
-   original=subject=next;
-   canvas.width=next.width;canvas.height=next.height;
-   initMasks();resetControls();
-   texts=[];stickers=[];undoStack=[];redoStack=[];
-   render();say("Photo upload ho gayi!");
-  };
-  next.src=c.toDataURL("image/jpeg",.92);
- }catch(e){say(e.message)}
-};
-
-async function selectBackground(type){
- saveHistory();
- bgType=type;bgImage=null;
- if(type==="none"){render();say("Original background");return}
- say("Background loading...");
- try{
-  bgImage=await loadURL(urls[type]);
-  render();say("Real photo background lag gaya!");
- }catch(e){say(e.message)}
+function chooseBg(type){
+ if(!subject)return alert('Please upload a photo first.');
+ saveHistory();bgType=type;bgImage=null;render();
 }
-
-document.querySelectorAll(".background").forEach(el=>{
- el.onclick=()=>{
-  document.querySelectorAll(".background").forEach(x=>x.classList.remove("active"));
-  el.classList.add("active");
-  selectBackground(el.dataset.bg);
- };
+document.getElementById('bgInput').addEventListener('change',e=>{
+ let f=e.target.files[0];if(!f)return;
+ let img=new Image();
+ img.onload=()=>{if(subject)saveHistory();bgImage=img;bgType='custom';render();};
+ img.src=URL.createObjectURL(f);
 });
-
-document.getElementById("bgFile").onchange=async e=>{
- const file=e.target.files[0];
- if(!file)return;
- try{
-  saveHistory();
-  bgImage=await loadFile(file);
-  bgType="custom";
-  render();say("Custom background upload ho gaya");
- }catch(e){say(e.message)}
-};
-
-function resetControls(){
- zoom=1;brightness=100;contrast=100;saturation=100;blur=0;
- rotation=0;flip=1;moveX=0;moveY=0;
- ["zoom","brightness","contrast","saturation","blur"].forEach(id=>{
-  const el=document.getElementById(id);
-  el.value=id==="zoom"?100:id==="blur"?0:100;
- });
+function clearBg(){if(!subject)return;saveHistory();bgImage=null;bgType='none';render();}
+document.getElementById('zoom').oninput=e=>{zoom=Number(e.target.value)/100;render();};
+document.getElementById('brightness').oninput=e=>{brightness=Number(e.target.value);render();};
+document.getElementById('contrast').oninput=e=>{contrast=Number(e.target.value);render();};
+document.getElementById('saturation').oninput=e=>{saturation=Number(e.target.value);render();};
+function rotatePhoto(){if(!subject)return;saveHistory();rotation=(rotation+90)%360;render();}
+function flipPhoto(){if(!subject)return;saveHistory();flip=!flip;render();}
+function addText(){
+ if(!subject)return alert('Upload a photo first.');
+ let v=document.getElementById('textInput').value.trim();if(!v)return;
+ saveHistory();texts.push({text:v,color:document.getElementById('textColor').value,size:34,x:canvas.width/2,y:canvas.height/2});render();
 }
+function clearText(){saveHistory();texts=[];render();}
+function addSticker(s){if(!subject)return;saveHistory();stickers.push({text:s,x:canvas.width/2,y:canvas.height/2});render();}
+function clearStickers(){saveHistory();stickers=[];render();}
 
-document.getElementById("aiBtn").onclick=async()=>{
- if(!original){say("Photo upload karein");return}
- const btn=document.getElementById("aiBtn");
- btn.disabled=true;
- const p=document.getElementById("progress");
- const bar=document.getElementById("bar");
- p.style.display="block";
-
- try{
-  say("AI model loading...");
-  const small=resizeImage(original,700);
-  const blob=await new Promise(resolve=>small.toBlob(resolve,"image/png"));
-  if(!blob)throw Error("Photo prepare nahi hui");
-
-  const mod=await import("https://esm.sh/@imgly/background-removal@1.5.5");
-  say("AI background remove ho raha hai...");
-  bar.style.width="50%";
-
-  const result=await mod.removeBackground(blob,{
-   model:"small",
-   output:{format:"image/png"}
-  });
-
-  const img=await loadFile(result);
-  const c=document.createElement("canvas");
-  c.width=canvas.width;c.height=canvas.height;
-  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-  const next=new Image();
-  next.onload=()=>{
-   saveHistory();
-   subject=next;
-   initMasks();
-   render();
-   bar.style.width="100%";
-   say("Background remove ho gaya!");
-   setTimeout(()=>p.style.display="none",1000);
-  };
-  next.src=c.toDataURL("image/png");
-
- }catch(e){
-  console.error(e);
-  say("AI error: "+e.message);
-  p.style.display="none";
- }finally{btn.disabled=false}
-};
-
-function setTool(t){
- tool=t;say(t+" tool selected");
+function pointerPos(e){
+ let r=canvas.getBoundingClientRect();
+ return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
 }
-document.getElementById("move").onclick=()=>setTool("move");
-document.getElementById("erase").onclick=()=>setTool("erase");
-document.getElementById("restore").onclick=()=>setTool("restore");
-
-function point(e){
- const rect=canvas.getBoundingClientRect();
- const x=(e.clientX-rect.left)*canvas.width/rect.width;
- const y=(e.clientY-rect.top)*canvas.height/rect.height;
- let dx=x-(canvas.width/2+moveX),dy=y-(canvas.height/2+moveY);
- const a=-rotation*Math.PI/180;
- const rx=dx*Math.cos(a)-dy*Math.sin(a);
- const ry=dx*Math.sin(a)+dy*Math.cos(a);
- return{x:rx/(zoom*flip)+canvas.width/2,y:ry/zoom+canvas.height/2};
-}
-
-function paint(p){
- const target=tool==="erase"?mctx:rctx;
- target.save();
- target.lineWidth=Number(document.getElementById("brush").value);
- target.lineCap="round";target.lineJoin="round";
- target.globalCompositeOperation=tool==="erase"?"destination-out":"source-over";
- target.strokeStyle="white";
- target.beginPath();
- if(last){target.moveTo(last.x,last.y);target.lineTo(p.x,p.y);target.stroke()}
- else{target.arc(p.x,p.y,target.lineWidth/2,0,Math.PI*2);target.fillStyle="white";target.fill()}
- target.restore();
- last=p;
-}
-
-canvas.addEventListener("pointerdown",e=>{
+canvas.addEventListener('pointerdown',e=>{
  if(!subject)return;
- drawing=true;
- if(tool==="move"){last={x:e.clientX,y:e.clientY};saveHistory()}
- else{saveHistory();last=null;paint(point(e));render()}
- canvas.setPointerCapture(e.pointerId);
+ drawing=true;canvas.setPointerCapture(e.pointerId);
+ let p=pointerPos(e);lastX=p.x;lastY=p.y;
+ if(tool==='erase'||tool==='restore')saveHistory();
 });
-
-canvas.addEventListener("pointermove",e=>{
+canvas.addEventListener('pointermove',e=>{
  if(!drawing)return;
- if(tool==="move"){
-  const rect=canvas.getBoundingClientRect();
-  moveX+=(e.clientX-last.x)*canvas.width/rect.width;
-  moveY+=(e.clientY-last.y)*canvas.height/rect.height;
-  last={x:e.clientX,y:e.clientY};
- }else paint(point(e));
- render();
-});
-function stop(){drawing=false;last=null}
-canvas.addEventListener("pointerup",stop);
-canvas.addEventListener("pointercancel",stop);
-
-["zoom","brightness","contrast","saturation","blur"].forEach(id=>{
- document.getElementById(id).onchange=saveHistory;
- document.getElementById(id).oninput=e=>{
-  const v=Number(e.target.value);
-  if(id==="zoom")zoom=v/100;
-  if(id==="brightness")brightness=v;
-  if(id==="contrast")contrast=v;
-  if(id==="saturation")saturation=v;
-  if(id==="blur")blur=v;
+ let p=pointerPos(e);
+ if(tool==='erase'||tool==='restore'){
+  mctx.save();mctx.lineCap='round';mctx.lineJoin='round';
+  mctx.lineWidth=Number(document.getElementById('brush').value);
+  mctx.strokeStyle=tool==='erase'?'black':'white';
+  mctx.beginPath();mctx.moveTo(lastX,lastY);mctx.lineTo(p.x,p.y);mctx.stroke();mctx.restore();
   render();
- };
+ }else if(tool==='move'){
+  moveX+=p.x-lastX;moveY+=p.y-lastY;render();
+ }
+ lastX=p.x;lastY=p.y;
 });
+canvas.addEventListener('pointerup',()=>drawing=false);
+canvas.addEventListener('pointercancel',()=>drawing=false);
 
-document.getElementById("rotate").onclick=()=>{
- saveHistory();rotation=(rotation+90)%360;render();
-};
-document.getElementById("flip").onclick=()=>{
- saveHistory();flip*=-1;render();
-};
-
-document.getElementById("reset").onclick=()=>{
- if(!original)return;
- saveHistory();subject=original;initMasks();resetControls();
- texts=[];stickers=[];render();say("Reset ho gaya");
-};
-
-document.getElementById("addText").onclick=()=>{
- const v=document.getElementById("textInput").value.trim();
- if(!v)return;
- saveHistory();
- texts.push({value:v,size:Number(document.getElementById("textSize").value),color:document.getElementById("textColor").value,y:texts.length*45});
- render();
-};
-document.getElementById("clearText").onclick=()=>{
- saveHistory();texts=[];render();
-};
-
-document.querySelectorAll(".sticker").forEach(el=>{
- el.onclick=()=>{
-  saveHistory();
-  stickers.push({value:el.textContent.trim(),size:48,x:(stickers.length%3-1)*70,y:Math.floor(stickers.length/3)*55});
-  render();
- };
-});
-document.getElementById("clearStickers").onclick=()=>{
- saveHistory();stickers=[];render();
-};
-
-document.getElementById("applyCrop").onclick=()=>{
- if(!subject)return;
- const mode=document.getElementById("crop").value;
- let ratio=mode==="square"?1:mode==="portrait"?4/5:mode==="story"?9/16:mode==="landscape"?16/9:0;
- if(!ratio){say("Original size");return}
- saveHistory();
- let w=canvas.width,h=canvas.height;
- if(w/h>ratio)w=h*ratio;else h=w/ratio;
- const x=(canvas.width-w)/2,y=(canvas.height-h)/2;
- const c=document.createElement("canvas");
- c.width=Math.round(w);c.height=Math.round(h);
- c.getContext("2d").drawImage(canvas,x,y,w,h,0,0,c.width,c.height);
- const img=new Image();
- img.onload=()=>{
-  original=subject=img;
-  canvas.width=img.width;canvas.height=img.height;
-  initMasks();resetControls();texts=[];stickers=[];render();
-  say("Crop applied");
- };
- img.src=c.toDataURL("image/png");
-};
-
-document.getElementById("download").onclick=()=>{
- if(!subject){say("Photo upload karein");return}
- render();
+async function removeBackground(){
+ if(!original)return alert('Please upload a photo first.');
+ const status=document.getElementById('status');
+ status.textContent='AI model loading... Please wait.';
  try{
-  const a=document.createElement("a");
-  a.download="Sangram-AI-Photo.png";
-  a.href=canvas.toDataURL("image/png");
-  a.click();say("Photo download ho gayi");
- }catch(e){say("Download error: "+e.message)}
-};
-
-/* MUSIC */
-document.getElementById("musicFile").onchange=async e=>{
- const file=e.target.files[0];
- if(!file)return;
- if(musicURL)URL.revokeObjectURL(musicURL);
- musicURL=URL.createObjectURL(file);
- music=new Audio(musicURL);
- music.loop=false;
- say("Music file ready!");
-};
-
-document.getElementById("previewMusic").onclick=()=>{
- if(!music){say("Pehle music upload karein");return}
- music.currentTime=0;music.play().catch(()=>say("Music play nahi hua"));
-};
-document.getElementById("stopMusic").onclick=()=>{
- if(music){music.pause();music.currentTime=0}
-};
-
-document.getElementById("slideTime").oninput=e=>{
- document.getElementById("slideTimeVal").textContent=e.target.value+" seconds";
-};
-
-document.getElementById("slidesFile").onchange=async e=>{
- slides=[];
- for(const file of e.target.files){
-  try{
-   const img=await loadFile(file);
-   slides.push(resizeImage(img,1000));
-  }catch(err){}
- }
- document.getElementById("videoStatus").textContent=slides.length+" slideshow photos ready.";
-};
-
-async function drawSlide(img){
- ctx.clearRect(0,0,canvas.width,canvas.height);
- ctx.fillStyle="#000";
- ctx.fillRect(0,0,canvas.width,canvas.height);
- const s=Math.min(canvas.width/img.width,canvas.height/img.height);
- const w=img.width*s,h=img.height*s;
- ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
-}
-
-document.getElementById("recordVideo").onclick=async()=>{
- if(recording)return;
- if(!slides.length){
-  if(!original){say("Photo upload karein");return}
-  slides=[canvas];
- }
- if(!music){say("Music upload karein");return}
- if(!canvas.captureStream||!window.MediaRecorder){
-  say("Is browser mein video recording supported nahi hai");return
- }
-
- recording=true;
- const btn=document.getElementById("recordVideo");
- btn.disabled=true;
-
- try{
-  const stream=canvas.captureStream(30);
-  const audioCtx=new AudioContext();
-  const source=audioCtx.createMediaElementSource(music);
-  const dest=audioCtx.createMediaStreamDestination();
-  source.connect(dest);
-  source.connect(audioCtx.destination);
-
-  dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
-
-  let mime="video/webm";
-  if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus"))mime="video/webm;codecs=vp9,opus";
-  else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus"))mime="video/webm;codecs=vp8,opus";
-
-  const recorder=new MediaRecorder(stream,{mimeType:mime});
-  const chunks=[];
-  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  recorder.onstop=()=>{
-   const blob=new Blob(chunks,{type:mime});
-   const url=URL.createObjectURL(blob);
-   const a=document.createElement("a");
-   a.href=url;a.download="Sangram-Slideshow.webm";a.click();
-   document.getElementById("videoStatus").textContent="Video download ho gaya!";
-   stream.getTracks().forEach(t=>t.stop());
-   audioCtx.close();
-   recording=false;btn.disabled=false;
+  const mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
+  status.textContent='AI background removing...';
+  const blob=await mod.removeBackground(original.src||document.getElementById('photoInput').files[0],{
+   model:'small',
+   output:{format:'image/png'}
+  });
+  const url=URL.createObjectURL(blob);
+  const img=new Image();
+  img.onload=()=>{
+   saveHistory();subject=img;initMask();render();
+   status.textContent='AI background removed. Use Restore if some parts are missing.';
   };
-
-  const duration=Number(document.getElementById("slideTime").value)*1000;
-  recorder.start();
-  music.currentTime=0;
-
-  await music.play();
-
-  for(let i=0;i<slides.length;i++){
-   await drawSlide(slides[i]);
-   await new Promise(r=>setTimeout(r,duration));
-  }
-
-  if(slides.length===1){
-   await new Promise(r=>setTimeout(r,Math.max(3000,music.duration*1000||3000)));
-  }
-
-  music.pause();
-  recorder.stop();
-
- }catch(e){
-  console.error(e);
-  recording=false;btn.disabled=false;
-  say("Video error: "+e.message);
+  img.onerror=()=>{status.textContent='Could not load the result. Try again.';};
+  img.src=url;
+ }catch(err){
+  console.error(err);
+  status.textContent='AI removal failed. Check internet and try again.';
+  alert('AI background removal failed. Internet connection or browser memory may be the reason.');
  }
-};
-
+}
+function downloadPhoto(type){
+ if(!subject)return alert('Please upload a photo first.');
+ render();
+ let a=document.createElement('a');
+ a.download=type==='image/png'?'Sangram-Edited-Photo.png':'Sangram-Edited-Photo.jpg';
+ a.href=canvas.toDataURL(type,type==='image/jpeg'?0.92:undefined);
+ a.click();
+}
+function openPage(id){
+ document.querySelectorAll('.page-section').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+function closePage(){
+ document.querySelectorAll('.page-section').forEach(p=>p.classList.remove('active'));
+}
 </script>
 </body>
 </html>
