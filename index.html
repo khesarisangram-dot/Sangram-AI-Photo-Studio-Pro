@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Sangram AI Photo Studio Pro | Free Online Photo Editor</title>
 <meta name="description" content="Edit photos online for free with Sangram AI Photo Studio Pro. Remove backgrounds, add beautiful backgrounds, edit images and download photos.">
 <meta name="robots" content="index, follow">
@@ -38,12 +39,18 @@ canvas{display:block;max-width:100%;height:auto}
 .tools{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
 .tool-panel{background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:10px;margin-bottom:12px}
 .tool-panel label{display:block;font-size:13px;margin:9px 0 4px}
+.zoom-controls{display:flex;gap:6px;align-items:center}
+.zoom-controls button{flex:1;min-height:42px;font-size:18px}
+#zoomValue{text-align:center;font-weight:bold;color:#1e40af;margin:5px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
 .bg-card{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;cursor:pointer;background:white}
 .bg-card:hover{border:2px solid #2563eb}
 .bg-card img{width:100%;height:100px;object-fit:cover;display:block}
 .bg-card p{text-align:center;margin:8px;font-weight:bold}
 .status{padding:11px;background:#eff6ff;border-radius:8px;margin:10px 0;color:#1e40af}
+progress{width:100%;height:15px;accent-color:#2563eb}
+.ad-slot{min-height:100px;margin:22px auto;padding:15px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;text-align:center;color:#64748b}
+.ad-slot small{display:block;margin-bottom:12px}
 article{padding:15px 0;border-bottom:1px solid #e2e8f0;line-height:1.7}
 article:last-child{border-bottom:0}
 .page{line-height:1.8}
@@ -61,6 +68,7 @@ small{color:#64748b}
  section{padding:15px}
  .editor-layout{grid-template-columns:1fr}
  .hero h1{font-size:25px}
+ .tool-panel{width:100%}
 }
 </style>
 </head>
@@ -89,6 +97,12 @@ small{color:#64748b}
 
 <main>
 
+<!-- TOP AD SPACE -->
+<div class="ad-slot">
+<small>Advertisement</small>
+<div>Ad space</div>
+</div>
+
 <!-- PHOTO EDITOR -->
 <section id="editor">
 <h2>Photo Editor</h2>
@@ -105,7 +119,13 @@ small{color:#64748b}
 
 <div id="status" class="status">Upload a photo to begin editing.</div>
 
+<div id="aiProgressBox" style="margin:10px 0;display:none">
+<progress id="aiProgress" value="0" max="100"></progress>
+<p id="aiProgressText" aria-live="polite">Preparing...</p>
+</div>
+
 <div class="editor-layout">
+
 <div>
 <div class="canvas-wrap">
 <canvas id="photoCanvas" width="1000" height="700"></canvas>
@@ -123,14 +143,21 @@ small{color:#64748b}
 </div>
 
 <div>
+
 <div class="tool-panel">
 <strong>Photo Adjustments</strong>
 
 <label>Brush Size</label>
 <input type="range" id="brushSize" min="5" max="100" value="30">
 
-<label>Zoom</label>
+<label>Zoom In / Out</label>
+<div class="zoom-controls">
+<button type="button" id="zoomOut">−</button>
+<button type="button" id="zoomReset" class="secondary">Reset Zoom</button>
+<button type="button" id="zoomIn">+</button>
+</div>
 <input type="range" id="zoom" min="30" max="200" value="100">
+<p id="zoomValue">100%</p>
 
 <label>Brightness</label>
 <input type="range" id="brightness" min="0" max="200" value="100">
@@ -156,6 +183,7 @@ small{color:#64748b}
 <button class="sticker" data-sticker="🌸">🌸</button>
 <button class="sticker" data-sticker="✨">✨</button>
 </div>
+
 </div>
 </div>
 </section>
@@ -289,7 +317,6 @@ small{color:#64748b}
 <li>Use images and music only when you have permission to use them.</li>
 </ul>
 </article>
-
 </section>
 
 <!-- ABOUT -->
@@ -312,22 +339,16 @@ small{color:#64748b}
 <h2>Privacy Policy</h2>
 <p><strong>Last updated: November 2026</strong></p>
 <p>Sangram AI Photo Studio Pro respects your privacy. This website provides online photo editing tools.</p>
-
 <h3>Photos and Files</h3>
 <p>Photos and audio files selected by users are processed by the browser for editing features. AI background removal may download processing resources from a third-party content delivery network. Do not upload confidential or sensitive photos.</p>
-
 <h3>Cookies and Advertising</h3>
 <p>This website may use third-party services, such as Google AdSense, to display advertisements if the website is approved. These services may use cookies or similar technologies according to their own privacy policies.</p>
-
 <h3>External Services</h3>
 <p>Background images and software libraries may be provided by third-party services. Their privacy practices are governed by their own policies.</p>
-
 <h3>Children's Privacy</h3>
 <p>This website is not designed to collect personal information from children. Please do not submit personal information through this website.</p>
-
 <h3>Policy Updates</h3>
 <p>This Privacy Policy may be updated from time to time. Changes will be published on this page.</p>
-
 <h3>Contact</h3>
 <p>For privacy questions, email: sangramdascomputeracademy@gmail.com</p>
 </section>
@@ -346,25 +367,25 @@ small{color:#64748b}
 <section id="terms" class="page">
 <h2>Terms and Conditions</h2>
 <p>By using Sangram AI Photo Studio Pro, you agree to these terms.</p>
-
 <h3>Use of the Website</h3>
 <p>You may use the website for lawful personal or professional photo editing. You must not use it for illegal activities or to violate another person's rights.</p>
-
 <h3>Your Content</h3>
 <p>You are responsible for the photos, text, audio and other files you upload. You must have the necessary rights or permission to use them.</p>
-
 <h3>Availability</h3>
 <p>Features may be changed, suspended or removed at any time. We do not guarantee uninterrupted service.</p>
-
 <h3>Third-Party Services</h3>
 <p>Some features depend on third-party libraries, image providers or other services. Their availability and terms may differ.</p>
-
 <h3>Changes to Terms</h3>
 <p>These terms may be updated when necessary. Continued use of the website after updates means you accept the revised terms.</p>
-
 <h3>Contact</h3>
 <p>Questions about these terms can be sent to sangramdascomputeracademy@gmail.com.</p>
 </section>
+
+<!-- BOTTOM AD SPACE -->
+<div class="ad-slot">
+<small>Advertisement</small>
+<div>Ad space</div>
+</div>
 
 </main>
 
@@ -396,12 +417,15 @@ let rotation=0,flipX=1;
 let offsetX=0,offsetY=0;
 let dragging=false,lastX=0,lastY=0;
 let brushSize=30;
-let eraseMask=document.createElement("canvas");
-let restoreMask=document.createElement("canvas");
-eraseMask.width=restoreMask.width=canvas.width;
-eraseMask.height=restoreMask.height=canvas.height;
 let history=[],historyIndex=-1;
 let addedTexts=[];
+let removeBackgroundFunction=null;
+let currentObjectURL=null;
+
+const eraseMask=document.createElement("canvas");
+const restoreMask=document.createElement("canvas");
+eraseMask.width=restoreMask.width=canvas.width;
+eraseMask.height=restoreMask.height=canvas.height;
 
 const backgrounds={
  sea:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&auto=format&fit=crop&q=75",
@@ -412,7 +436,9 @@ const backgrounds={
  garden:"https://images.pexels.com/photos/1166209/pexels-photo-1166209.jpeg?auto=compress&cs=tinysrgb&w=1200"
 };
 
-function message(text){statusBox.textContent=text;}
+function message(text){
+ statusBox.textContent=text;
+}
 
 function loadImage(src){
  return new Promise((resolve,reject)=>{
@@ -429,65 +455,68 @@ function clearMask(){
  restoreMask.getContext("2d").clearRect(0,0,canvas.width,canvas.height);
 }
 
-function drawCover(image){
+function drawCover(context,image){
  const scale=Math.max(canvas.width/image.width,canvas.height/image.height);
- const w=image.width*scale,h=image.height*scale;
- ctx.drawImage(image,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+ const w=image.width*scale;
+ const h=image.height*scale;
+ context.drawImage(image,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
 }
 
-function drawSubject(image){
+function drawSubjectTo(context,image){
  const baseScale=Math.min(canvas.width*.78/image.width,canvas.height*.78/image.height);
- const w=image.width*baseScale*zoom,h=image.height*baseScale*zoom;
- ctx.save();
- ctx.translate(canvas.width/2+offsetX,canvas.height/2+offsetY);
- ctx.rotate(rotation*Math.PI/180);
- ctx.scale(flipX,1);
- ctx.filter=`brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
- ctx.drawImage(image,-w/2,-h/2,w,h);
- ctx.restore();
- ctx.filter="none";
+ const w=image.width*baseScale*zoom;
+ const h=image.height*baseScale*zoom;
+
+ context.save();
+ context.translate(canvas.width/2+offsetX,canvas.height/2+offsetY);
+ context.rotate(rotation*Math.PI/180);
+ context.scale(flipX,1);
+ context.filter=`brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
+ context.drawImage(image,-w/2,-h/2,w,h);
+ context.restore();
+ context.filter="none";
 }
 
 function render(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
 
  if(backgroundImage){
-  drawCover(backgroundImage);
+  drawCover(ctx,backgroundImage);
  }else{
   ctx.fillStyle="#e2e8f0";
   ctx.fillRect(0,0,canvas.width,canvas.height);
  }
 
  if(subjectImage){
-  drawSubject(subjectImage);
+  // Draw subject on a separate transparent layer so erasing
+  // the subject does not erase the background.
+  const layer=document.createElement("canvas");
+  layer.width=canvas.width;
+  layer.height=canvas.height;
+  const layerCtx=layer.getContext("2d");
 
-  ctx.save();
-  ctx.globalCompositeOperation="destination-out";
-  ctx.drawImage(eraseMask,0,0);
-  ctx.restore();
+  drawSubjectTo(layerCtx,subjectImage);
 
+  layerCtx.globalCompositeOperation="destination-out";
+  layerCtx.drawImage(eraseMask,0,0);
+  layerCtx.globalCompositeOperation="source-over";
+
+  // Restore original-photo pixels only where restore mask is painted.
   if(originalImage && subjectImage!==originalImage){
-   const temp=document.createElement("canvas");
-   temp.width=canvas.width;
-   temp.height=canvas.height;
-   const t=temp.getContext("2d");
+   const restoreLayer=document.createElement("canvas");
+   restoreLayer.width=canvas.width;
+   restoreLayer.height=canvas.height;
+   const restoreCtx=restoreLayer.getContext("2d");
 
-   const baseScale=Math.min(canvas.width*.78/originalImage.width,canvas.height*.78/originalImage.height);
-   const w=originalImage.width*baseScale*zoom;
-   const h=originalImage.height*baseScale*zoom;
+   drawSubjectTo(restoreCtx,originalImage);
 
-   t.save();
-   t.translate(canvas.width/2+offsetX,canvas.height/2+offsetY);
-   t.rotate(rotation*Math.PI/180);
-   t.scale(flipX,1);
-   t.filter=`brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
-   t.drawImage(originalImage,-w/2,-h/2,w,h);
-   t.restore();
+   restoreCtx.globalCompositeOperation="destination-in";
+   restoreCtx.drawImage(restoreMask,0,0);
 
-   t.globalCompositeOperation="destination-in";
-   t.drawImage(restoreMask,0,0);
-   ctx.drawImage(temp,0,0);
+   layerCtx.drawImage(restoreLayer,0,0);
   }
+
+  ctx.drawImage(layer,0,0);
  }
 
  addedTexts.forEach(item=>{
@@ -519,17 +548,45 @@ function restoreHistory(index){
  ctx.putImageData(history[index],0,0);
 }
 
+function updateZoom(value){
+ zoom=Math.max(.3,Math.min(2,value));
+ document.getElementById("zoom").value=Math.round(zoom*100);
+ document.getElementById("zoomValue").textContent=Math.round(zoom*100)+"%";
+ render();
+}
+
+document.getElementById("zoom").addEventListener("input",e=>{
+ updateZoom(Number(e.target.value)/100);
+});
+
+document.getElementById("zoomIn").addEventListener("click",()=>{
+ updateZoom(zoom+.1);
+});
+
+document.getElementById("zoomOut").addEventListener("click",()=>{
+ updateZoom(zoom-.1);
+});
+
+document.getElementById("zoomReset").addEventListener("click",()=>{
+ updateZoom(1);
+});
+
 document.getElementById("photoUpload").addEventListener("change",async e=>{
  const file=e.target.files[0];
  if(!file)return;
+
  if(!file.type.startsWith("image/")){
   message("Please select an image file.");
   return;
  }
+
  try{
   const url=URL.createObjectURL(file);
-  originalImage=await loadImage(url);
-  subjectImage=originalImage;
+  const img=await loadImage(url);
+
+  originalImage=img;
+  subjectImage=img;
+
   zoom=1;
   rotation=0;
   flipX=1;
@@ -537,9 +594,17 @@ document.getElementById("photoUpload").addEventListener("change",async e=>{
   offsetY=0;
   brightness=contrast=saturation=100;
   addedTexts=[];
+
+  document.getElementById("zoom").value=100;
+  document.getElementById("zoomValue").textContent="100%";
+  document.getElementById("brightness").value=100;
+  document.getElementById("contrast").value=100;
+  document.getElementById("saturation").value=100;
+
   clearMask();
   history=[];
   historyIndex=-1;
+
   render();
   saveHistory();
   message("Photo uploaded successfully.");
@@ -558,18 +623,17 @@ document.querySelectorAll("[data-tool]").forEach(btn=>{
 document.getElementById("brushSize").addEventListener("input",e=>{
  brushSize=Number(e.target.value);
 });
-document.getElementById("zoom").addEventListener("input",e=>{
- zoom=Number(e.target.value)/100;
- render();
-});
+
 document.getElementById("brightness").addEventListener("input",e=>{
  brightness=Number(e.target.value);
  render();
 });
+
 document.getElementById("contrast").addEventListener("input",e=>{
  contrast=Number(e.target.value);
  render();
 });
+
 document.getElementById("saturation").addEventListener("input",e=>{
  saturation=Number(e.target.value);
  render();
@@ -586,20 +650,25 @@ function canvasPoint(e){
 function paintMask(x,y){
  const target=currentTool==="erase"?eraseMask:restoreMask;
  const c=target.getContext("2d");
+
  c.beginPath();
  c.arc(x,y,brushSize/2,0,Math.PI*2);
  c.fillStyle="white";
  c.fill();
+
  render();
 }
 
 canvas.addEventListener("pointerdown",e=>{
  if(!subjectImage)return;
+
  const p=canvasPoint(e);
  lastX=p.x;
  lastY=p.y;
  dragging=true;
+
  canvas.setPointerCapture(e.pointerId);
+
  if(currentTool==="erase"||currentTool==="restore"){
   paintMask(p.x,p.y);
  }
@@ -607,6 +676,7 @@ canvas.addEventListener("pointerdown",e=>{
 
 canvas.addEventListener("pointermove",e=>{
  if(!dragging)return;
+
  const p=canvasPoint(e);
 
  if(currentTool==="move"){
@@ -615,12 +685,14 @@ canvas.addEventListener("pointermove",e=>{
   render();
  }else if(currentTool==="erase"||currentTool==="restore"){
   const steps=Math.max(1,Math.ceil(Math.hypot(p.x-lastX,p.y-lastY)/5));
+
   for(let i=1;i<=steps;i++){
    const x=lastX+(p.x-lastX)*i/steps;
    const y=lastY+(p.y-lastY)*i/steps;
    paintMask(x,y);
   }
  }
+
  lastX=p.x;
  lastY=p.y;
 });
@@ -631,11 +703,15 @@ canvas.addEventListener("pointerup",()=>{
   saveHistory();
  }
 });
-canvas.addEventListener("pointercancel",()=>dragging=false);
+
+canvas.addEventListener("pointercancel",()=>{
+ dragging=false;
+});
 
 document.getElementById("undoBtn").addEventListener("click",()=>{
  restoreHistory(historyIndex-1);
 });
+
 document.getElementById("redoBtn").addEventListener("click",()=>{
  restoreHistory(historyIndex+1);
 });
@@ -657,6 +733,7 @@ document.getElementById("resetBtn").addEventListener("click",()=>{
   message("Upload a photo first.");
   return;
  }
+
  subjectImage=originalImage;
  zoom=1;
  rotation=0;
@@ -665,6 +742,13 @@ document.getElementById("resetBtn").addEventListener("click",()=>{
  brightness=contrast=saturation=100;
  addedTexts=[];
  clearMask();
+
+ document.getElementById("zoom").value=100;
+ document.getElementById("zoomValue").textContent="100%";
+ document.getElementById("brightness").value=100;
+ document.getElementById("contrast").value=100;
+ document.getElementById("saturation").value=100;
+
  render();
  saveHistory();
  message("Photo reset.");
@@ -672,16 +756,19 @@ document.getElementById("resetBtn").addEventListener("click",()=>{
 
 document.getElementById("addTextBtn").addEventListener("click",()=>{
  const text=document.getElementById("textInput").value.trim();
+
  if(!text){
   message("Enter some text first.");
   return;
  }
+
  addedTexts.push({
   text,
   color:document.getElementById("textColor").value,
   x:canvas.width/2,
   y:canvas.height/2
  });
+
  render();
  saveHistory();
  message("Text added.");
@@ -695,6 +782,7 @@ document.querySelectorAll(".sticker").forEach(btn=>{
    x:canvas.width/2,
    y:canvas.height/2
   });
+
   render();
   saveHistory();
  });
@@ -717,6 +805,7 @@ document.querySelectorAll(".bg-card").forEach(card=>{
 document.getElementById("backgroundUpload").addEventListener("change",async e=>{
  const file=e.target.files[0];
  if(!file)return;
+
  try{
   backgroundImage=await loadImage(URL.createObjectURL(file));
   render();
@@ -727,34 +816,108 @@ document.getElementById("backgroundUpload").addEventListener("change",async e=>{
  }
 });
 
+// Prepare a smaller working copy for AI processing.
+// Original photo remains available for editing and restoring.
+async function prepareAIImage(file){
+ const url=URL.createObjectURL(file);
+
+ try{
+  const img=await loadImage(url);
+
+  const isMobile=window.innerWidth<=800;
+  const maxSize=isMobile?1400:1800;
+  const scale=Math.min(1,maxSize/Math.max(img.width,img.height));
+
+  const w=Math.max(1,Math.round(img.width*scale));
+  const h=Math.max(1,Math.round(img.height*scale));
+
+  const temp=document.createElement("canvas");
+  temp.width=w;
+  temp.height=h;
+
+  const t=temp.getContext("2d");
+  t.drawImage(img,0,0,w,h);
+
+  return await new Promise((resolve,reject)=>{
+   temp.toBlob(blob=>{
+    if(blob)resolve(blob);
+    else reject(new Error("Image preparation failed."));
+   },"image/jpeg",.92);
+  });
+ }finally{
+  URL.revokeObjectURL(url);
+ }
+}
+
 document.getElementById("removeBtn").addEventListener("click",async()=>{
- if(!originalImage){
+ const file=document.getElementById("photoUpload").files[0];
+
+ if(!file||!originalImage){
   message("Please upload a photo first.");
   return;
  }
 
  const btn=document.getElementById("removeBtn");
+ const progressBox=document.getElementById("aiProgressBox");
+ const progress=document.getElementById("aiProgress");
+ const progressText=document.getElementById("aiProgressText");
+
  btn.disabled=true;
- message("AI background removal is starting. Please wait...");
+ progressBox.style.display="block";
+ progress.value=0;
+ progressText.textContent="Preparing your photo...";
 
  try{
-  const {removeBackground}=await import(
-   "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm"
-  );
+  if(!removeBackgroundFunction){
+   message("Loading AI tool. First use may take longer...");
 
-  const file=document.getElementById("photoUpload").files[0];
-  const result=await removeBackground(file,{model:"small"});
-  const url=URL.createObjectURL(result);
-  subjectImage=await loadImage(url);
+   const module=await import(
+    "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm"
+   );
+
+   removeBackgroundFunction=module.removeBackground;
+  }
+
+  progressText.textContent="Optimizing photo for your device...";
+  const inputBlob=await prepareAIImage(file);
+
+  message("AI is removing the background. Please wait...");
+
+  const result=await removeBackgroundFunction(inputBlob,{
+   model:"small",
+   progress:(key,current,total)=>{
+    if(total>0){
+     const percent=Math.round(current/total*100);
+     progress.value=percent;
+     progressText.textContent="AI Processing: "+percent+"%";
+    }else{
+     progressText.textContent="AI is processing your photo...";
+    }
+   }
+  });
+
+  const resultUrl=URL.createObjectURL(result);
+  const newSubject=await loadImage(resultUrl);
+
+  if(currentObjectURL){
+   URL.revokeObjectURL(currentObjectURL);
+  }
+
+  currentObjectURL=resultUrl;
+  subjectImage=newSubject;
 
   clearMask();
   render();
   saveHistory();
+
+  progress.value=100;
+  progressText.textContent="Completed!";
   message("Background removed successfully. Choose a new background if you like.");
 
  }catch(err){
   console.error(err);
-  message("AI removal failed. Check your internet connection and try again. The first run may take time to download the AI model.");
+  message("AI removal failed. Check your internet connection and try again.");
+  progressText.textContent="Processing failed. Please try again.";
  }finally{
   btn.disabled=false;
  }
@@ -765,13 +928,17 @@ function downloadPhoto(type){
   message("Upload a photo first.");
   return;
  }
+
  render();
+
  try{
   const mime=type==="jpg"?"image/jpeg":"image/png";
   const a=document.createElement("a");
+
   a.download="sangram-ai-photo."+type;
   a.href=canvas.toDataURL(mime,.95);
   a.click();
+
   message("Your photo download has started.");
  }catch(e){
   message("Download failed. Try uploading a background image from your device.");
@@ -781,6 +948,7 @@ function downloadPhoto(type){
 document.getElementById("downloadPng").addEventListener("click",()=>{
  downloadPhoto("png");
 });
+
 document.getElementById("downloadJpg").addEventListener("click",()=>{
  downloadPhoto("jpg");
 });
@@ -790,13 +958,16 @@ document.getElementById("musicUpload").addEventListener("change",e=>{
  if(!file)return;
 
  const player=document.getElementById("musicPlayer");
+
  if(player.dataset.url){
   URL.revokeObjectURL(player.dataset.url);
  }
+
  const url=URL.createObjectURL(file);
  player.dataset.url=url;
  player.src=url;
  player.load();
+
  message("Music file loaded.");
 });
 
