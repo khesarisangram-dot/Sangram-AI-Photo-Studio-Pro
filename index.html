@@ -3,64 +3,92 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sangram AI Photo Studio Pro</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;font-family:Arial,sans-serif;
- background:#edf2f8;color:#172033;
+ margin:0;background:#eef2f8;color:#172033;
+ font-family:Arial,sans-serif;
 }
 header{
  background:linear-gradient(120deg,#101d40,#1766bd);
- color:white;text-align:center;padding:24px 12px;
+ color:white;text-align:center;padding:20px 10px;
 }
-header h1{margin:0;font-size:27px}
-header p{margin:9px 0 0}
-main{max-width:1050px;margin:25px auto;padding:15px}
-.panel{
- background:white;border-radius:16px;padding:18px;
- margin-bottom:20px;box-shadow:0 3px 14px #00000010;
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0}
+
+.layout{
+ max-width:1400px;margin:22px auto;padding:12px;
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 310px;
+ gap:18px;
+ align-items:start;
 }
-h2{font-size:19px;margin-top:0}
-.center{text-align:center}
+.editor,.sidebar{
+ background:white;border-radius:15px;
+ padding:16px;box-shadow:0 3px 15px #0001;
+}
+.editor{text-align:center;min-width:0}
+.sidebar{display:flex;flex-direction:column;gap:13px}
+.sidebar section{
+ border-bottom:1px solid #e5e7eb;
+ padding-bottom:13px;
+}
+h2{font-size:19px;margin:5px 0 15px}
+h3{font-size:15px;margin:5px 0 10px}
 #canvas{
- display:block;width:100%;max-width:650px;
+ display:block;
+ width:100%;max-width:700px;
  height:auto;aspect-ratio:1/1;
- margin:15px auto;background:#eee;
- border:2px dashed #aab8ca;border-radius:12px;
+ margin:15px auto;
+ background:#eee;border:1px solid #ccc;
+ border-radius:10px;
  touch-action:none;
 }
-.controls{
- display:flex;flex-wrap:wrap;justify-content:center;
- gap:10px;margin-top:14px;
-}
 button,.upload{
- border:0;border-radius:9px;padding:11px 15px;
- background:#1766bd;color:white;font-weight:bold;
- cursor:pointer;font-size:14px;
+ background:#1766bd;color:white;border:0;
+ border-radius:7px;padding:10px 12px;
+ cursor:pointer;font-weight:bold;
+ font-size:13px;
 }
 button:hover,.upload:hover{background:#104b8d}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{opacity:.5}
 input,select{
- padding:10px;border:1px solid #cbd5e1;
- border-radius:8px;max-width:100%;
+ width:100%;padding:9px;
+ border:1px solid #ccd2dc;
+ border-radius:7px;margin:5px 0;
 }
-.control{display:flex;flex-direction:column;gap:7px}
-.status{font-size:14px;color:#1766bd;margin:12px}
-.small{font-size:13px;color:#667085}
-.articles{line-height:1.7}
+.controls{
+ display:flex;flex-wrap:wrap;
+ justify-content:center;gap:8px;
+}
+.side-buttons{
+ display:grid;grid-template-columns:1fr 1fr;gap:7px;
+}
+.side-buttons button{width:100%}
+.status{
+ background:#eaf3ff;color:#14539a;
+ padding:10px;border-radius:8px;
+ font-size:13px;margin-top:10px;
+}
+.hint{font-size:12px;color:#777;line-height:1.5}
+.articles{
+ max-width:1100px;margin:20px auto;
+ padding:20px;background:white;border-radius:12px;
+ line-height:1.7;
+}
 footer{
- background:#101d40;color:white;text-align:center;
- padding:25px 12px;margin-top:35px;
+ background:#101d40;color:white;
+ text-align:center;padding:25px 10px;
 }
 footer a{color:#9ed0ff;margin:8px}
-@media(max-width:600px){
- header h1{font-size:21px}
- main{padding:9px;margin:10px auto}
- .panel{padding:12px}
- button,.upload{padding:10px;font-size:13px}
+@media(max-width:800px){
+ .layout{grid-template-columns:1fr;margin:8px;padding:8px}
+ .sidebar{order:2}
+ .editor{order:1}
+ #canvas{max-width:100%}
 }
 </style>
 </head>
@@ -72,29 +100,41 @@ footer a{color:#9ed0ff;margin:8px}
 <p>Your Free Online Photo Editing Studio</p>
 </header>
 
-<main>
+<div class="layout">
 
-<section class="panel center">
+<!-- CENTER PHOTO EDITOR -->
+<div class="editor">
 <h2>📷 Photo Editor</h2>
 
 <input type="file" id="upload" accept="image/*">
 
 <canvas id="canvas" width="900" height="900"></canvas>
 
-<div class="status" id="status">Upload your photo to start editing.</div>
+<div class="status" id="status">
+Upload your photo to start editing.
+</div>
 
-<div class="controls">
+<div class="controls" style="margin-top:12px">
 <button onclick="undo()">↩ Undo</button>
-<button onclick="rotate()">↻ Rotate</button>
-<button onclick="flip()">↔ Flip</button>
-<button onclick="crop()">✂ Square Crop</button>
+<button onclick="resetPhoto()">Reset</button>
 <button onclick="download()">⬇ Download PNG</button>
 </div>
+</div>
+
+<!-- SIDE OPTIONS -->
+<aside class="sidebar">
+
+<section>
+<h3>🤖 AI Background Remover</h3>
+<button id="removeBtn" style="width:100%" onclick="removeBG()">
+Remove Background
+</button>
+<p class="hint">First use requires internet to load the AI model.</p>
 </section>
 
-<section class="panel">
-<h2>🌊 Background Options</h2>
-<div class="controls">
+<section>
+<h3>🌅 Backgrounds</h3>
+<div class="side-buttons">
 <button onclick="setBg('sea')">🌊 Sea</button>
 <button onclick="setBg('stone')">🪨 Stone</button>
 <button onclick="setBg('mountain')">⛰ Mountain</button>
@@ -105,57 +145,56 @@ footer a{color:#9ed0ff;margin:8px}
 </div>
 </section>
 
-<section class="panel">
-<h2>🤖 AI Background Remover</h2>
-<p class="small">Remove the background using an AI model in your browser. The first use may take time to download the model.</p>
-<div class="controls">
-<button id="removeBtn" onclick="removeBG()">Remove Background</button>
+<section>
+<h3>✏️ Add Text</h3>
+<input id="textInput" placeholder="Write your text">
+<label class="hint">Text color</label>
+<input type="color" id="textColor" value="#ff0000">
+<button style="width:100%" onclick="addText()">Add Text</button>
+</section>
+
+<section>
+<h3>⭐ Stickers</h3>
+<div class="side-buttons">
+<button onclick="addSticker('❤️')">❤️ Heart</button>
+<button onclick="addSticker('⭐')">⭐ Star</button>
+<button onclick="addSticker('🔥')">🔥 Fire</button>
+<button onclick="addSticker('🌹')">🌹 Rose</button>
+<button onclick="addSticker('😍')">😍 Love</button>
+<button onclick="addSticker('👑')">👑 Crown</button>
 </div>
 </section>
 
-<section class="panel">
-<h2>✏️ Text & Stickers</h2>
-<div class="controls">
-<input id="textInput" placeholder="Enter your text">
-<input id="textColor" type="color" value="#ff0000">
-<button onclick="addText()">Add Text</button>
-<button onclick="addSticker('❤️')">❤️</button>
-<button onclick="addSticker('⭐')">⭐</button>
-<button onclick="addSticker('🔥')">🔥</button>
-<button onclick="addSticker('🌹')">🌹</button>
+<section>
+<h3>🎨 Photo Filters</h3>
+<div class="side-buttons">
+<button onclick="setFilter('none')">Normal</button>
+<button onclick="setFilter('grayscale(1)')">B&W</button>
+<button onclick="setFilter('sepia(1)')">Vintage</button>
+<button onclick="setFilter('brightness(1.3)')">Bright</button>
+<button onclick="setFilter('contrast(1.5)')">Contrast</button>
+<button onclick="setFilter('saturate(1.8)')">Color</button>
 </div>
 </section>
 
-<section class="panel">
-<h2>🎨 Filters</h2>
-<div class="controls">
-<button onclick="filter('none')">Normal</button>
-<button onclick="filter('grayscale(1)')">Black & White</button>
-<button onclick="filter('sepia(1)')">Vintage</button>
-<button onclick="filter('brightness(1.3)')">Bright</button>
-<button onclick="filter('contrast(1.5)')">Contrast</button>
-<button onclick="filter('saturate(1.8)')">Color</button>
+<section>
+<h3>🔄 Rotate & Flip</h3>
+<div class="side-buttons">
+<button onclick="rotate()">↻ Rotate</button>
+<button onclick="flip()">↔ Flip</button>
 </div>
 </section>
 
-<section class="panel">
-<h2>🧽 Manual Eraser</h2>
-<p class="small">Select the eraser and drag your finger or mouse over the photo.</p>
-<div class="controls">
-<label class="control">
-Eraser Size
-<input type="range" id="eraserSize" min="5" max="100" value="30">
-</label>
-<button onclick="toggleEraser()">🧽 Enable / Disable Eraser</button>
-<button onclick="undo()">Undo</button>
-</div>
+<section>
+<h3>✂️ Crop</h3>
+<button style="width:100%" onclick="crop()">Square Crop</button>
 </section>
 
-<section class="panel">
-<h2>🔍 Zoom & Move</h2>
-<div class="controls">
-<button onclick="zoom(1.1)">Zoom In +</button>
-<button onclick="zoom(0.9)">Zoom Out -</button>
+<section>
+<h3>🔍 Zoom & Move</h3>
+<div class="side-buttons">
+<button onclick="zoom(1.1)">Zoom +</button>
+<button onclick="zoom(.9)">Zoom -</button>
 <button onclick="move(0,-20)">Up</button>
 <button onclick="move(0,20)">Down</button>
 <button onclick="move(-20,0)">Left</button>
@@ -163,23 +202,41 @@ Eraser Size
 </div>
 </section>
 
-<section class="panel articles">
-<h2>📚 Photo Editing Articles</h2>
-<h3>How to remove a photo background?</h3>
-<p>Upload your image and click Remove Background. Wait for the AI model to process your photo.</p>
-<h3>How to add a background?</h3>
-<p>Choose Sea, Stone, Mountain or Forest from the background options.</p>
-<h3>How to download your photo?</h3>
-<p>Click Download PNG to save your edited photo.</p>
+<section>
+<h3>🧽 Manual Eraser</h3>
+<label class="hint">Eraser size</label>
+<input type="range" id="eraserSize" min="5" max="100" value="30">
+<button id="eraserBtn" style="width:100%" onclick="toggleEraser()">
+Enable Eraser
+</button>
+<p class="hint">Drag over the photo to erase.</p>
 </section>
 
-</main>
+</aside>
+</div>
+
+<!-- ARTICLES -->
+<div class="articles">
+<h2>📚 Photo Editing Articles</h2>
+<h3>How to remove a background?</h3>
+<p>Upload a photo and click the AI Background Remover button. Wait for processing to finish.</p>
+
+<h3>How to change a background?</h3>
+<p>Select Sea, Stone, Mountain or Forest from the background options.</p>
+
+<h3>How to add text and stickers?</h3>
+<p>Write your text and click Add Text. Select any sticker to add it to your photo.</p>
+
+<h3>How to download your photo?</h3>
+<p>Click Download PNG to save your edited photo.</p>
+</div>
 
 <footer>
 <h3>Sangram AI Photo Studio Pro</h3>
-<p>Free Online Photo Editing Tool</p>
+<p>Free Online Photo Editing Studio</p>
+<a href="#">Home</a>
 <a href="#canvas">Photo Editor</a>
-<a href="#top">Home</a>
+<a href="#articles">Articles</a>
 <p>© 2026 Sangram AI Photo Studio Pro</p>
 </footer>
 
@@ -189,83 +246,68 @@ const ctx=canvas.getContext("2d");
 const W=900,H=900;
 
 let photo=null;
+let original=null;
 let bg="none";
-let rotation=0,flipX=1,scale=1,offsetX=0,offsetY=0;
-let eraser=false,drawing=false;
+let rotation=0,flipX=1,scale=1;
+let offsetX=0,offsetY=0;
 let currentFilter="none";
 let objects=[];
 let history=[];
+let eraser=false;
+let drawing=false;
+let lastPoint=null;
 
-function message(t){
+function status(t){
  document.getElementById("status").textContent=t;
+}
+
+function copyPhoto(){
+ if(!photo)return null;
+ const c=document.createElement("canvas");
+ c.width=photo.width;c.height=photo.height;
+ c.getContext("2d").drawImage(photo,0,0);
+ return c;
 }
 
 function saveHistory(){
  if(!photo)return;
  history.push({
-  image:photo,
-  bg,rotation,flipX,scale,offsetX,offsetY,
-  currentFilter,
+  photo:copyPhoto(),bg,rotation,flipX,scale,
+  offsetX,offsetY,currentFilter,
   objects:objects.map(o=>({...o}))
  });
- if(history.length>15)history.shift();
+ if(history.length>20)history.shift();
 }
 
 function undo(){
- const old=history.pop();
- if(!old)return;
- photo=old.image;
- bg=old.bg;
- rotation=old.rotation;
- flipX=old.flipX;
- scale=old.scale;
- offsetX=old.offsetX;
- offsetY=old.offsetY;
- currentFilter=old.currentFilter;
- objects=old.objects;
+ const h=history.pop();
+ if(!h)return;
+ photo=h.photo;bg=h.bg;rotation=h.rotation;
+ flipX=h.flipX;scale=h.scale;
+ offsetX=h.offsetX;offsetY=h.offsetY;
+ currentFilter=h.currentFilter;
+ objects=h.objects;
  draw();
- message("Undo successful");
+ status("Undo successful");
 }
-
-document.getElementById("upload").addEventListener("change",e=>{
- const file=e.target.files[0];
- if(!file)return;
- const url=URL.createObjectURL(file);
- const img=new Image();
- img.onload=()=>{
-  saveHistory();
-  photo=img;
-  rotation=0;flipX=1;scale=1;
-  offsetX=0;offsetY=0;
-  objects=[];
-  currentFilter="none";
-  draw();
-  message("Photo uploaded successfully");
-  URL.revokeObjectURL(url);
- };
- img.onerror=()=>{
-  message("Could not load this image.");
-  URL.revokeObjectURL(url);
- };
- img.src=url;
-});
 
 function background(){
  if(bg==="none")return;
- const gradients={
+
+ const colors={
   sea:["#0077b6","#90e0ef"],
-  stone:["#777777","#252525"],
+  stone:["#888888","#292929"],
   mountain:["#a8dadc","#355070"],
   forest:["#31572c","#90a955"]
  };
- if(gradients[bg]){
-  const g=ctx.createLinearGradient(0,0,900,900);
-  g.addColorStop(0,gradients[bg][0]);
-  g.addColorStop(1,gradients[bg][1]);
+
+ if(colors[bg]){
+  let g=ctx.createLinearGradient(0,0,900,900);
+  g.addColorStop(0,colors[bg][0]);
+  g.addColorStop(1,colors[bg][1]);
   ctx.fillStyle=g;
- }else{
-  ctx.fillStyle=bg;
- }
+ }else ctx.fillStyle=bg;
+
  ctx.fillRect(0,0,W,H);
 }
 
@@ -279,11 +321,18 @@ function draw(){
   ctx.rotate(rotation*Math.PI/180);
   ctx.scale(flipX*scale,scale);
   ctx.filter=currentFilter;
-  ctx.drawImage(photo,-W/2,-H/2,W,H);
+
+  // Complete photo fit without automatic cropping
+  const ratio=Math.min(W/photo.width,H/photo.height);
+  const width=photo.width*ratio;
+  const height=photo.height*ratio;
+
+  ctx.drawImage(photo,-width/2,-height/2,width,height);
   ctx.restore();
  }
 
  ctx.filter="none";
+
  objects.forEach(o=>{
   ctx.save();
   ctx.fillStyle=o.color||"#ff0000";
@@ -293,6 +342,43 @@ function draw(){
   ctx.restore();
  });
 }
+
+document.getElementById("upload").onchange=e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  status("Please select an image file.");
+  return;
+ }
+
+ const url=URL.createObjectURL(file);
+ const img=new Image();
+
+ img.onload=()=>{
+  saveHistory();
+  photo=document.createElement("canvas");
+  photo.width=img.naturalWidth;
+  photo.height=img.naturalHeight;
+  photo.getContext("2d").drawImage(img,0,0);
+
+  original=copyPhoto();
+  rotation=0;flipX=1;scale=1;
+  offsetX=0;offsetY=0;
+  currentFilter="none";
+  objects=[];
+  draw();
+  status("Photo uploaded successfully!");
+  URL.revokeObjectURL(url);
+ };
+
+ img.onerror=()=>{
+  status("Unable to load image.");
+  URL.revokeObjectURL(url);
+ };
+
+ img.src=url;
+};
 
 function setBg(value){
  saveHistory();
@@ -312,46 +398,47 @@ function flip(){
  draw();
 }
 
-function zoom(value){
+function zoom(v){
  saveHistory();
- scale=Math.min(3,Math.max(.3,scale*value));
+ scale=Math.min(3,Math.max(.3,scale*v));
  draw();
 }
 
 function move(x,y){
  saveHistory();
- offsetX+=x;
- offsetY+=y;
+ offsetX+=x;offsetY+=y;
  draw();
 }
 
-function filter(value){
+function setFilter(value){
  saveHistory();
  currentFilter=value;
  draw();
 }
 
 function crop(){
- if(!photo)return message("Upload a photo first");
+ if(!photo)return status("Upload photo first");
+
  saveHistory();
- const temp=document.createElement("canvas");
- temp.width=900;temp.height=900;
- const c=temp.getContext("2d");
  const size=Math.min(photo.width,photo.height);
- c.drawImage(photo,
-  (photo.width-size)/2,(photo.height-size)/2,size,size,
-  0,0,900,900);
- photo=new Image();
- photo.onload=draw;
- photo.src=temp.toDataURL("image/png");
+ const x=(photo.width-size)/2;
+ const y=(photo.height-size)/2;
+
+ const c=document.createElement("canvas");
+ c.width=size;c.height=size;
+ c.getContext("2d").drawImage(photo,x,y,size,size,0,0,size,size);
+
+ photo=c;
  rotation=0;flipX=1;scale=1;
  offsetX=0;offsetY=0;
- message("Square crop applied");
+ draw();
+ status("Square crop completed.");
 }
 
 function addText(){
  const value=document.getElementById("textInput").value;
- if(!value)return;
+ if(!value)return status("Enter text first.");
+
  saveHistory();
  objects.push({
   text:value,
@@ -363,16 +450,21 @@ function addText(){
 
 function addSticker(value){
  saveHistory();
- objects.push({text:value,x:0,y:0,font:"70px Arial"});
+ objects.push({
+  text:value,x:0,y:0,font:"70px Arial"
+ });
  draw();
 }
 
 function toggleEraser(){
  eraser=!eraser;
- message(eraser?"Eraser enabled":"Eraser disabled");
+ document.getElementById("eraserBtn").textContent=
+ eraser?"Disable Eraser":"Enable Eraser";
+ status(eraser?"Eraser enabled. Drag on photo.":"Eraser disabled.");
 }
 
-function point(e){
+// Manual eraser on the original photo layer
+function getPointer(e){
  const r=canvas.getBoundingClientRect();
  return {
   x:(e.clientX-r.left)*W/r.width,
@@ -380,64 +472,68 @@ function point(e){
  };
 }
 
+function eraseAt(p){
+ if(!photo)return;
+
+ const centerX=W/2+offsetX;
+ const centerY=H/2+offsetY;
+
+ const a=rotation*Math.PI/180;
+ const dx=p.x-centerX;
+ const dy=p.y-centerY;
+
+ const rx=(dx*Math.cos(a)+dy*Math.sin(a))/(flipX*scale);
+ const ry=(-dx*Math.sin(a)+dy*Math.cos(a))/scale;
+
+ const ratio=Math.min(W/photo.width,H/photo.height);
+ const x=photo.width/2+rx/ratio;
+ const y=photo.height/2+ry/ratio;
+
+ const radius=Number(document.getElementById("eraserSize").value)/(scale*ratio);
+
+ const c=photo.getContext("2d");
+ c.save();
+ c.globalCompositeOperation="destination-out";
+ c.beginPath();
+ c.arc(x,y,radius,0,Math.PI*2);
+ c.fill();
+ c.restore();
+ draw();
+}
+
 canvas.addEventListener("pointerdown",e=>{
  if(!eraser||!photo)return;
  saveHistory();
  drawing=true;
  canvas.setPointerCapture(e.pointerId);
- erase(e);
+ eraseAt(getPointer(e));
 });
 
 canvas.addEventListener("pointermove",e=>{
- if(drawing&&eraser)erase(e);
+ if(drawing&&eraser)eraseAt(getPointer(e));
 });
 
 canvas.addEventListener("pointerup",()=>drawing=false);
 canvas.addEventListener("pointercancel",()=>drawing=false);
 
-function erase(e){
- const p=point(e);
- const radius=Number(document.getElementById("eraserSize").value);
- const temp=document.createElement("canvas");
- temp.width=W;temp.height=H;
- temp.getContext("2d").drawImage(photo,0,0,W,H);
-
- const c=temp.getContext("2d");
- c.globalCompositeOperation="destination-out";
- c.beginPath();
- c.arc(p.x,p.y,radius,0,Math.PI*2);
- c.fill();
-
- const img=new Image();
- img.onload=()=>{
-  photo=img;
-  draw();
- };
- img.src=temp.toDataURL();
-}
-
 async function removeBG(){
- if(!photo)return message("Please upload a photo first");
+ if(!photo)return status("Upload photo first.");
 
  const btn=document.getElementById("removeBtn");
  btn.disabled=true;
- message("Loading AI background remover... Please wait.");
 
  try{
+  status("Loading AI model. Please wait...");
+
   const {removeBackground}=await import(
    "https://esm.sh/@imgly/background-removal@1.5.5"
   );
 
-  message("AI is removing the background...");
-
   const blob=await new Promise((resolve,reject)=>{
-   const c=document.createElement("canvas");
-   c.width=photo.naturalWidth||photo.width;
-   c.height=photo.naturalHeight||photo.height;
-   const x=c.getContext("2d");
-   x.drawImage(photo,0,0);
-   c.toBlob(b=>b?resolve(b):reject(new Error("Image conversion failed")));
+   photo.toBlob(b=>b?resolve(b):reject(new Error("Image error")));
   });
+
+  status("AI is removing the background...");
 
   const result=await removeBackground(blob);
   const url=URL.createObjectURL(result);
@@ -450,27 +546,55 @@ async function removeBG(){
   });
 
   saveHistory();
-  photo=img;
-  draw();
+
+  const c=document.createElement("canvas");
+  c.width=img.naturalWidth;
+  c.height=img.naturalHeight;
+  c.getContext("2d").drawImage(img,0,0);
+
+  photo=c;
   URL.revokeObjectURL(url);
-  message("Background removed successfully!");
+  draw();
+  status("Background removed successfully!");
 
  }catch(error){
   console.error(error);
-  message("AI remover failed. Check internet connection and try again.");
+  status("AI remover error. Check internet and try again.");
  }finally{
   btn.disabled=false;
  }
 }
 
-function download(){
- if(!photo)return message("Upload a photo first");
+function resetPhoto(){
+ if(!original)return status("Upload photo first.");
 
+ saveHistory();
+ photo=copyCanvas(original);
+ bg="none";
+ rotation=0;flipX=1;scale=1;
+ offsetX=0;offsetY=0;
+ currentFilter="none";
+ objects=[];
+ draw();
+ status("Photo reset.");
+}
+
+function copyCanvas(c){
+ const n=document.createElement("canvas");
+ n.width=c.width;n.height=c.height;
+ n.getContext("2d").drawImage(c,0,0);
+ return n;
+}
+
+function download(){
+ if(!photo)return status("Upload photo first.");
+
+ draw();
  const link=document.createElement("a");
  link.download="Sangram-AI-Photo.png";
  link.href=canvas.toDataURL("image/png");
  link.click();
- message("PNG download started");
+ status("PNG download started.");
 }
 
 draw();
