@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>Sangram AI Photo Studio Pro</title>
-<meta name="description" content="Free online AI photo editor with background remover and photo editing tools.">
+<meta name="description" content="Free online AI photo editor with background remover and real photo backgrounds.">
 
 <style>
 *{box-sizing:border-box}
@@ -55,7 +55,6 @@ button{padding:10px 11px;font-size:13px}
 </head>
 
 <body>
-
 <header>
 <h1>Sangram AI Photo Studio Pro</h1>
 <p>Your Free Online AI Photo Editing Studio</p>
@@ -68,6 +67,7 @@ button{padding:10px 11px;font-size:13px}
 <a href="#music">Music</a>
 <a href="#articles">Articles</a>
 <a href="#about">About</a>
+<a href="#contact">Contact</a>
 </nav>
 
 <main class="container">
@@ -105,8 +105,8 @@ button{padding:10px 11px;font-size:13px}
 </div>
 
 <div class="bg-item" onclick="chooseBg('garden',this)">
-<img loading="lazy" src="https://images.pexels.com/photos/1585325/pexels-photo-1585325.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Beautiful garden">
-<span>🌷 Beautiful Garden</span>
+<img loading="lazy" src="https://images.pexels.com/photos/1072179/pexels-photo-1072179.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Beautiful flower garden">
+<span>🌷 Beautiful Flower Garden</span>
 </div>
 
 <div class="bg-item" onclick="chooseBg('sunset',this)">
@@ -142,16 +142,12 @@ button{padding:10px 11px;font-size:13px}
 
 <label>Brush Size</label>
 <input type="range" id="brushSize" min="5" max="100" value="30">
-
 <label>Zoom</label>
 <input type="range" id="zoom" min="30" max="200" value="100">
-
 <label>Brightness</label>
 <input type="range" id="brightness" min="30" max="200" value="100">
-
 <label>Contrast</label>
 <input type="range" id="contrast" min="30" max="200" value="100">
-
 <label>Saturation</label>
 <input type="range" id="saturation" min="0" max="200" value="100">
 </section>
@@ -257,7 +253,7 @@ sea:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&auto=fo
 forest:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200&auto=format&fit=crop&q=75",
 building:"https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1200",
 mountain:"https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=1200",
-garden:"https://images.pexels.com/photos/1585325/pexels-photo-1585325.jpeg?auto=compress&cs=tinysrgb&w=1200",
+garden:"https://images.pexels.com/photos/1072179/pexels-photo-1072179.jpeg?auto=compress&cs=tinysrgb&w=1200",
 sunset:"https://images.unsplash.com/photo-1472120435266-53107fd0c44a?w=1200&auto=format&fit=crop&q=75"
 };
 
@@ -278,8 +274,7 @@ img.src=src;
 }
 
 function setCanvasSize(w,h){
-const maxSide=900;
-const scale=Math.min(maxSide/w,maxSide/h,1);
+const scale=Math.min(900/w,900/h,1);
 canvas.width=Math.max(1,Math.round(w*scale));
 canvas.height=Math.max(1,Math.round(h*scale));
 resetMasks();
@@ -428,7 +423,6 @@ t.restore();
 
 const pixels=t.getImageData(0,0,canvas.width,canvas.height);
 const erase=maskCtx.getImageData(0,0,canvas.width,canvas.height);
-
 for(let i=0;i<pixels.data.length;i+=4){
 if(erase.data[i+3]>0){
 pixels.data[i+3]=Math.round(pixels.data[i+3]*(1-erase.data[i+3]/255));
@@ -448,7 +442,6 @@ o.rotate(rotation*Math.PI/180);
 o.scale(flip?-1:1,1);
 o.drawImage(originalImage,-w/2,-h/2,w,h);
 o.restore();
-
 const originalPixels=o.getImageData(0,0,canvas.width,canvas.height);
 const restoreMask=restoreCtx.getImageData(0,0,canvas.width,canvas.height);
 for(let i=0;i<originalPixels.data.length;i+=4){
@@ -550,9 +543,7 @@ canvas.addEventListener("pointerup",()=>drawing=false);
 canvas.addEventListener("pointercancel",()=>drawing=false);
 canvas.addEventListener("lostpointercapture",()=>drawing=false);
 
-document.getElementById("brushSize").oninput=e=>{
-brush=Number(e.target.value);
-};
+document.getElementById("brushSize").oninput=e=>brush=Number(e.target.value);
 
 ["zoom","brightness","contrast","saturation"].forEach(id=>{
 const el=document.getElementById(id);
@@ -612,6 +603,5 @@ document.getElementById("musicStatus").textContent="Music ready. Press Play to l
 
 drawCanvas();
 </script>
-
 </body>
 </html>
