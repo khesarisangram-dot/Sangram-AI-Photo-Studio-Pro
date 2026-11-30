@@ -5,118 +5,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sangram AI Photo Studio Pro</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101827;
- color:white;
-}
-header{
- text-align:center;
- padding:18px;
- background:#17243a;
-}
+body{margin:0;font-family:Arial;background:#101827;color:white}
+header{text-align:center;padding:18px;background:#17243a}
 header h1{margin:0;font-size:25px}
-header p{color:#bdc9dc;margin:8px 0 0}
-.container{
- max-width:1100px;
- margin:auto;
- padding:15px;
-}
-.panel{
- background:#1c2a40;
- padding:15px;
- border-radius:12px;
- margin-bottom:15px;
-}
+header p{color:#bdc9dc}
+.container{max-width:1100px;margin:auto;padding:15px}
+.panel{background:#1c2a40;padding:15px;border-radius:12px;margin-bottom:15px}
 h3{margin:5px 0 13px}
-button,.upload{
- border:0;
- padding:11px 14px;
- border-radius:8px;
- background:#2563eb;
- color:white;
- cursor:pointer;
- margin:4px;
- font-weight:bold;
-}
-button:hover{background:#1d4ed8}
+button{border:0;padding:11px 14px;border-radius:8px;background:#2563eb;color:white;cursor:pointer;margin:4px;font-weight:bold}
 button:disabled{opacity:.5}
 input[type=file]{max-width:100%}
 input[type=range]{width:100%}
-.tools{
- display:flex;
- flex-wrap:wrap;
- gap:5px;
-}
-.canvas-wrap{
- background:#0b1220;
- border:2px dashed #52627a;
- border-radius:12px;
- overflow:hidden;
- text-align:center;
- padding:8px;
-}
-canvas{
- display:block;
- max-width:100%;
- height:auto;
- margin:auto;
- background:#111827;
-}
-.gallery{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
-}
-.bg-item{
- border:2px solid transparent;
- border-radius:9px;
- overflow:hidden;
- cursor:pointer;
- background:#111827;
-}
-.bg-item img{
- width:100%;
- height:95px;
- object-fit:cover;
- display:block;
-}
-.bg-item span{
- display:block;
- padding:7px;
- text-align:center;
- font-size:13px;
-}
-.bg-item.active{border-color:#60a5fa}
+input[type=text]{width:100%;padding:11px;border-radius:7px;border:0}
 label{display:block;margin:10px 0 5px}
-input[type=text]{
- width:100%;
- padding:11px;
- border-radius:7px;
- border:0;
-}
+.tools{display:flex;flex-wrap:wrap;gap:5px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bg-item{border:2px solid transparent;border-radius:9px;overflow:hidden;cursor:pointer;background:#111827}
+.bg-item img{width:100%;height:110px;object-fit:cover;display:block}
+.bg-item span{display:block;padding:8px;text-align:center;font-size:13px}
+.bg-item.active{border:3px solid #60a5fa}
+.canvas-wrap{background:#0b1220;border:2px dashed #52627a;border-radius:12px;overflow:hidden;text-align:center;padding:8px}
+canvas{display:block;max-width:100%;height:auto;margin:auto;background:#111827}
 .status{color:#93c5fd;min-height:22px}
-footer{
- text-align:center;
- padding:20px;
- color:#bdc9dc;
- font-size:13px;
-}
-@media(max-width:500px){
- .gallery{grid-template-columns:repeat(2,1fr)}
- header h1{font-size:21px}
-}
+footer{text-align:center;padding:20px;color:#bdc9dc;font-size:13px}
+@media(max-width:500px){.gallery{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-
 <body>
 
 <header>
-<h1> Sangram AI Photo Studio Pro </h1>
+<h1>Sangram AI Photo Studio Pro</h1>
 <p>Your Free Online Photo Studio</p>
 </header>
 
@@ -131,27 +51,27 @@ footer{
 <h3>2. Real Photo Backgrounds</h3>
 <div class="gallery">
 <div class="bg-item" onclick="chooseBg('sea',this)">
-<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=500" alt="Sea">
+<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=600" alt="Sea">
 <span>🌊 Sea</span>
 </div>
 <div class="bg-item" onclick="chooseBg('forest',this)">
-<img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=500" alt="Forest">
+<img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=600" alt="Forest">
 <span>🌳 Forest</span>
 </div>
 <div class="bg-item" onclick="chooseBg('building',this)">
-<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500" alt="Building">
+<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600" alt="Building">
 <span>🏢 Building</span>
 </div>
 <div class="bg-item" onclick="chooseBg('mountain',this)">
-<img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500" alt="Mountain">
+<img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600" alt="Mountain">
 <span>⛰️ Mountain</span>
 </div>
 <div class="bg-item" onclick="chooseBg('garden',this)">
-<img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500" alt="Garden">
+<img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600" alt="Garden">
 <span>🌷 Garden</span>
 </div>
 <div class="bg-item" onclick="chooseBg('sunset',this)">
-<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500" alt="Sunset">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Sunset">
 <span>🌅 Sunset</span>
 </div>
 </div>
@@ -178,19 +98,14 @@ footer{
 <button onclick="rotatePhoto()">Rotate</button>
 <button onclick="flipPhoto()">Flip</button>
 </div>
-
 <label>Brush Size</label>
 <input type="range" id="brushSize" min="5" max="100" value="30">
-
 <label>Zoom</label>
 <input type="range" id="zoom" min="30" max="200" value="100">
-
 <label>Brightness</label>
 <input type="range" id="brightness" min="30" max="200" value="100">
-
 <label>Contrast</label>
 <input type="range" id="contrast" min="30" max="200" value="100">
-
 <label>Saturation</label>
 <input type="range" id="saturation" min="0" max="200" value="100">
 </div>
@@ -210,7 +125,6 @@ footer{
 <button onclick="downloadPhoto('png')">Download PNG</button>
 <button onclick="downloadPhoto('jpeg')">Download JPG</button>
 </div>
-
 </div>
 
 <footer>
@@ -227,21 +141,15 @@ let subjectImage=null;
 let backgroundImage=null;
 let maskCanvas=document.createElement("canvas");
 let maskCtx=maskCanvas.getContext("2d");
-let tool="move";
-let zoom=1;
-let rotation=0;
-let flip=false;
-let brightness=100;
-let contrast=100;
-let saturation=100;
-let offsetX=0;
-let offsetY=0;
-let brush=30;
-let drawing=false;
-let lastX=0,lastY=0;
-let history=[];
-let redoHistory=[];
-let addedText="";
+let restoreCanvas=document.createElement("canvas");
+let restoreCtx=restoreCanvas.getContext("2d");
+
+let tool="move",zoom=1,rotation=0,flip=false;
+let brightness=100,contrast=100,saturation=100;
+let offsetX=0,offsetY=0,brush=30;
+let drawing=false,lastX=0,lastY=0;
+let history=[],redoHistory=[],addedText="";
+let originalFile=null;
 
 const photos={
  sea:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1600",
@@ -252,16 +160,16 @@ const photos={
  sunset:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600"
 };
 
-function status(message){
- document.getElementById("status").textContent=message;
+function status(msg){
+ document.getElementById("status").textContent=msg;
 }
 
-function loadImage(src){
+function loadImage(src,cors=true){
  return new Promise((resolve,reject)=>{
   const img=new Image();
-  img.crossOrigin="anonymous";
+  if(cors)img.crossOrigin="anonymous";
   img.onload=()=>resolve(img);
-  img.onerror=reject;
+  img.onerror=()=>reject(new Error("Image load failed"));
   img.src=src;
  });
 }
@@ -270,39 +178,40 @@ function setCanvasSize(w,h){
  const scale=Math.min(1200/w,900/h,1);
  canvas.width=Math.round(w*scale);
  canvas.height=Math.round(h*scale);
- maskCanvas.width=canvas.width;
- maskCanvas.height=canvas.height;
+ maskCanvas.width=restoreCanvas.width=canvas.width;
+ maskCanvas.height=restoreCanvas.height=canvas.height;
 }
 
-function resetMask(){
- maskCanvas.width=canvas.width;
- maskCanvas.height=canvas.height;
- maskCtx.clearRect(0,0,maskCanvas.width,maskCanvas.height);
+function resetMasks(){
+ maskCanvas.width=restoreCanvas.width=canvas.width;
+ maskCanvas.height=restoreCanvas.height=canvas.height;
+ maskCtx.clearRect(0,0,canvas.width,canvas.height);
+ restoreCtx.clearRect(0,0,canvas.width,canvas.height);
+}
+
+function snapshot(){
+ return {
+  mask:maskCtx.getImageData(0,0,canvas.width,canvas.height),
+  restore:restoreCtx.getImageData(0,0,canvas.width,canvas.height),
+  zoom,rotation,flip,offsetX,offsetY,
+  brightness,contrast,saturation,addedText
+ };
 }
 
 function saveHistory(){
  if(!subjectImage)return;
- history.push({
-  mask:maskCtx.getImageData(0,0,maskCanvas.width,maskCanvas.height),
-  zoom,rotation,flip,offsetX,offsetY,
-  brightness,contrast,saturation,
-  addedText
- });
- if(history.length>20)history.shift();
+ history.push(snapshot());
+ if(history.length>15)history.shift();
  redoHistory=[];
 }
 
-function restoreSnapshot(s){
+function applySnapshot(s){
  maskCtx.putImageData(s.mask,0,0);
- zoom=s.zoom;
- rotation=s.rotation;
- flip=s.flip;
- offsetX=s.offsetX;
- offsetY=s.offsetY;
- brightness=s.brightness;
- contrast=s.contrast;
- saturation=s.saturation;
- addedText=s.addedText;
+ restoreCtx.putImageData(s.restore,0,0);
+ zoom=s.zoom;rotation=s.rotation;flip=s.flip;
+ offsetX=s.offsetX;offsetY=s.offsetY;
+ brightness=s.brightness;contrast=s.contrast;
+ saturation=s.saturation;addedText=s.addedText;
  document.getElementById("zoom").value=zoom*100;
  document.getElementById("brightness").value=brightness;
  document.getElementById("contrast").value=contrast;
@@ -312,56 +221,50 @@ function restoreSnapshot(s){
 
 function undo(){
  if(!history.length)return;
- redoHistory.push(makeSnapshot());
- restoreSnapshot(history.pop());
+ redoHistory.push(snapshot());
+ applySnapshot(history.pop());
 }
 
 function redo(){
  if(!redoHistory.length)return;
- history.push(makeSnapshot());
- restoreSnapshot(redoHistory.pop());
-}
-
-function makeSnapshot(){
- return {
-  mask:maskCtx.getImageData(0,0,maskCanvas.width,maskCanvas.height),
-  zoom,rotation,flip,offsetX,offsetY,
-  brightness,contrast,saturation,addedText
- };
+ history.push(snapshot());
+ applySnapshot(redoHistory.pop());
 }
 
 document.getElementById("photoInput").addEventListener("change",async e=>{
  const file=e.target.files[0];
  if(!file)return;
  try{
-  const url=URL.createObjectURL(file);
-  originalImage=await loadImage(url);
+  originalFile=file;
+  originalImage=await loadImage(URL.createObjectURL(file),false);
   subjectImage=originalImage;
   setCanvasSize(originalImage.width,originalImage.height);
-  resetMask();
+  resetMasks();
   zoom=1;rotation=0;flip=false;
   offsetX=0;offsetY=0;
-  brightness=100;contrast=100;saturation=100;
+  brightness=contrast=saturation=100;
   addedText="";
   history=[];redoHistory=[];
   drawCanvas();
-  status("Photo uploaded successfully.");
+  status("Photo uploaded. Now choose a real background.");
  }catch(err){
-  status("Photo could not be loaded.");
+  status("Photo load nahi hua.");
  }
 });
 
 async function chooseBg(type,element){
  try{
-  status("Loading "+type+" background...");
+  status("Loading real "+type+" photo...");
   const img=await loadImage(photos[type]);
   backgroundImage=img;
   document.querySelectorAll(".bg-item").forEach(x=>x.classList.remove("active"));
-  if(element)element.classList.add("active");
+  element.classList.add("active");
   drawCanvas();
-  status(type+" real photo background selected.");
- }catch(e){
-  status("Background load nahi hua. Internet check karo.");
+  status(type+" photo background selected. Real photo canvas par lag gaya.");
+ }catch(err){
+  console.error(err);
+  status("Background photo load nahi hui. Internet check karo.");
+  alert("Photo load nahi hui. Internet connection check karo.");
  }
 }
 
@@ -369,11 +272,12 @@ document.getElementById("bgInput").addEventListener("change",async e=>{
  const file=e.target.files[0];
  if(!file)return;
  try{
-  backgroundImage=await loadImage(URL.createObjectURL(file));
+  backgroundImage=await loadImage(URL.createObjectURL(file),false);
+  document.querySelectorAll(".bg-item").forEach(x=>x.classList.remove("active"));
   drawCanvas();
-  status("Your background photo selected.");
- }catch(e){
-  status("Background photo load nahi hua.");
+  status("Your own real background photo selected.");
+ }catch(err){
+  status("Background photo load nahi hui.");
  }
 });
 
@@ -405,8 +309,7 @@ function drawCanvas(){
   const h=subjectImage.height*zoom;
 
   const temp=document.createElement("canvas");
-  temp.width=canvas.width;
-  temp.height=canvas.height;
+  temp.width=canvas.width;temp.height=canvas.height;
   const t=temp.getContext("2d");
 
   t.save();
@@ -417,24 +320,48 @@ function drawCanvas(){
   t.drawImage(subjectImage,-w/2,-h/2,w,h);
   t.restore();
 
-  const imageData=t.getImageData(0,0,canvas.width,canvas.height);
-  const mask=maskCtx.getImageData(0,0,canvas.width,canvas.height);
+  const pixels=t.getImageData(0,0,canvas.width,canvas.height);
+  const erase=maskCtx.getImageData(0,0,canvas.width,canvas.height);
+  const restore=restoreCtx.getImageData(0,0,canvas.width,canvas.height);
 
-  for(let i=0;i<imageData.data.length;i+=4){
-   if(mask.data[i+3]>0){
-    imageData.data[i+3]=Math.round(imageData.data[i+3]*(1-mask.data[i+3]/255));
+  for(let i=0;i<pixels.data.length;i+=4){
+   if(erase.data[i+3]>0){
+    pixels.data[i+3]=Math.round(pixels.data[i+3]*(1-erase.data[i+3]/255));
    }
   }
-  t.putImageData(imageData,0,0);
+  t.putImageData(pixels,0,0);
   ctx.drawImage(temp,0,0);
+
+  if(originalImage && subjectImage!==originalImage){
+   const originalTemp=document.createElement("canvas");
+   originalTemp.width=canvas.width;
+   originalTemp.height=canvas.height;
+   const o=originalTemp.getContext("2d");
+   o.save();
+   o.translate(canvas.width/2+offsetX,canvas.height/2+offsetY);
+   o.rotate(rotation*Math.PI/180);
+   o.scale(flip?-1:1,1);
+   o.drawImage(originalImage,-w/2,-h/2,w,h);
+   o.restore();
+
+   const originalPixels=o.getImageData(0,0,canvas.width,canvas.height);
+   const restoreMask=restoreCtx.getImageData(0,0,canvas.width,canvas.height);
+   for(let i=0;i<originalPixels.data.length;i+=4){
+    if(restoreMask.data[i+3]>0){
+     originalPixels.data[i+3]=Math.round(originalPixels.data[i+3]*restoreMask.data[i+3]/255);
+    }else{
+     originalPixels.data[i+3]=0;
+    }
+   }
+   o.putImageData(originalPixels,0,0);
+   ctx.drawImage(originalTemp,0,0);
+  }
  }
 
  if(addedText){
   ctx.save();
-  ctx.fillStyle="white";
-  ctx.strokeStyle="black";
-  ctx.lineWidth=3;
-  ctx.font="bold 38px Arial";
+  ctx.fillStyle="white";ctx.strokeStyle="black";
+  ctx.lineWidth=3;ctx.font="bold 38px Arial";
   ctx.textAlign="center";
   ctx.strokeText(addedText,canvas.width/2,canvas.height-35);
   ctx.fillText(addedText,canvas.width/2,canvas.height-35);
@@ -443,7 +370,7 @@ function drawCanvas(){
 }
 
 async function removeBackground(){
- if(!originalImage){
+ if(!originalFile){
   alert("Please upload photo first.");
   return;
  }
@@ -452,21 +379,19 @@ async function removeBackground(){
  status("AI model loading. Please wait...");
  try{
   const {removeBackground}=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");
-  const file=await fetch(originalImage.src).then(r=>r.blob());
-  const result=await removeBackground(file,{
+  const result=await removeBackground(originalFile,{
    model:"small",
    output:{format:"image/png",quality:0.9}
   });
-  const url=URL.createObjectURL(result);
-  subjectImage=await loadImage(url);
-  resetMask();
-  saveHistory();
+  subjectImage=await loadImage(URL.createObjectURL(result),false);
+  resetMasks();
+  history=[];redoHistory=[];
   drawCanvas();
-  status("AI background removed successfully. Use Restore to bring back original areas.");
+  status("AI background removed! Now select Sea, Forest or Building.");
  }catch(e){
   console.error(e);
   status("AI removal failed. Check internet and try again.");
-  alert("AI background remover load nahi hua. Internet connection check karo.");
+  alert("AI background remover load nahi hua. Internet check karo.");
  }finally{
   btn.disabled=false;
  }
@@ -488,10 +413,9 @@ function getPointer(e){
 canvas.addEventListener("pointerdown",e=>{
  if(!subjectImage)return;
  drawing=true;
+ saveHistory();
  const p=getPointer(e);
  lastX=p.x;lastY=p.y;
- if(tool==="move")saveHistory();
- else saveHistory();
  canvas.setPointerCapture(e.pointerId);
 });
 
@@ -505,16 +429,17 @@ canvas.addEventListener("pointermove",e=>{
   lastX=p.x;lastY=p.y;
   drawCanvas();
  }else if(tool==="erase"||tool==="restore"){
-  maskCtx.save();
-  maskCtx.globalCompositeOperation="source-over";
-  maskCtx.strokeStyle="rgba(0,0,0,1)";
-  maskCtx.lineWidth=brush;
-  maskCtx.lineCap="round";
-  maskCtx.beginPath();
-  maskCtx.moveTo(lastX,lastY);
-  maskCtx.lineTo(p.x,p.y);
-  maskCtx.stroke();
-  maskCtx.restore();
+  const target=tool==="erase"?maskCtx:restoreCtx;
+  target.save();
+  target.globalCompositeOperation="source-over";
+  target.strokeStyle="rgba(0,0,0,1)";
+  target.lineWidth=brush;
+  target.lineCap="round";
+  target.beginPath();
+  target.moveTo(lastX,lastY);
+  target.lineTo(p.x,p.y);
+  target.stroke();
+  target.restore();
   lastX=p.x;lastY=p.y;
   drawCanvas();
  }
@@ -523,51 +448,24 @@ canvas.addEventListener("pointermove",e=>{
 canvas.addEventListener("pointerup",()=>drawing=false);
 canvas.addEventListener("pointercancel",()=>drawing=false);
 
-document.getElementById("brushSize").oninput=e=>{
- brush=Number(e.target.value);
-};
+document.getElementById("brushSize").oninput=e=>brush=Number(e.target.value);
 
 document.getElementById("zoom").onchange=e=>{
- saveHistory();
- zoom=Number(e.target.value)/100;
- drawCanvas();
+ saveHistory();zoom=Number(e.target.value)/100;drawCanvas();
 };
-
 document.getElementById("brightness").onchange=e=>{
- saveHistory();
- brightness=Number(e.target.value);
- drawCanvas();
+ saveHistory();brightness=Number(e.target.value);drawCanvas();
 };
-
 document.getElementById("contrast").onchange=e=>{
- saveHistory();
- contrast=Number(e.target.value);
- drawCanvas();
+ saveHistory();contrast=Number(e.target.value);drawCanvas();
 };
-
 document.getElementById("saturation").onchange=e=>{
- saveHistory();
- saturation=Number(e.target.value);
- drawCanvas();
+ saveHistory();saturation=Number(e.target.value);drawCanvas();
 };
 
-function rotatePhoto(){
- saveHistory();
- rotation=(rotation+90)%360;
- drawCanvas();
-}
-
-function flipPhoto(){
- saveHistory();
- flip=!flip;
- drawCanvas();
-}
-
-function addText(){
- saveHistory();
- addedText=document.getElementById("textInput").value;
- drawCanvas();
-}
+function rotatePhoto(){saveHistory();rotation=(rotation+90)%360;drawCanvas()}
+function flipPhoto(){saveHistory();flip=!flip;drawCanvas()}
+function addText(){saveHistory();addedText=document.getElementById("textInput").value;drawCanvas()}
 
 function downloadPhoto(format){
  try{
@@ -576,12 +474,11 @@ function downloadPhoto(format){
   link.href=canvas.toDataURL(format==="png"?"image/png":"image/jpeg",0.95);
   link.click();
  }catch(e){
-  alert("Download nahi hua. Background image load karke dobara try karo.");
+  alert("Download nahi hua. Background photo ko dobara select karke try karo.");
  }
 }
 
 drawCanvas();
 </script>
-
 </body>
 </html>
